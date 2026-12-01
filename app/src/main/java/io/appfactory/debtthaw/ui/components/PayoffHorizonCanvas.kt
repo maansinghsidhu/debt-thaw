@@ -1,7 +1,7 @@
 package io.appfactory.debtthaw.ui.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -137,7 +137,7 @@ private fun DualCurvePlot(spec: ChartRenderSpec, onScrubChange: (Int) -> Unit) {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 }
             }.pointerInput(Unit) {
-                detectDragGestures { change, _ ->
+                detectHorizontalDragGestures { change, _ ->
                     val ratio = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
                     val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
                     if (month != latestScrub) {

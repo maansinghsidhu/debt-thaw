@@ -121,6 +121,6 @@ class PdfScheduleExporter(private val context: Context) {
             Intent.createChooser(intent, chooserTitle).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-        context.startActivity(chooser)
+        runCatching { context.startActivity(chooser) }
     }
 }

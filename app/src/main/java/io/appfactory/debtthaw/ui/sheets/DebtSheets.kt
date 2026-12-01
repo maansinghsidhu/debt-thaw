@@ -23,20 +23,25 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtCategory
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.WindfallEvent
+import java.util.Locale
 
 private data class DebtFormInput(
     val existing: DebtItem?,
@@ -47,27 +52,29 @@ private data class DebtFormInput(
     val minPaymentText: String,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtItem) -> Unit) {
-    var name by remember(existing) { mutableStateOf(existing?.name.orEmpty()) }
-    var category by remember(existing) { mutableStateOf(existing?.category ?: DebtCategory.CREDIT_CARD) }
-    var balanceText by remember(existing) {
-        mutableStateOf(existing?.let { "%.2f".format(it.currentBalanceCents / 100.0) }.orEmpty())
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var name by rememberSaveable(existing?.id) { mutableStateOf(existing?.name.orEmpty()) }
+    var category by rememberSaveable(existing?.id) { mutableStateOf(existing?.category ?: DebtCategory.CREDIT_CARD) }
+    var balanceText by rememberSaveable(existing?.id) {
+        mutableStateOf(existing?.let { "%.2f".format(Locale.US, it.currentBalanceCents / 100.0) }.orEmpty())
     }
-    var aprText by remember(existing) {
-        mutableStateOf(existing?.let { "%.2f".format(it.aprBasisPoints / 100.0) }.orEmpty())
+    var aprText by rememberSaveable(existing?.id) {
+        mutableStateOf(existing?.let { "%.2f".format(Locale.US, it.aprBasisPoints / 100.0) }.orEmpty())
     }
-    var minPaymentText by remember(existing) {
-        mutableStateOf(existing?.let { "%.2f".format(it.minimumPaymentCents / 100.0) }.orEmpty())
+    var minPaymentText by rememberSaveable(existing?.id) {
+        mutableStateOf(existing?.let { "%.2f".format(Locale.US, it.minimumPaymentCents / 100.0) }.orEmpty())
     }
-    var errorText by remember { mutableStateOf<String?>(null) }
+    var errorText by rememberSaveable(existing?.id) { mutableStateOf<String?>(null) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .navigationBarsPadding()
@@ -95,10 +102,13 @@ fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtIt
                     text = errorText.orEmpty(),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("txt_debt_error"),
                 )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).testTag("btn_cancel_debt")) {
+                    Text("Cancel")
+                }
                 Button(
                     onClick = {
                         val input = DebtFormInput(existing, name, category, balanceText, aprText, minPaymentText)
@@ -202,24 +212,26 @@ private fun validateAndBuildDebt(input: DebtFormInput): Result<DebtItem> {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LogPaymentSheet(
     debt: DebtItem,
     onDismiss: () -> Unit,
     onConfirm: (amountCents: Long, isExtra: Boolean, note: String) -> Unit,
 ) {
-    var amountText by remember(debt) {
-        mutableStateOf("%.2f".format(minOf(debt.minimumPaymentCents, debt.currentBalanceCents) / 100.0))
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var amountText by rememberSaveable(debt.id) {
+        mutableStateOf("%.2f".format(Locale.US, minOf(debt.minimumPaymentCents, debt.currentBalanceCents) / 100.0))
     }
-    var isExtra by remember { mutableStateOf(false) }
-    var note by remember { mutableStateOf("") }
+    var isExtra by rememberSaveable(debt.id) { mutableStateOf(false) }
+    var note by rememberSaveable(debt.id) { mutableStateOf("") }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .navigationBarsPadding()
                 .imePadding(),
@@ -271,18 +283,20 @@ fun LogPaymentSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AddWindfallSheet(onDismiss: () -> Unit, onSave: (WindfallEvent) -> Unit) {
-    var label by remember { mutableStateOf("Tax Refund") }
-    var amountText by remember { mutableStateOf("1000") }
-    var monthText by remember { mutableStateOf("3") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var label by rememberSaveable { mutableStateOf("Tax Refund") }
+    var amountText by rememberSaveable { mutableStateOf("1000") }
+    var monthText by rememberSaveable { mutableStateOf("3") }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .navigationBarsPadding()
                 .imePadding(),

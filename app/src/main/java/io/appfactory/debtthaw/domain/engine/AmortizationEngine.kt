@@ -19,6 +19,7 @@ private data class MutableDebtState(val item: DebtItem, var balanceCents: Long, 
  */
 object AmortizationEngine {
     const val MAX_MONTHS: Int = 600
+    private const val MAX_BALANCE_CENTS: Long = 100_000_000_000_00L
     private val basisDivisor = BigDecimal(120_000)
     private val mathContext = MathContext.DECIMAL128
 
@@ -158,8 +159,8 @@ object AmortizationEngine {
                 }
             } else {
                 val interest = computeMonthlyInterestCents(state.balanceCents, state.item.aprBasisPoints)
-                state.balanceCents += interest
-                acc.interest += interest
+                state.balanceCents = (state.balanceCents + interest).coerceAtMost(MAX_BALANCE_CENTS)
+                acc.interest = (acc.interest + interest).coerceAtMost(MAX_BALANCE_CENTS)
             }
         }
     }

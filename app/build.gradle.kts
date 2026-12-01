@@ -196,9 +196,15 @@ if (file("src/play/google-services.json").exists() && wantsPlayPlugins) {
     apply(plugin = "com.google.gms.google-services")
 }
 
-// Prevent parallel KSP + Room schema export race between foss and play flavors
+// Prevent parallel KSP + Room schema export races across all build variants
+tasks.matching { it.name.startsWith("kspFossRelease") }.configureEach {
+    mustRunAfter(tasks.matching { it.name.startsWith("kspFossDebug") })
+}
 tasks.matching { it.name.startsWith("kspPlay") }.configureEach {
     mustRunAfter(tasks.matching { it.name.startsWith("kspFoss") })
+}
+tasks.matching { it.name.startsWith("kspPlayRelease") }.configureEach {
+    mustRunAfter(tasks.matching { it.name.startsWith("kspPlayDebug") })
 }
 
 // Ensure FOSS tasks never accidentally trigger Google Services tasks

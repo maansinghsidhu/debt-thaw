@@ -1,0 +1,27 @@
+appId: io.appfactory.debtthaw
+---
+- launchApp:
+    clearState: true
+- assertVisible: "DebtThaw"
+- takeScreenshot: "01-empty-ledger"
+- tapOn:
+    id: "fab_add_debt"
+- assertVisible:
+    id: "input_debt_name"
+- tapOn:
+    id: "input_debt_name"
+- inputText: "Sapphire Card"
+- tapOn:
+    id: "input_debt_balance"
+- inputText: "4500"
+- tapOn:
+    id: "input_debt_apr"
+- inputText: "22.99"
+- tapOn:
+    id: "input_debt_min_payment"
+- inputText: "140"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_debt"
+- assertVisible: "Sapphire Card"
+- takeScreenshot: "02-debt-added"

@@ -1,0 +1,37 @@
+appId: io.appfactory.debtthaw
+---
+- launchApp:
+    clearState: true
+- assertVisible: "DebtThaw"
+- tapOn:
+    id: "btn_load_sample"
+- assertVisible: "Sapphire Rewards Card"
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "switch_pro_preview"
+- assertVisible: "Pro Preview Active"
+- takeScreenshot: "05-settings-pro-preview"
+- tapOn:
+    id: "nav_simulator"
+- assertVisible:
+    id: "card_extra_payment_sim"
+- tapOn:
+    id: "chip_extra_500"
+- assertVisible:
+    id: "txt_extra_monthly_value"
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_ai_plan"
+    direction: DOWN
+- tapOn:
+    id: "btn_generate_ai_plan"
+- scrollUntilVisible:
+    element:
+      id: "txt_ai_headline"
+    direction: DOWN
+- assertVisible:
+    id: "txt_ai_headline"
+- takeScreenshot: "06-pro-sim-and-ai"
