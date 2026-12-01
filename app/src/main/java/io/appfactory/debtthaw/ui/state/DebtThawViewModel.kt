@@ -285,7 +285,13 @@ class DebtThawViewModel(
     private fun handleSettingsAction(action: DebtThawAction) {
         when (action) {
             is DebtThawAction.ExportEncryptedBackup -> exportBackup(action.passphrase)
-            is DebtThawAction.RestoreEncryptedBackup -> restoreBackup(action.envelope, action.passphrase)
+            is DebtThawAction.RestoreEncryptedBackup ->
+                viewModelScope.launch(Dispatchers.IO) {
+                    container.repository
+                        .restoreEncryptedBackup(action.envelope, action.passphrase)
+                        .onSuccess { count -> postStatus("Restored $count debt account(s)") }
+                        .onFailure { postStatus("Restore failed: wrong passphrase or invalid vault") }
+                }
             is DebtThawAction.SetPreviewTier ->
                 runIo(if (action.tier == AppTier.PRO) "Pro Preview unlocked" else "Switched to Free tier") {
                     container.entitlementRepository.setPreviewTier(action.tier)
@@ -382,15 +388,6 @@ class DebtThawViewModel(
                     }
                     postStatus("AES-256-GCM encrypted backup ready")
                 }.onFailure { postStatus(it.message ?: "Backup encryption failed") }
-        }
-    }
-
-    private fun restoreBackup(envelope: String, passphrase: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            container.repository
-                .restoreEncryptedBackup(envelope, passphrase)
-                .onSuccess { count -> postStatus("Restored $count debt account(s)") }
-                .onFailure { postStatus("Restore failed: wrong passphrase or invalid vault") }
         }
     }
 

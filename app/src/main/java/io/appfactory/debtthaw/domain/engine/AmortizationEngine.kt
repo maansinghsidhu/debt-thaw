@@ -10,6 +10,12 @@ import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
 
+private data class MutableDebtState(
+    val item: DebtItem,
+    var balanceCents: Long,
+    var paidOff: Boolean = false,
+)
+
 /**
  * Pure-Kotlin BigDecimal multi-debt amortization engine.
  * Computes exact penny-accurate monthly compounding, Snowball/Avalanche/Custom rollover,
@@ -19,12 +25,6 @@ object AmortizationEngine {
     const val MAX_MONTHS: Int = 600
     private val basisDivisor = BigDecimal(120_000)
     private val mathContext = MathContext.DECIMAL128
-
-    private data class MutableDebtState(
-        val item: DebtItem,
-        var balanceCents: Long,
-        var paidOff: Boolean = false,
-    )
 
     private data class MonthAccumulator(
         var interest: Long = 0L,
@@ -251,31 +251,31 @@ object AmortizationEngine {
             .divide(basisDivisor, 0, RoundingMode.HALF_EVEN)
             .longValueExact()
     }
-
-    private fun orderByStrategy(
-        activeStates: List<MutableDebtState>,
-        strategy: PayoffStrategy,
-    ): List<MutableDebtState> =
-        when (strategy) {
-            PayoffStrategy.SNOWBALL ->
-                activeStates.sortedWith(
-                    compareBy<MutableDebtState> { it.balanceCents }
-                        .thenByDescending { it.item.aprBasisPoints }
-                        .thenBy { it.item.id },
-                )
-            PayoffStrategy.AVALANCHE ->
-                activeStates.sortedWith(
-                    compareByDescending<MutableDebtState> { it.item.aprBasisPoints }
-                        .thenBy { it.balanceCents }
-                        .thenBy { it.item.id },
-                )
-            PayoffStrategy.CUSTOM ->
-                activeStates.sortedWith(
-                    compareBy<MutableDebtState> { it.item.customOrder }
-                        .thenBy { it.item.id },
-                )
-        }
 }
+
+private fun orderByStrategy(
+    activeStates: List<MutableDebtState>,
+    strategy: PayoffStrategy,
+): List<MutableDebtState> =
+    when (strategy) {
+        PayoffStrategy.SNOWBALL ->
+            activeStates.sortedWith(
+                compareBy<MutableDebtState> { it.balanceCents }
+                    .thenByDescending { it.item.aprBasisPoints }
+                    .thenBy { it.item.id },
+            )
+        PayoffStrategy.AVALANCHE ->
+            activeStates.sortedWith(
+                compareByDescending<MutableDebtState> { it.item.aprBasisPoints }
+                    .thenBy { it.balanceCents }
+                    .thenBy { it.item.id },
+            )
+        PayoffStrategy.CUSTOM ->
+            activeStates.sortedWith(
+                compareBy<MutableDebtState> { it.item.customOrder }
+                    .thenBy { it.item.id },
+            )
+    }
 
 private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
     val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
