@@ -18,7 +18,6 @@ import java.math.RoundingMode
 object AmortizationEngine {
     const val MAX_MONTHS: Int = 600
     private val basisDivisor = BigDecimal(120_000)
-    private val twelve = BigDecimal(12)
     private val mathContext = MathContext.DECIMAL128
 
     private data class MutableDebtState(
@@ -191,7 +190,10 @@ object AmortizationEngine {
             if (enableRollover && paid < minDue) {
                 acc.freedMinimumPool += (minDue - paid)
             }
-            markPaidOffIfZero(state, acc)
+            if (state.balanceCents == 0L && !state.paidOff) {
+                state.paidOff = true
+                acc.newlyPaidOff.add(state.item.name)
+            }
         }
     }
 
@@ -210,7 +212,10 @@ object AmortizationEngine {
                 target.balanceCents -= paid
                 acc.payment += paid
                 acc.untargetedWindfallPool += (wf.amountCents - paid)
-                markPaidOffIfZero(target, acc)
+                if (target.balanceCents == 0L && !target.paidOff) {
+                    target.paidOff = true
+                    acc.newlyPaidOff.add(target.item.name)
+                }
             } else {
                 acc.untargetedWindfallPool += wf.amountCents
             }
@@ -232,15 +237,19 @@ object AmortizationEngine {
             state.balanceCents -= paid
             extraPool -= paid
             acc.payment += paid
-            markPaidOffIfZero(state, acc)
+            if (state.balanceCents == 0L && !state.paidOff) {
+                state.paidOff = true
+                acc.newlyPaidOff.add(state.item.name)
+            }
         }
     }
 
-    private fun markPaidOffIfZero(state: MutableDebtState, acc: MonthAccumulator) {
-        if (state.balanceCents == 0L && !state.paidOff) {
-            state.paidOff = true
-            acc.newlyPaidOff.add(state.item.name)
-        }
+    fun computeMonthlyInterestCents(balanceCents: Long, aprBasisPoints: Int): Long {
+        if (balanceCents <= 0L || aprBasisPoints <= 0) return 0L
+        return BigDecimal(balanceCents)
+            .multiply(BigDecimal(aprBasisPoints), mathContext)
+            .divide(basisDivisor, 0, RoundingMode.HALF_EVEN)
+            .longValueExact()
     }
 
     private fun orderByStrategy(
@@ -266,23 +275,15 @@ object AmortizationEngine {
                         .thenBy { it.item.id },
                 )
         }
+}
 
-    fun computeMonthlyInterestCents(balanceCents: Long, aprBasisPoints: Int): Long {
-        if (balanceCents <= 0L || aprBasisPoints <= 0) return 0L
-        return BigDecimal(balanceCents)
-            .multiply(BigDecimal(aprBasisPoints), mathContext)
-            .divide(basisDivisor, 0, RoundingMode.HALF_EVEN)
-            .longValueExact()
-    }
-
-    private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
-        val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
-        val applyBiweekly = (globalBiweeklyBoost && item.category.supportsBiweeklyDefault) || item.biweeklyEnabled
-        return if (!applyBiweekly || baseMin == 0L) {
-            baseMin
-        } else {
-            val boost = BigDecimal(baseMin).divide(twelve, 0, RoundingMode.HALF_EVEN).longValueExact()
-            baseMin + boost
-        }
+private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
+    val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
+    val applyBiweekly = (globalBiweeklyBoost && item.category.supportsBiweeklyDefault) || item.biweeklyEnabled
+    return if (!applyBiweekly || baseMin == 0L) {
+        baseMin
+    } else {
+        val boost = BigDecimal(baseMin).divide(BigDecimal(12), 0, RoundingMode.HALF_EVEN).longValueExact()
+        baseMin + boost
     }
 }

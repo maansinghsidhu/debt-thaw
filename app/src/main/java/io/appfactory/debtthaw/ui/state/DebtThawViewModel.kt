@@ -296,7 +296,13 @@ class DebtThawViewModel(
                 runIo(null) { container.preferencesRepository.setDynamicColorEnabled(action.enabled) }
             DebtThawAction.CompleteOnboarding ->
                 runIo(null) { container.preferencesRepository.setOnboardingCompleted(true) }
-            is DebtThawAction.SignIn -> handleSignIn(action.activity)
+            is DebtThawAction.SignIn ->
+                viewModelScope.launch {
+                    container.accountAuthRepository
+                        .signIn(action.activity)
+                        .onSuccess { postStatus("Signed in as ${it.displayName}") }
+                        .onFailure { postStatus(it.message ?: "Sign-in cancelled") }
+                }
             DebtThawAction.SignOut -> runIo("Signed out") { container.accountAuthRepository.signOut() }
             DebtThawAction.ClearStatus -> localState.value = localState.value.copy(statusMessage = null)
             else -> Unit
@@ -385,15 +391,6 @@ class DebtThawViewModel(
                 .restoreEncryptedBackup(envelope, passphrase)
                 .onSuccess { count -> postStatus("Restored $count debt account(s)") }
                 .onFailure { postStatus("Restore failed: wrong passphrase or invalid vault") }
-        }
-    }
-
-    private fun handleSignIn(activity: Activity?) {
-        viewModelScope.launch {
-            container.accountAuthRepository
-                .signIn(activity)
-                .onSuccess { postStatus("Signed in as ${it.displayName}") }
-                .onFailure { postStatus(it.message ?: "Sign-in cancelled") }
         }
     }
 
