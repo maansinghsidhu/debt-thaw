@@ -88,19 +88,13 @@ fun AppRoot(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { DebtThawTopBar(isPro = uiState.isPro) },
         floatingActionButton = {
-            if (selectedTab == DebtThawTab.LEDGER) {
-                FloatingActionButton(
-                    onClick = {
-                        editingDebtId = null
-                        showAddDebtSheet = true
-                    },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.testTag("fab_add_debt"),
-                ) {
-                    Icon(Icons.Rounded.Add, contentDescription = "Add Debt")
-                }
-            }
+            DebtThawFab(
+                visible = selectedTab == DebtThawTab.LEDGER,
+                onClick = {
+                    editingDebtId = null
+                    showAddDebtSheet = true
+                },
+            )
         },
         bottomBar = { DebtThawBottomBar(selectedTab = selectedTab, onSelect = { selectedTab = it }) },
     ) { innerPadding ->
@@ -136,6 +130,19 @@ fun AppRoot(
         onDismissWindfall = { showAddWindfallSheet = false },
         onAction = onAction,
     )
+}
+
+@Composable
+private fun DebtThawFab(visible: Boolean, onClick: () -> Unit) {
+    if (!visible) return
+    FloatingActionButton(
+        onClick = onClick,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        modifier = Modifier.testTag("fab_add_debt"),
+    ) {
+        Icon(Icons.Rounded.Add, contentDescription = "Add Debt")
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
