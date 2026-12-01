@@ -1,5 +1,6 @@
 package io.appfactory.debtthaw.data.repository
 
+import androidx.room.withTransaction
 import io.appfactory.debtthaw.data.local.DebtThawDatabase
 import io.appfactory.debtthaw.data.local.PaymentEntity
 import io.appfactory.debtthaw.domain.engine.ExportFormatter
@@ -128,12 +129,14 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
     suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
         val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
         val payload = ExportFormatter.decodeBackupJson(decrypted)
-        paymentDao.deleteAll()
-        windfallDao.deleteAll()
-        debtDao.deleteAll()
-        debtDao.upsertAll(payload.debts.map { it.toEntity() })
-        paymentDao.insertAll(payload.payments.map { it.toEntity() })
-        windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
+        database.withTransaction {
+            paymentDao.deleteAll()
+            windfallDao.deleteAll()
+            debtDao.deleteAll()
+            debtDao.upsertAll(payload.debts.map { it.toEntity() })
+            paymentDao.insertAll(payload.payments.map { it.toEntity() })
+            windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
+        }
         payload.debts.size
     }
 }

@@ -15,10 +15,10 @@ object RefinanceAnalyzer {
     private val mathContext = MathContext.DECIMAL128
 
     fun analyze(input: RefinanceInput): RefinanceAnalysis {
-        val balance = input.currentBalanceCents.coerceAtLeast(0L)
-        val currentMonths = input.remainingMonths.coerceAtLeast(1)
-        val newMonths = input.newTermMonths.coerceAtLeast(1)
-        val closingCosts = input.closingCostsCents.coerceAtLeast(0L)
+        val balance = input.currentBalanceCents.coerceIn(0L, 100_000_000_000_00L)
+        val currentMonths = input.remainingMonths.coerceIn(1, 600)
+        val newMonths = input.newTermMonths.coerceIn(1, 600)
+        val closingCosts = input.closingCostsCents.coerceIn(0L, 100_000_000_000_00L)
 
         val currentMonthly = calculateMonthlyPaymentCents(balance, input.currentAprBasisPoints, currentMonths)
         val newMonthly = calculateMonthlyPaymentCents(balance, input.newAprBasisPoints, newMonths)

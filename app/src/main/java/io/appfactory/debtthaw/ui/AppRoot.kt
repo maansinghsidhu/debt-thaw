@@ -25,9 +25,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.domain.model.DebtItem
@@ -42,6 +45,7 @@ import io.appfactory.debtthaw.ui.sheets.LogPaymentSheet
 import io.appfactory.debtthaw.ui.state.DebtThawAction
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(
     uiState: DebtThawUiState = DebtThawUiState(),
@@ -49,21 +53,27 @@ fun AppRoot(
     initialShortcutAction: String? = null,
     modifier: Modifier = Modifier,
 ) {
-    var selectedTab by rememberSaveable {
-        mutableStateOf(
-            when (initialShortcutAction) {
-                "simulator" -> DebtThawTab.SIMULATOR
-                "plan" -> DebtThawTab.PLAN
-                else -> DebtThawTab.LEDGER
-            },
-        )
-    }
+    var selectedTab by rememberSaveable { mutableStateOf(DebtThawTab.LEDGER) }
     var showAddDebtSheet by rememberSaveable { mutableStateOf(false) }
-    var editingDebt by remember { mutableStateOf<DebtItem?>(null) }
-    var paymentTargetDebt by remember { mutableStateOf<DebtItem?>(null) }
+    var editingDebtId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var paymentTargetDebtId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showAddWindfallSheet by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val activity = LocalContext.current as? Activity
+
+    val editingDebt = editingDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } }
+    val paymentTargetDebt = paymentTargetDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } }
+
+    LaunchedEffect(initialShortcutAction) {
+        when (initialShortcutAction) {
+            "simulator" -> selectedTab = DebtThawTab.SIMULATOR
+            "plan" -> selectedTab = DebtThawTab.PLAN
+            "log_payment" -> {
+                selectedTab = DebtThawTab.LEDGER
+                uiState.debts.firstOrNull { !it.isPaidOff }?.let { paymentTargetDebtId = it.id }
+            }
+        }
+    }
 
     LaunchedEffect(uiState.statusMessage) {
         val msg = uiState.statusMessage
@@ -73,21 +83,15 @@ fun AppRoot(
         }
     }
 
-    LaunchedEffect(initialShortcutAction, uiState.debts) {
-        if (initialShortcutAction == "log_payment" && paymentTargetDebt == null) {
-            uiState.debts.firstOrNull { !it.isPaidOff }?.let { paymentTargetDebt = it }
-        }
-    }
-
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { DebtThawTopBar(isPro = uiState.isPro) },
         floatingActionButton = {
             if (selectedTab == DebtThawTab.LEDGER) {
                 FloatingActionButton(
                     onClick = {
-                        editingDebt = null
+                        editingDebtId = null
                         showAddDebtSheet = true
                     },
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -106,14 +110,14 @@ fun AppRoot(
             activity = activity,
             onAction = onAction,
             onAddDebt = {
-                editingDebt = null
+                editingDebtId = null
                 showAddDebtSheet = true
             },
             onEditDebt = {
-                editingDebt = it
+                editingDebtId = it.id
                 showAddDebtSheet = true
             },
-            onLogPayment = { paymentTargetDebt = it },
+            onLogPayment = { paymentTargetDebtId = it.id },
             onAddWindfall = { showAddWindfallSheet = true },
             modifier = Modifier.padding(innerPadding),
         )
@@ -124,8 +128,11 @@ fun AppRoot(
         editingDebt = editingDebt,
         paymentTargetDebt = paymentTargetDebt,
         showAddWindfallSheet = showAddWindfallSheet,
-        onDismissAddDebt = { showAddDebtSheet = false },
-        onDismissPayment = { paymentTargetDebt = null },
+        onDismissAddDebt = {
+            showAddDebtSheet = false
+            editingDebtId = null
+        },
+        onDismissPayment = { paymentTargetDebtId = null },
         onDismissWindfall = { showAddWindfallSheet = false },
         onAction = onAction,
     )
@@ -152,7 +159,7 @@ private fun DebtThawTopBar(isPro: Boolean) {
                     MaterialTheme.colorScheme.primaryContainer
                 },
                 shape = MaterialTheme.shapes.small,
-                modifier = Modifier.padding(end = 12.dp),
+                modifier = Modifier.padding(end = 12.dp).testTag("badge_tier"),
             ) {
                 Text(
                     text = if (isPro) "PRO PREVIEW" else "OFFLINE",

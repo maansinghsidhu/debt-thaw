@@ -80,7 +80,7 @@ fun SimulatorScreen(
         item(key = "extra_payment_slider") {
             ExtraPaymentSliderCard(
                 isPro = uiState.isPro,
-                extraMonthlyCents = uiState.preferences.extraMonthlyCents,
+                extraMonthlyCents = uiState.effectiveExtraMonthlyCents,
                 monthsShaved = uiState.comparison.monthsShavedVsBaseline,
                 interestSavedCents = uiState.comparison.interestSavedVsBaselineCents,
                 debtFreeDateLabel = CurrencyFormat.formatYearMonth(uiState.comparison.activeSchedule.debtFreeDate),
@@ -107,12 +107,12 @@ fun SimulatorScreen(
         item(key = "windfalls_header") {
             WindfallsHeaderRow(
                 isPro = uiState.isPro,
-                count = uiState.windfalls.size,
+                count = if (uiState.isPro) uiState.windfalls.size else 0,
                 onAddClick = { if (uiState.isPro) onAddWindfallClick() else onEnableProPreview() },
             )
         }
 
-        if (uiState.windfalls.isNotEmpty()) {
+        if (uiState.isPro && uiState.windfalls.isNotEmpty()) {
             items(items = uiState.windfalls, key = { it.id }) { wf ->
                 WindfallRowCard(windfall = wf, onDelete = { onDeleteWindfall(wf.id) })
             }
@@ -232,7 +232,14 @@ private fun ExtraPaymentSliderCard(
                 listOf(100L, 250L, 500L, 1000L).forEach { preset ->
                     AssistChip(
                         onClick = { if (isPro) onExtraMonthlyChange(preset * 100L) else onEnableProPreview() },
-                        label = { Text("+$preset", style = TabularCaptionStyle, maxLines = 1) },
+                        label = {
+                            Text(
+                                text = "+$preset",
+                                style = TabularCaptionStyle,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                         modifier = Modifier.weight(1f).testTag("chip_extra_$preset"),
                     )
                 }
@@ -455,7 +462,7 @@ private fun RefinanceBreakevenCard(
         mutableStateOf((input.currentBalanceCents / 100L).toString())
     }
     var newAprText by remember(input.newAprBasisPoints) {
-        mutableStateOf("%.2f".format(input.newAprBasisPoints / 100.0))
+        mutableStateOf("%.2f".format(java.util.Locale.US, input.newAprBasisPoints / 100.0))
     }
     var closingText by remember(input.closingCostsCents) {
         mutableStateOf((input.closingCostsCents / 100L).toString())

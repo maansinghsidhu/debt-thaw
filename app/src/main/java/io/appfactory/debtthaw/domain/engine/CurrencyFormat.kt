@@ -49,11 +49,13 @@ object CurrencyFormat {
         }
     }
 
+    private val maxDollars = BigDecimal("1000000000")
+
     fun parseDollarsToCents(input: String): Long? {
         val cleaned = input.trim().replace(",", "").replace("$", "")
         val parsed = if (cleaned.isEmpty()) null else runCatching { BigDecimal(cleaned) }.getOrNull()
         return parsed
-            ?.takeIf { it >= BigDecimal.ZERO }
+            ?.takeIf { it >= BigDecimal.ZERO && it <= maxDollars }
             ?.multiply(BigDecimal(100))
             ?.setScale(0, RoundingMode.HALF_EVEN)
             ?.longValueExact()

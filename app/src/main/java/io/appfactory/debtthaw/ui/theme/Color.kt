@@ -2,13 +2,13 @@ package io.appfactory.debtthaw.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light Palette — Alpine Frost
-val GlacierTealLight = Color(0xFF0D9488)
+// Light Palette — Alpine Frost (WCAG AA >= 4.5:1 on #FFFFFF)
+val GlacierTealLight = Color(0xFF0B7A70)
 val OnGlacierTealLight = Color(0xFFFFFFFF)
 val GlacierTealContainerLight = Color(0xFFCCFBF1)
 val OnGlacierTealContainerLight = Color(0xFF042F2E)
 
-val MilestoneAmberLight = Color(0xFFD97706)
+val MilestoneAmberLight = Color(0xFFB45309)
 val OnMilestoneAmberLight = Color(0xFFFFFFFF)
 val MilestoneAmberContainerLight = Color(0xFFFEF3C7)
 val OnMilestoneAmberContainerLight = Color(0xFF451A03)
