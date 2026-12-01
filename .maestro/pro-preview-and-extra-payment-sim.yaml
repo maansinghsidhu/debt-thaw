@@ -28,6 +28,10 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_generate_ai_plan"
+- scrollUntilVisible:
+    element:
+      id: "txt_ai_headline"
+    direction: DOWN
 - assertVisible:
     id: "txt_ai_headline"
 - takeScreenshot: "06-pro-sim-and-ai"
