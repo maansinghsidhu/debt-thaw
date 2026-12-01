@@ -11,8 +11,8 @@ import kotlin.math.ceil
  * Pure-Kotlin BigDecimal Refinance & Balance-Transfer Breakeven Analyzer.
  */
 object RefinanceAnalyzer {
-    private val BASIS_DIVISOR = BigDecimal(120_000)
-    private val MC = MathContext.DECIMAL128
+    private val basisDivisor = BigDecimal(120_000)
+    private val mathContext = MathContext.DECIMAL128
 
     fun analyze(input: RefinanceInput): RefinanceAnalysis {
         val balance = input.currentBalanceCents.coerceAtLeast(0L)
@@ -56,20 +56,27 @@ object RefinanceAnalyzer {
         principalCents: Long,
         aprBasisPoints: Int,
         termMonths: Int,
-    ): Long {
-        if (principalCents <= 0L || termMonths <= 0) return 0L
-        if (aprBasisPoints <= 0) {
-            return BigDecimal(principalCents)
-                .divide(BigDecimal(termMonths), 0, RoundingMode.HALF_EVEN)
-                .longValueExact()
+    ): Long =
+        when {
+            principalCents <= 0L || termMonths <= 0 -> 0L
+            aprBasisPoints <= 0 ->
+                BigDecimal(principalCents)
+                    .divide(BigDecimal(termMonths), 0, RoundingMode.HALF_EVEN)
+                    .longValueExact()
+            else -> {
+                val principal = BigDecimal(principalCents)
+                val r = BigDecimal(aprBasisPoints).divide(basisDivisor, mathContext)
+                val factor = BigDecimal.ONE.add(r, mathContext).pow(termMonths, mathContext)
+                val denominator = factor.subtract(BigDecimal.ONE, mathContext)
+                if (denominator.compareTo(BigDecimal.ZERO) == 0) {
+                    0L
+                } else {
+                    principal
+                        .multiply(r, mathContext)
+                        .multiply(factor, mathContext)
+                        .divide(denominator, 0, RoundingMode.HALF_EVEN)
+                        .longValueExact()
+                }
+            }
         }
-        val principal = BigDecimal(principalCents)
-        val r = BigDecimal(aprBasisPoints).divide(BASIS_DIVISOR, MC)
-        val onePlusR = BigDecimal.ONE.add(r, MC)
-        val factor = onePlusR.pow(termMonths, MC)
-        val numerator = principal.multiply(r, MC).multiply(factor, MC)
-        val denominator = factor.subtract(BigDecimal.ONE, MC)
-        if (denominator.compareTo(BigDecimal.ZERO) == 0) return 0L
-        return numerator.divide(denominator, 0, RoundingMode.HALF_EVEN).longValueExact()
-    }
 }

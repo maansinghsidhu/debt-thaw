@@ -50,9 +50,7 @@ object OfflineDebtStrategist {
                 headline = "Zero active balances — your ledger is clear.",
                 recommendedStrategy = PayoffStrategy.AVALANCHE,
                 rationaleBullets =
-                    listOf(
-                        "Add a mortgage, auto loan, student loan, or credit card to generate a tailored plan.",
-                    ),
+                    listOf("Add a mortgage, auto loan, student loan, or credit card to generate a plan."),
                 windfallAllocationTips =
                     listOf("Keep emergency reserves liquid before making extra principal prepayments."),
                 nextAction = "Add your first debt account from the Ledger tab.",
@@ -72,52 +70,6 @@ object OfflineDebtStrategist {
             } else {
                 "Snowball clears ${smallestBalance.name} fast with minimal interest tradeoff"
             }
-
-        val bullets =
-            buildList {
-                add(
-                    "Highest APR target: ${highestApr.name} at ${CurrencyFormat.formatApr(highestApr.aprBasisPoints)}" +
-                        " (${CurrencyFormat.formatCents(highestApr.currentBalanceCents)} remaining).",
-                )
-                add(
-                    "Fastest quick win: ${smallestBalance.name} with " +
-                        "${CurrencyFormat.formatCents(smallestBalance.currentBalanceCents)} left.",
-                )
-                if (comparison.interestSavedVsBaselineCents > 0L) {
-                    add(
-                        "Your active plan already shaves " +
-                            "${CurrencyFormat.formatMonthsDuration(comparison.monthsShavedVsBaseline)} and " +
-                            "${CurrencyFormat.formatCents(comparison.interestSavedVsBaselineCents)} in interest.",
-                    )
-                }
-                if (extraMonthlyCents == 0L) {
-                    add("Even +$100/mo in extra rollover accelerates principal thaw meaningfully in the first year.")
-                }
-            }
-
-        val windfallTips =
-            buildList {
-                if (windfalls.isEmpty()) {
-                    add(
-                        "Direct tax refunds or bonuses straight to ${highestApr.name} " +
-                            "(${CurrencyFormat.formatApr(highestApr.aprBasisPoints)}) for guaranteed risk-free return.",
-                    )
-                } else {
-                    val totalWf = windfalls.sumOf { it.amountCents }
-                    add(
-                        "${windfalls.size} scheduled windfall(s) totaling ${CurrencyFormat.formatCents(totalWf)} " +
-                            "are compounding into your payoff horizon.",
-                    )
-                }
-                val mortgages = active.filter { it.category.supportsBiweeklyDefault }
-                if (mortgages.isNotEmpty()) {
-                    add(
-                        "Enabling bi-weekly acceleration on ${mortgages.first().name} adds one full extra " +
-                            "principal payment per year automatically.",
-                    )
-                }
-            }
-
         val nextAction =
             if (recommendAvalanche) {
                 "Route extra payments to ${highestApr.name} first, then roll its " +
@@ -130,10 +82,59 @@ object OfflineDebtStrategist {
         return AdvisorPlan(
             headline = headline,
             recommendedStrategy = recommended,
-            rationaleBullets = bullets,
-            windfallAllocationTips = windfallTips,
+            rationaleBullets = buildRationaleBullets(highestApr, smallestBalance, comparison, extraMonthlyCents),
+            windfallAllocationTips = buildWindfallTips(active, highestApr, windfalls),
             nextAction = nextAction,
             engineLabel = engineLabel,
         )
     }
+
+    private fun buildRationaleBullets(
+        highestApr: DebtItem,
+        smallestBalance: DebtItem,
+        comparison: StrategyComparison,
+        extraMonthlyCents: Long,
+    ): List<String> =
+        buildList {
+            add(
+                "Highest APR target: ${highestApr.name} at ${CurrencyFormat.formatApr(highestApr.aprBasisPoints)} " +
+                    "(${CurrencyFormat.formatCents(highestApr.currentBalanceCents)} remaining).",
+            )
+            add(
+                "Fastest quick win: ${smallestBalance.name} with " +
+                    "${CurrencyFormat.formatCents(smallestBalance.currentBalanceCents)} left.",
+            )
+            if (comparison.interestSavedVsBaselineCents > 0L) {
+                add(
+                    "Active plan shaves ${CurrencyFormat.formatMonthsDuration(comparison.monthsShavedVsBaseline)} " +
+                        "and ${CurrencyFormat.formatCents(comparison.interestSavedVsBaselineCents)} in interest.",
+                )
+            }
+            if (extraMonthlyCents == 0L) {
+                add("Even +$100/mo in extra rollover accelerates principal thaw meaningfully in year one.")
+            }
+        }
+
+    private fun buildWindfallTips(
+        active: List<DebtItem>,
+        highestApr: DebtItem,
+        windfalls: List<WindfallEvent>,
+    ): List<String> =
+        buildList {
+            if (windfalls.isEmpty()) {
+                add(
+                    "Direct tax refunds or bonuses to ${highestApr.name} " +
+                        "(${CurrencyFormat.formatApr(highestApr.aprBasisPoints)}) for guaranteed risk-free return.",
+                )
+            } else {
+                val totalWf = windfalls.sumOf { it.amountCents }
+                add(
+                    "${windfalls.size} scheduled windfall(s) totaling ${CurrencyFormat.formatCents(totalWf)} " +
+                        "are compounding into your payoff horizon.",
+                )
+            }
+            active.firstOrNull { it.category.supportsBiweeklyDefault }?.let { loan ->
+                add("Bi-weekly acceleration on ${loan.name} adds one full extra principal payment per year.")
+            }
+        }
 }

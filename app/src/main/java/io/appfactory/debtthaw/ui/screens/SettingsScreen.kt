@@ -224,14 +224,19 @@ private fun EncryptedVaultCard(
                     enabled = !isPro || passphrase.length >= 6,
                     modifier = Modifier.weight(1f).testTag("btn_encrypted_backup"),
                 ) {
-                    Text(if (isPro) "Encrypt & Export" else "Unlock Pro", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        text = if (isPro) "Encrypt & Export" else "Unlock Pro",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
+                val hasBackupSource = restorePayload.isNotBlank() || !lastBackup.isNullOrBlank()
                 OutlinedButton(
                     onClick = {
                         val source = restorePayload.ifBlank { lastBackup.orEmpty() }
                         if (source.isNotBlank()) onRestore(source, passphrase)
                     },
-                    enabled = isPro && passphrase.length >= 6 && (restorePayload.isNotBlank() || !lastBackup.isNullOrBlank()),
+                    enabled = isPro && passphrase.length >= 6 && hasBackupSource,
                     modifier = Modifier.weight(1f).testTag("btn_encrypted_restore"),
                 ) {
                     Text("Restore", maxLines = 1, overflow = TextOverflow.Ellipsis)

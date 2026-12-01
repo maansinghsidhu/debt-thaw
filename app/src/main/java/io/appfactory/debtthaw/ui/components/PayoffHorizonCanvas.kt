@@ -45,11 +45,18 @@ import io.appfactory.debtthaw.ui.theme.TabularCaptionStyle
 import io.appfactory.debtthaw.ui.theme.TabularMetricStyle
 import kotlin.math.roundToInt
 
-/**
- * Interactive Dual-Curve Payoff Horizon Chart.
- * Compares Baseline (minimum-only, dashed slate) vs. Accelerated Thaw (solid Glacier Teal)
- * with Glacier-Teal-to-Amber interest-shaved area shading and touch scrub crosshair.
- */
+private data class ChartRenderSpec(
+    val baseline: PayoffSchedule,
+    val accelerated: PayoffSchedule,
+    val maxMonths: Int,
+    val maxBalance: Long,
+    val scrubMonth: Int,
+    val tealColor: Color,
+    val amberColor: Color,
+    val baselineColor: Color,
+    val gridColor: Color,
+)
+
 @Composable
 fun PayoffHorizonCanvas(
     baseline: PayoffSchedule,
@@ -65,6 +72,18 @@ fun PayoffHorizonCanvas(
     val amberColor = MaterialTheme.colorScheme.secondary
     val baselineColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
     val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
+    val renderSpec =
+        ChartRenderSpec(
+            baseline = baseline,
+            accelerated = accelerated,
+            maxMonths = maxMonths,
+            maxBalance = maxBalance,
+            scrubMonth = clampedScrub,
+            tealColor = tealColor,
+            amberColor = amberColor,
+            baselineColor = baselineColor,
+            gridColor = gridColor,
+        )
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -89,18 +108,7 @@ fun PayoffHorizonCanvas(
                 amberColor = amberColor,
             )
             Spacer(modifier = Modifier.height(10.dp))
-            DualCurvePlot(
-                baseline = baseline,
-                accelerated = accelerated,
-                maxMonths = maxMonths,
-                maxBalance = maxBalance,
-                scrubMonth = clampedScrub,
-                onScrubChange = { scrubMonth = it },
-                tealColor = tealColor,
-                amberColor = amberColor,
-                baselineColor = baselineColor,
-                gridColor = gridColor,
-            )
+            DualCurvePlot(spec = renderSpec, onScrubChange = { scrubMonth = it })
             Spacer(modifier = Modifier.height(8.dp))
             ChartFooterReadout(
                 baseline = baseline,
@@ -115,19 +123,11 @@ fun PayoffHorizonCanvas(
 
 @Composable
 private fun DualCurvePlot(
-    baseline: PayoffSchedule,
-    accelerated: PayoffSchedule,
-    maxMonths: Int,
-    maxBalance: Long,
-    scrubMonth: Int,
+    spec: ChartRenderSpec,
     onScrubChange: (Int) -> Unit,
-    tealColor: Color,
-    amberColor: Color,
-    baselineColor: Color,
-    gridColor: Color,
 ) {
-    val latestMaxMonths by rememberUpdatedState(maxMonths)
-    val latestScrub by rememberUpdatedState(scrubMonth)
+    val latestMaxMonths by rememberUpdatedState(spec.maxMonths)
+    val latestScrub by rememberUpdatedState(spec.scrubMonth)
     val latestOnScrub by rememberUpdatedState(onScrubChange)
     val haptics = LocalHapticFeedback.current
 
@@ -154,31 +154,11 @@ private fun DualCurvePlot(
                     }
                 },
     ) {
-        drawPayoffCurves(
-            baseline = baseline,
-            accelerated = accelerated,
-            maxMonths = maxMonths,
-            maxBalance = maxBalance,
-            scrubMonth = scrubMonth,
-            tealColor = tealColor,
-            amberColor = amberColor,
-            baselineColor = baselineColor,
-            gridColor = gridColor,
-        )
+        drawPayoffCurves(spec)
     }
 }
 
-private fun DrawScope.drawPayoffCurves(
-    baseline: PayoffSchedule,
-    accelerated: PayoffSchedule,
-    maxMonths: Int,
-    maxBalance: Long,
-    scrubMonth: Int,
-    tealColor: Color,
-    amberColor: Color,
-    baselineColor: Color,
-    gridColor: Color,
-) {
+private fun DrawScope.drawPayoffCurves(spec: ChartRenderSpec) {
     val padX = 8.dp.toPx()
     val padY = 10.dp.toPx()
     val chartW = (size.width - padX * 2f).coerceAtLeast(1f)
@@ -186,63 +166,80 @@ private fun DrawScope.drawPayoffCurves(
 
     for (step in 0..4) {
         val y = padY + (chartH * step / 4f)
-        drawLine(gridColor, Offset(padX, y), Offset(padX + chartW, y), strokeWidth = 1.dp.toPx())
+        drawLine(spec.gridColor, Offset(padX, y), Offset(padX + chartW, y), strokeWidth = 1.dp.toPx())
     }
 
-    fun xFor(m: Int): Float = padX + (m.toFloat() / maxMonths.toFloat()) * chartW
-
-    fun yFor(cents: Long): Float {
-        val frac = (cents.toDouble() / maxBalance.toDouble()).toFloat().coerceIn(0f, 1f)
-        return padY + chartH * (1f - frac)
+    val xFor: (Int) -> Float = { m -> padX + (m.toFloat() / spec.maxMonths.toFloat()) * chartW }
+    val yFor: (Long) -> Float = { cents ->
+        val frac = (cents.toDouble() / spec.maxBalance.toDouble()).toFloat().coerceIn(0f, 1f)
+        padY + chartH * (1f - frac)
     }
 
-    val samples = minOf(maxMonths, 64)
+    val (basePts, accelPts) = sampleCurvePoints(spec, xFor, yFor)
+    if (basePts.size >= 2) {
+        drawCurvePaths(basePts, accelPts, spec)
+    }
+
+    if (spec.scrubMonth in 1..spec.maxMonths) {
+        val sx = xFor(spec.scrubMonth)
+        drawLine(spec.amberColor, Offset(sx, padY), Offset(sx, padY + chartH), strokeWidth = 1.5.dp.toPx())
+        val aBal = balanceAtMonth(spec.accelerated, spec.scrubMonth)
+        drawCircle(spec.tealColor, radius = 5.dp.toPx(), center = Offset(sx, yFor(aBal)))
+    }
+}
+
+private fun sampleCurvePoints(
+    spec: ChartRenderSpec,
+    xFor: (Int) -> Float,
+    yFor: (Long) -> Float,
+): Pair<List<Offset>, List<Offset>> {
+    val samples = minOf(spec.maxMonths, 64)
     val basePts = ArrayList<Offset>(samples + 1)
     val accelPts = ArrayList<Offset>(samples + 1)
     for (i in 0..samples) {
-        val m = ((i.toFloat() / samples.toFloat()) * maxMonths).roundToInt()
-        val bBal = if (m == 0) baseline.startingBalanceCents else baseline.monthlyRows.getOrNull(m - 1)?.remainingBalanceCents ?: 0L
-        val aBal = if (m == 0) accelerated.startingBalanceCents else accelerated.monthlyRows.getOrNull(m - 1)?.remainingBalanceCents ?: 0L
-        basePts.add(Offset(xFor(m), yFor(bBal)))
-        accelPts.add(Offset(xFor(m), yFor(aBal)))
+        val month = ((i.toFloat() / samples.toFloat()) * spec.maxMonths).roundToInt()
+        basePts.add(Offset(xFor(month), yFor(balanceAtMonth(spec.baseline, month))))
+        accelPts.add(Offset(xFor(month), yFor(balanceAtMonth(spec.accelerated, month))))
+    }
+    return basePts to accelPts
+}
+
+private fun balanceAtMonth(schedule: PayoffSchedule, month: Int): Long =
+    if (month == 0) {
+        schedule.startingBalanceCents
+    } else {
+        schedule.monthlyRows.getOrNull(month - 1)?.remainingBalanceCents ?: 0L
     }
 
-    if (basePts.size >= 2) {
-        val fillPath =
-            Path().apply {
-                moveTo(basePts.first().x, basePts.first().y)
-                basePts.drop(1).forEach { lineTo(it.x, it.y) }
-                accelPts.reversed().forEach { lineTo(it.x, it.y) }
-                close()
-            }
-        drawPath(
-            path = fillPath,
-            brush = Brush.horizontalGradient(listOf(tealColor.copy(alpha = 0.20f), amberColor.copy(alpha = 0.28f))),
-        )
-        val basePath =
-            Path().apply {
-                moveTo(basePts.first().x, basePts.first().y)
-                basePts.drop(1).forEach { lineTo(it.x, it.y) }
-            }
-        drawPath(
-            path = basePath,
-            color = baselineColor,
-            style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))),
-        )
-        val accelPath =
-            Path().apply {
-                moveTo(accelPts.first().x, accelPts.first().y)
-                accelPts.drop(1).forEach { lineTo(it.x, it.y) }
-            }
-        drawPath(accelPath, tealColor, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
-    }
+private fun DrawScope.drawCurvePaths(
+    basePts: List<Offset>,
+    accelPts: List<Offset>,
+    spec: ChartRenderSpec,
+) {
+    val fillPath =
+        Path().apply {
+            moveTo(basePts.first().x, basePts.first().y)
+            basePts.drop(1).forEach { lineTo(it.x, it.y) }
+            accelPts.reversed().forEach { lineTo(it.x, it.y) }
+            close()
+        }
+    val gradient = listOf(spec.tealColor.copy(alpha = 0.20f), spec.amberColor.copy(alpha = 0.28f))
+    drawPath(path = fillPath, brush = Brush.horizontalGradient(gradient))
 
-    if (scrubMonth in 1..maxMonths) {
-        val sx = xFor(scrubMonth)
-        drawLine(amberColor, Offset(sx, padY), Offset(sx, padY + chartH), strokeWidth = 1.5.dp.toPx())
-        val aBal = accelerated.monthlyRows.getOrNull(scrubMonth - 1)?.remainingBalanceCents ?: 0L
-        drawCircle(tealColor, radius = 5.dp.toPx(), center = Offset(sx, yFor(aBal)))
-    }
+    val basePath =
+        Path().apply {
+            moveTo(basePts.first().x, basePts.first().y)
+            basePts.drop(1).forEach { lineTo(it.x, it.y) }
+        }
+    val dash = PathEffect.dashPathEffect(floatArrayOf(12f, 8f))
+    drawPath(basePath, spec.baselineColor, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, pathEffect = dash))
+
+    val accelPath =
+        Path().apply {
+            moveTo(accelPts.first().x, accelPts.first().y)
+            accelPts.drop(1).forEach { lineTo(it.x, it.y) }
+        }
+    drawPath(accelPath, spec.tealColor, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
 }
 
 @Composable

@@ -377,8 +377,9 @@ private fun DebtAccountCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        val aprStr = CurrencyFormat.formatApr(debt.aprBasisPoints)
                         Text(
-                            text = "${debt.category.displayName}  •  APR ${CurrencyFormat.formatApr(debt.aprBasisPoints)}",
+                            text = "${debt.category.displayName}  •  APR $aprStr",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -403,41 +404,61 @@ private fun DebtAccountCard(
                     )
                 }
             }
+            DebtAccountActionsRow(
+                debt = debt,
+                showReorderControls = showReorderControls,
+                onLogPayment = onLogPayment,
+                onEdit = onEdit,
+                onDelete = onDelete,
+                onMoveUp = onMoveUp,
+                onMoveDown = onMoveDown,
+            )
+        }
+    }
+}
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                FilledTonalButton(
-                    onClick = onLogPayment,
-                    enabled = !debt.isPaidOff,
-                    modifier = Modifier.testTag("btn_log_payment_${debt.id}"),
-                ) {
-                    Icon(Icons.Rounded.Payments, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = if (debt.isPaidOff) "Paid Off" else "Log Payment",
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+@Composable
+private fun DebtAccountActionsRow(
+    debt: DebtItem,
+    showReorderControls: Boolean,
+    onLogPayment: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FilledTonalButton(
+            onClick = onLogPayment,
+            enabled = !debt.isPaidOff,
+            modifier = Modifier.testTag("btn_log_payment_${debt.id}"),
+        ) {
+            Icon(Icons.Rounded.Payments, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = if (debt.isPaidOff) "Paid Off" else "Log Payment",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (showReorderControls) {
+                IconButton(onClick = onMoveUp) {
+                    Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move priority up")
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (showReorderControls) {
-                        IconButton(onClick = onMoveUp) {
-                            Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move priority up")
-                        }
-                        IconButton(onClick = onMoveDown) {
-                            Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move priority down")
-                        }
-                    }
-                    IconButton(onClick = onEdit) {
-                        Icon(Icons.Rounded.Edit, contentDescription = "Edit ${debt.name}")
-                    }
-                    IconButton(onClick = onDelete) {
-                        Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete ${debt.name}")
-                    }
+                IconButton(onClick = onMoveDown) {
+                    Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move priority down")
                 }
+            }
+            IconButton(onClick = onEdit) {
+                Icon(Icons.Rounded.Edit, contentDescription = "Edit ${debt.name}")
+            }
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete ${debt.name}")
             }
         }
     }

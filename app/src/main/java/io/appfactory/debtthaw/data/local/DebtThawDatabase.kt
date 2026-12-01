@@ -23,16 +23,17 @@ abstract class DebtThawDatabase : RoomDatabase() {
 
     companion object {
         @Volatile
-        private var INSTANCE: DebtThawDatabase? = null
+        private var instance: DebtThawDatabase? = null
 
-        fun build(context: Context): DebtThawDatabase {
-            return INSTANCE ?: synchronized(this) {
-                INSTANCE ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    DebtThawDatabase::class.java,
-                    "debt_thaw.db",
-                ).build().also { INSTANCE = it }
+        fun build(context: Context): DebtThawDatabase =
+            instance ?: synchronized(this) {
+                instance ?: Room
+                    .databaseBuilder(
+                        context.applicationContext,
+                        DebtThawDatabase::class.java,
+                        "debt_thaw.db",
+                    ).build()
+                    .also { instance = it }
             }
-        }
     }
 }

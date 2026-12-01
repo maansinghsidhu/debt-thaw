@@ -233,6 +233,7 @@ class AmortizationEngineTest {
         assertNull(CurrencyFormat.parseAprToBasisPoints("abc"))
     }
 
+    @Suppress("LongParameterList")
     private fun sampleDebt(
         id: Long,
         name: String,

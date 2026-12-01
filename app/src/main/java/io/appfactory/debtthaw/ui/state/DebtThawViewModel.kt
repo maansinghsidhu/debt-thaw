@@ -1,13 +1,11 @@
 package io.appfactory.debtthaw.ui.state
 
 import android.app.Activity
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.appfactory.debtthaw.AppContainer
 import io.appfactory.debtthaw.data.preferences.UserPreferences
-import io.appfactory.debtthaw.data.preferences.UserPreferencesRepository
-import io.appfactory.debtthaw.data.repository.DebtThawRepository
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.engine.MilestoneEngine
@@ -19,12 +17,10 @@ import io.appfactory.debtthaw.domain.model.RefinanceInput
 import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.domain.model.WindfallEvent
-import io.appfactory.debtthaw.platform.AccountAuthRepository
+import io.appfactory.debtthaw.platform.AccountState
 import io.appfactory.debtthaw.platform.AdvisorPlan
-import io.appfactory.debtthaw.platform.AiAdvisorRepository
 import io.appfactory.debtthaw.platform.AppTier
-import io.appfactory.debtthaw.platform.EntitlementRepository
-import io.appfactory.debtthaw.platform.PdfScheduleExporter
+import io.appfactory.debtthaw.platform.EntitlementSource
 import io.appfactory.debtthaw.platform.WidgetSnapshot
 import io.appfactory.debtthaw.platform.WidgetSnapshotStore
 import kotlinx.coroutines.Dispatchers
@@ -98,22 +94,16 @@ private data class LocalTransientState(
 )
 
 class DebtThawViewModel(
-    private val appContext: Context,
-    private val repository: DebtThawRepository,
-    private val preferencesRepository: UserPreferencesRepository,
-    private val entitlementRepository: EntitlementRepository,
-    private val accountAuthRepository: AccountAuthRepository,
-    private val aiAdvisorRepository: AiAdvisorRepository,
-    private val pdfScheduleExporter: PdfScheduleExporter,
+    private val container: AppContainer,
 ) : ViewModel() {
     private val localState = MutableStateFlow(LocalTransientState())
 
     private val coreDataFlow =
         combine(
-            repository.debts,
-            repository.payments,
-            repository.windfalls,
-            preferencesRepository.preferences,
+            container.repository.debts,
+            container.repository.payments,
+            container.repository.windfalls,
+            container.preferencesRepository.preferences,
         ) { debts, payments, windfalls, prefs ->
             CoreBundle(debts, payments, windfalls, prefs)
         }
@@ -121,23 +111,23 @@ class DebtThawViewModel(
     val uiState: StateFlow<DebtThawUiState> =
         combine(
             coreDataFlow,
-            entitlementRepository.tier,
-            entitlementRepository.source,
-            accountAuthRepository.accountState,
+            container.entitlementRepository.tier,
+            container.entitlementRepository.source,
+            container.accountAuthRepository.accountState,
             localState,
         ) { core, tier, source, account, transient ->
             buildUiState(core, tier, source, account, transient)
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
-            initialValue = DebtThawUiState(advisorEngineDescription = aiAdvisorRepository.engineDescription),
+            initialValue = DebtThawUiState(advisorEngineDescription = container.aiAdvisorRepository.engineDescription),
         )
 
     private fun buildUiState(
         core: CoreBundle,
         tier: AppTier,
-        source: io.appfactory.debtthaw.platform.EntitlementSource,
-        account: io.appfactory.debtthaw.platform.AccountState,
+        source: EntitlementSource,
+        account: AccountState,
         transient: LocalTransientState,
     ): DebtThawUiState {
         val isPro = tier == AppTier.PRO
@@ -175,7 +165,7 @@ class DebtThawViewModel(
                     CurrencyFormat.formatYearMonth(comparison.activeSchedule.debtFreeDate)
                 }
             WidgetSnapshotStore.save(
-                appContext,
+                container.appContext,
                 WidgetSnapshot(
                     debtFreeDateLabel = dateLabel,
                     thawedPercent = (thawedFraction * 100f).toInt(),
@@ -183,7 +173,7 @@ class DebtThawViewModel(
                     strategyLabel = effectiveStrategy.displayName,
                 ),
             )
-            viewModelScope.launch(Dispatchers.IO) { WidgetSnapshotStore.refreshWidgets(appContext) }
+            viewModelScope.launch(Dispatchers.IO) { WidgetSnapshotStore.refreshWidgets(container.appContext) }
         }
 
         return DebtThawUiState(
@@ -205,7 +195,7 @@ class DebtThawViewModel(
             effectiveBiweeklyBoost = effectiveBiweekly,
             advisorPlan = if (isPro) transient.advisorPlan else null,
             isAdvisorLoading = transient.isAdvisorLoading,
-            advisorEngineDescription = aiAdvisorRepository.engineDescription,
+            advisorEngineDescription = container.aiAdvisorRepository.engineDescription,
             refinanceInput = transient.refinanceInput,
             refinanceAnalysis = RefinanceAnalyzer.analyze(transient.refinanceInput),
             lastEncryptedBackup = transient.lastEncryptedBackup,
@@ -214,43 +204,102 @@ class DebtThawViewModel(
     }
 
     fun onAction(action: DebtThawAction) {
+        if (handleLedgerAction(action)) return
+        if (handleSimAndExportAction(action)) return
+        handleSettingsAction(action)
+    }
+
+    private fun handleLedgerAction(action: DebtThawAction): Boolean =
         when (action) {
-            is DebtThawAction.UpsertDebt -> runIo("Saved ${action.debt.name}") { repository.upsertDebt(action.debt) }
-            is DebtThawAction.DeleteDebt -> runIo("Debt removed") { repository.deleteDebt(action.debtId) }
-            is DebtThawAction.LogPayment ->
+            is DebtThawAction.UpsertDebt -> {
+                runIo("Saved ${action.debt.name}") { container.repository.upsertDebt(action.debt) }
+                true
+            }
+            is DebtThawAction.DeleteDebt -> {
+                runIo("Debt removed") { container.repository.deleteDebt(action.debtId) }
+                true
+            }
+            is DebtThawAction.LogPayment -> {
                 runIo("Logged ${CurrencyFormat.formatCents(action.amountCents)} payment") {
-                    repository.logPayment(action.debtId, action.amountCents, action.isExtra, action.note)
+                    container.repository.logPayment(action.debtId, action.amountCents, action.isExtra, action.note)
                 }
-            is DebtThawAction.MoveDebtOrder -> runIo(null) { repository.moveDebtOrder(action.debtId, action.moveUp) }
-            DebtThawAction.LoadSamplePortfolio ->
+                true
+            }
+            is DebtThawAction.MoveDebtOrder -> {
+                runIo(null) { container.repository.moveDebtOrder(action.debtId, action.moveUp) }
+                true
+            }
+            DebtThawAction.LoadSamplePortfolio -> {
                 runIo("Loaded 3 sample debts offline") {
-                    repository.loadSamplePortfolio()
-                    preferencesRepository.setOnboardingCompleted(true)
+                    container.repository.loadSamplePortfolio()
+                    container.preferencesRepository.setOnboardingCompleted(true)
                 }
-            is DebtThawAction.SelectStrategy -> runIo(null) { preferencesRepository.setStrategy(action.strategy) }
-            is DebtThawAction.SetExtraMonthly -> runIo(null) { preferencesRepository.setExtraMonthlyCents(action.cents) }
-            is DebtThawAction.SetBiweeklyBoost ->
-                runIo(null) { preferencesRepository.setBiweeklyBoostEnabled(action.enabled) }
-            is DebtThawAction.AddWindfall ->
-                runIo("Added ${action.windfall.label} windfall") { repository.upsertWindfall(action.windfall) }
-            is DebtThawAction.DeleteWindfall -> runIo(null) { repository.deleteWindfall(action.windfallId) }
-            is DebtThawAction.UpdateRefinance -> localState.value = localState.value.copy(refinanceInput = action.input)
-            DebtThawAction.GenerateAiPlan -> generateAiStrategyPlan()
-            DebtThawAction.ExportPdf -> exportSchedule(asPdf = true)
-            DebtThawAction.ExportCsv -> exportSchedule(asPdf = false)
+                true
+            }
+            else -> false
+        }
+
+    private fun handleSimAndExportAction(action: DebtThawAction): Boolean =
+        when (action) {
+            is DebtThawAction.SelectStrategy -> {
+                runIo(null) { container.preferencesRepository.setStrategy(action.strategy) }
+                true
+            }
+            is DebtThawAction.SetExtraMonthly -> {
+                runIo(null) { container.preferencesRepository.setExtraMonthlyCents(action.cents) }
+                true
+            }
+            is DebtThawAction.SetBiweeklyBoost -> {
+                runIo(null) { container.preferencesRepository.setBiweeklyBoostEnabled(action.enabled) }
+                true
+            }
+            is DebtThawAction.AddWindfall -> {
+                runIo("Added ${action.windfall.label} windfall") {
+                    container.repository.upsertWindfall(action.windfall)
+                }
+                true
+            }
+            is DebtThawAction.DeleteWindfall -> {
+                runIo(null) { container.repository.deleteWindfall(action.windfallId) }
+                true
+            }
+            is DebtThawAction.UpdateRefinance -> {
+                localState.value = localState.value.copy(refinanceInput = action.input)
+                true
+            }
+            DebtThawAction.GenerateAiPlan -> {
+                generateAiStrategyPlan()
+                true
+            }
+            DebtThawAction.ExportPdf -> {
+                exportSchedule(asPdf = true)
+                true
+            }
+            DebtThawAction.ExportCsv -> {
+                exportSchedule(asPdf = false)
+                true
+            }
+            else -> false
+        }
+
+    private fun handleSettingsAction(action: DebtThawAction) {
+        when (action) {
             is DebtThawAction.ExportEncryptedBackup -> exportBackup(action.passphrase)
             is DebtThawAction.RestoreEncryptedBackup -> restoreBackup(action.envelope, action.passphrase)
             is DebtThawAction.SetPreviewTier ->
                 runIo(if (action.tier == AppTier.PRO) "Pro Preview unlocked" else "Switched to Free tier") {
-                    entitlementRepository.setPreviewTier(action.tier)
+                    container.entitlementRepository.setPreviewTier(action.tier)
                 }
-            is DebtThawAction.SetThemeMode -> runIo(null) { preferencesRepository.setThemeMode(action.mode) }
+            is DebtThawAction.SetThemeMode ->
+                runIo(null) { container.preferencesRepository.setThemeMode(action.mode) }
             is DebtThawAction.SetDynamicColor ->
-                runIo(null) { preferencesRepository.setDynamicColorEnabled(action.enabled) }
-            DebtThawAction.CompleteOnboarding -> runIo(null) { preferencesRepository.setOnboardingCompleted(true) }
+                runIo(null) { container.preferencesRepository.setDynamicColorEnabled(action.enabled) }
+            DebtThawAction.CompleteOnboarding ->
+                runIo(null) { container.preferencesRepository.setOnboardingCompleted(true) }
             is DebtThawAction.SignIn -> handleSignIn(action.activity)
-            DebtThawAction.SignOut -> runIo("Signed out") { accountAuthRepository.signOut() }
+            DebtThawAction.SignOut -> runIo("Signed out") { container.accountAuthRepository.signOut() }
             DebtThawAction.ClearStatus -> localState.value = localState.value.copy(statusMessage = null)
+            else -> Unit
         }
     }
 
@@ -271,7 +320,7 @@ class DebtThawViewModel(
             localState.value = localState.value.copy(isAdvisorLoading = true)
             val result =
                 withContext(Dispatchers.IO) {
-                    aiAdvisorRepository.generateStrategyPlan(
+                    container.aiAdvisorRepository.generateStrategyPlan(
                         debts = snapshot.debts,
                         comparison = snapshot.comparison,
                         extraMonthlyCents = snapshot.effectiveExtraMonthlyCents,
@@ -279,8 +328,9 @@ class DebtThawViewModel(
                     )
                 }
             result
-                .onSuccess { plan -> localState.value = localState.value.copy(advisorPlan = plan, isAdvisorLoading = false) }
-                .onFailure { err ->
+                .onSuccess { plan ->
+                    localState.value = localState.value.copy(advisorPlan = plan, isAdvisorLoading = false)
+                }.onFailure { err ->
                     localState.value =
                         localState.value.copy(
                             isAdvisorLoading = false,
@@ -295,15 +345,15 @@ class DebtThawViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val res =
                 if (asPdf) {
-                    pdfScheduleExporter.exportSchedulePdf(schedule)
+                    container.pdfScheduleExporter.exportSchedulePdf(schedule)
                 } else {
-                    pdfScheduleExporter.exportScheduleCsv(schedule)
+                    container.pdfScheduleExporter.exportScheduleCsv(schedule)
                 }
             res
                 .onSuccess { file ->
                     val mime = if (asPdf) "application/pdf" else "text/csv"
                     val title = if (asPdf) "Share Amortization PDF" else "Share Amortization CSV"
-                    withContext(Dispatchers.Main) { pdfScheduleExporter.shareFile(file, mime, title) }
+                    withContext(Dispatchers.Main) { container.pdfScheduleExporter.shareFile(file, mime, title) }
                     postStatus(if (asPdf) "Exported Printable PDF" else "Exported CSV Schedule")
                 }.onFailure { postStatus("Export failed: ${it.message}") }
         }
@@ -311,13 +361,17 @@ class DebtThawViewModel(
 
     private fun exportBackup(passphrase: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository
+            container.repository
                 .exportEncryptedBackup(passphrase)
                 .onSuccess { envelope ->
                     localState.value = localState.value.copy(lastEncryptedBackup = envelope)
-                    pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
+                    container.pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
                         withContext(Dispatchers.Main) {
-                            pdfScheduleExporter.shareFile(file, "application/octet-stream", "Save Encrypted Vault")
+                            container.pdfScheduleExporter.shareFile(
+                                file,
+                                "application/octet-stream",
+                                "Save Encrypted Vault",
+                            )
                         }
                     }
                     postStatus("AES-256-GCM encrypted backup ready")
@@ -327,7 +381,7 @@ class DebtThawViewModel(
 
     private fun restoreBackup(envelope: String, passphrase: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            repository
+            container.repository
                 .restoreEncryptedBackup(envelope, passphrase)
                 .onSuccess { count -> postStatus("Restored $count debt account(s)") }
                 .onFailure { postStatus("Restore failed: wrong passphrase or invalid vault") }
@@ -336,7 +390,7 @@ class DebtThawViewModel(
 
     private fun handleSignIn(activity: Activity?) {
         viewModelScope.launch {
-            accountAuthRepository
+            container.accountAuthRepository
                 .signIn(activity)
                 .onSuccess { postStatus("Signed in as ${it.displayName}") }
                 .onFailure { postStatus(it.message ?: "Sign-in cancelled") }
@@ -355,24 +409,9 @@ class DebtThawViewModel(
     )
 
     class Factory(
-        private val appContext: Context,
-        private val repository: DebtThawRepository,
-        private val preferencesRepository: UserPreferencesRepository,
-        private val entitlementRepository: EntitlementRepository,
-        private val accountAuthRepository: AccountAuthRepository,
-        private val aiAdvisorRepository: AiAdvisorRepository,
-        private val pdfScheduleExporter: PdfScheduleExporter,
+        private val container: AppContainer,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            DebtThawViewModel(
-                appContext = appContext,
-                repository = repository,
-                preferencesRepository = preferencesRepository,
-                entitlementRepository = entitlementRepository,
-                accountAuthRepository = accountAuthRepository,
-                aiAdvisorRepository = aiAdvisorRepository,
-                pdfScheduleExporter = pdfScheduleExporter,
-            ) as T
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = DebtThawViewModel(container) as T
     }
 }

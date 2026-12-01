@@ -206,7 +206,7 @@ class RefinanceMilestoneVaultTest {
     }
 
     @Test
-    fun offlineDebtStrategist_buildPlan_returnsActionableAvalancheAndSnowballPlans() {
+    fun offlineDebtStrategist_buildPlan_recommendsAvalancheWhenAprSpreadIsHigh() {
         val avalancheDebts =
             listOf(
                 DebtItem(
@@ -253,7 +253,10 @@ class RefinanceMilestoneVaultTest {
         assertTrue(avalanchePlan.rationaleBullets.isNotEmpty())
         assertTrue(avalanchePlan.windfallAllocationTips.isNotEmpty())
         assertTrue(avalanchePlan.nextAction.contains("High APR Card"))
+    }
 
+    @Test
+    fun offlineDebtStrategist_buildPlan_recommendsSnowballWhenAprSpreadIsNarrow() {
         val snowballDebts =
             listOf(
                 DebtItem(

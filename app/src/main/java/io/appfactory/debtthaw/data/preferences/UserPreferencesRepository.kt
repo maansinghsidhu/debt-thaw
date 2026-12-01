@@ -30,55 +30,55 @@ class UserPreferencesRepository(
     constructor(context: Context) : this(context.userPrefsDataStore)
 
     private object Keys {
-        val STRATEGY = stringPreferencesKey("selected_strategy")
-        val EXTRA_MONTHLY_CENTS = longPreferencesKey("extra_monthly_cents")
-        val BIWEEKLY_BOOST = booleanPreferencesKey("biweekly_boost_enabled")
-        val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color_enabled")
-        val THEME_MODE = stringPreferencesKey("theme_mode")
-        val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
+        val strategy = stringPreferencesKey("selected_strategy")
+        val extraMonthlyCents = longPreferencesKey("extra_monthly_cents")
+        val biweeklyBoost = booleanPreferencesKey("biweekly_boost_enabled")
+        val dynamicColor = booleanPreferencesKey("dynamic_color_enabled")
+        val themeMode = stringPreferencesKey("theme_mode")
+        val onboardingCompleted = booleanPreferencesKey("onboarding_completed")
     }
 
     val preferences: Flow<UserPreferences> =
         dataStore.data.map { prefs ->
             val strategy =
                 runCatching {
-                    PayoffStrategy.valueOf(prefs[Keys.STRATEGY] ?: PayoffStrategy.AVALANCHE.name)
+                    PayoffStrategy.valueOf(prefs[Keys.strategy] ?: PayoffStrategy.AVALANCHE.name)
                 }.getOrDefault(PayoffStrategy.AVALANCHE)
             val themeMode =
                 runCatching {
-                    ThemeMode.valueOf(prefs[Keys.THEME_MODE] ?: ThemeMode.SYSTEM.name)
+                    ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
                 }.getOrDefault(ThemeMode.SYSTEM)
             UserPreferences(
                 selectedStrategy = strategy,
-                extraMonthlyCents = (prefs[Keys.EXTRA_MONTHLY_CENTS] ?: 0L).coerceAtLeast(0L),
-                biweeklyBoostEnabled = prefs[Keys.BIWEEKLY_BOOST] ?: false,
-                dynamicColorEnabled = prefs[Keys.DYNAMIC_COLOR] ?: false,
+                extraMonthlyCents = (prefs[Keys.extraMonthlyCents] ?: 0L).coerceAtLeast(0L),
+                biweeklyBoostEnabled = prefs[Keys.biweeklyBoost] ?: false,
+                dynamicColorEnabled = prefs[Keys.dynamicColor] ?: false,
                 themeMode = themeMode,
-                onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
+                onboardingCompleted = prefs[Keys.onboardingCompleted] ?: false,
             )
         }
 
     suspend fun setStrategy(strategy: PayoffStrategy) {
-        dataStore.edit { it[Keys.STRATEGY] = strategy.name }
+        dataStore.edit { it[Keys.strategy] = strategy.name }
     }
 
     suspend fun setExtraMonthlyCents(cents: Long) {
-        dataStore.edit { it[Keys.EXTRA_MONTHLY_CENTS] = cents.coerceAtLeast(0L) }
+        dataStore.edit { it[Keys.extraMonthlyCents] = cents.coerceAtLeast(0L) }
     }
 
     suspend fun setBiweeklyBoostEnabled(enabled: Boolean) {
-        dataStore.edit { it[Keys.BIWEEKLY_BOOST] = enabled }
+        dataStore.edit { it[Keys.biweeklyBoost] = enabled }
     }
 
     suspend fun setDynamicColorEnabled(enabled: Boolean) {
-        dataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
+        dataStore.edit { it[Keys.dynamicColor] = enabled }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {
-        dataStore.edit { it[Keys.THEME_MODE] = mode.name }
+        dataStore.edit { it[Keys.themeMode] = mode.name }
     }
 
     suspend fun setOnboardingCompleted(completed: Boolean) {
-        dataStore.edit { it[Keys.ONBOARDING_COMPLETED] = completed }
+        dataStore.edit { it[Keys.onboardingCompleted] = completed }
     }
 }

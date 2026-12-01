@@ -6,7 +6,6 @@ import io.appfactory.debtthaw.domain.model.PayoffSchedule
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.StrategyComparison
-import io.appfactory.debtthaw.domain.model.WindfallEvent
 import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
@@ -18,14 +17,22 @@ import java.math.RoundingMode
  */
 object AmortizationEngine {
     const val MAX_MONTHS: Int = 600
-    private val BASIS_DIVISOR = BigDecimal(120_000)
-    private val TWELVE = BigDecimal(12)
-    private val MATH_CONTEXT = MathContext.DECIMAL128
+    private val basisDivisor = BigDecimal(120_000)
+    private val twelve = BigDecimal(12)
+    private val mathContext = MathContext.DECIMAL128
 
     private data class MutableDebtState(
         val item: DebtItem,
         var balanceCents: Long,
         var paidOff: Boolean = false,
+    )
+
+    private data class MonthAccumulator(
+        var interest: Long = 0L,
+        var payment: Long = 0L,
+        var freedMinimumPool: Long = 0L,
+        var untargetedWindfallPool: Long = 0L,
+        val newlyPaidOff: MutableList<String> = mutableListOf(),
     )
 
     fun compareStrategies(
@@ -50,36 +57,24 @@ object AmortizationEngine {
                 PayoffStrategy.AVALANCHE -> avalanche
                 PayoffStrategy.CUSTOM -> custom
             }
-        val interestSaved = (baseline.totalInterestCents - active.totalInterestCents).coerceAtLeast(0L)
-        val monthsShaved = (baseline.monthsToPayoff - active.monthsToPayoff).coerceAtLeast(0)
-        val avVsSnowInterest = snowball.totalInterestCents - avalanche.totalInterestCents
-        val avVsSnowMonths = snowball.monthsToPayoff - avalanche.monthsToPayoff
-
         return StrategyComparison(
             baselineSchedule = baseline,
             snowballSchedule = snowball,
             avalancheSchedule = avalanche,
             customSchedule = custom,
             activeSchedule = active,
-            interestSavedVsBaselineCents = interestSaved,
-            monthsShavedVsBaseline = monthsShaved,
-            avalancheVsSnowballInterestDeltaCents = avVsSnowInterest,
-            avalancheVsSnowballMonthsDelta = avVsSnowMonths,
+            interestSavedVsBaselineCents = (baseline.totalInterestCents - active.totalInterestCents).coerceAtLeast(0L),
+            monthsShavedVsBaseline = (baseline.monthsToPayoff - active.monthsToPayoff).coerceAtLeast(0),
+            avalancheVsSnowballInterestDeltaCents = snowball.totalInterestCents - avalanche.totalInterestCents,
+            avalancheVsSnowballMonthsDelta = snowball.monthsToPayoff - avalanche.monthsToPayoff,
         )
     }
 
-    /**
-     * Baseline: minimum payments only with NO rollover when a debt finishes.
-     * Represents paying each debt's minimum independently without DebtThaw acceleration.
-     */
     fun simulateBaseline(
         debts: List<DebtItem>,
         config: SimulationConfig,
     ): PayoffSchedule = runSimulation(debts = debts, config = config, enableRollover = false)
 
-    /**
-     * Accelerated payoff with full rollover of freed minimum payments + extra monthly + windfalls.
-     */
     fun simulate(
         debts: List<DebtItem>,
         config: SimulationConfig,
@@ -119,7 +114,6 @@ object AmortizationEngine {
             rows.add(row)
         }
 
-        val capped = states.any { it.balanceCents > 0L }
         return PayoffSchedule(
             strategy = config.strategy,
             monthsToPayoff = month,
@@ -128,7 +122,7 @@ object AmortizationEngine {
             totalPaidCents = totalPaid,
             startingBalanceCents = startingBalance,
             monthlyRows = rows,
-            cappedAtMaxMonths = capped,
+            cappedAtMaxMonths = states.any { it.balanceCents > 0L },
         )
     }
 
@@ -139,96 +133,114 @@ object AmortizationEngine {
         enableRollover: Boolean,
         priorCumulativeInterest: Long,
     ): MonthlyAmortizationRow {
-        var monthInterest = 0L
-        var monthPayment = 0L
-        var freedMinimumPool = 0L
-        val newlyPaidOff = mutableListOf<String>()
-
-        // Step 1: Accrue monthly interest on each active debt
-        for (state in states) {
-            if (state.balanceCents <= 0L) {
-                if (enableRollover) {
-                    freedMinimumPool += effectiveMinimumCents(state.item, config.biweeklyBoostEnabled)
-                }
-                continue
-            }
-            val interest = computeMonthlyInterestCents(state.balanceCents, state.item.aprBasisPoints)
-            state.balanceCents += interest
-            monthInterest += interest
-        }
-
-        // Step 2: Pay minimum payments on every active debt
-        for (state in states) {
-            if (state.balanceCents <= 0L) continue
-            val minDue = effectiveMinimumCents(state.item, config.biweeklyBoostEnabled)
-            val paid = minOf(state.balanceCents, minDue)
-            state.balanceCents -= paid
-            monthPayment += paid
-            if (enableRollover && paid < minDue) {
-                freedMinimumPool += (minDue - paid)
-            }
-            if (state.balanceCents == 0L && !state.paidOff) {
-                state.paidOff = true
-                newlyPaidOff.add(state.item.name)
-            }
-        }
-
-        // Step 3: Apply targeted windfalls for this month
-        val monthWindfalls = config.windfalls.filter { it.monthOffset == month && it.amountCents > 0L }
-        var untargetedWindfallPool = 0L
-        for (wf in monthWindfalls) {
-            if (wf.targetDebtId != null) {
-                val target = states.firstOrNull { it.item.id == wf.targetDebtId && it.balanceCents > 0L }
-                if (target != null) {
-                    val paid = minOf(target.balanceCents, wf.amountCents)
-                    target.balanceCents -= paid
-                    monthPayment += paid
-                    untargetedWindfallPool += (wf.amountCents - paid)
-                    if (target.balanceCents == 0L && !target.paidOff) {
-                        target.paidOff = true
-                        newlyPaidOff.add(target.item.name)
-                    }
-                } else {
-                    untargetedWindfallPool += wf.amountCents
-                }
-            } else {
-                untargetedWindfallPool += wf.amountCents
-            }
-        }
-
-        // Step 4: Allocate rollover + recurring extra + untargeted windfalls in strategy priority order
-        var extraPool =
-            (if (enableRollover) freedMinimumPool else 0L) +
+        val acc = MonthAccumulator()
+        accrueMonthlyInterest(states, config.biweeklyBoostEnabled, enableRollover, acc)
+        payMinimums(states, config.biweeklyBoostEnabled, enableRollover, acc)
+        applyWindfalls(month, states, config, acc)
+        val extraPool =
+            (if (enableRollover) acc.freedMinimumPool else 0L) +
                 config.extraMonthlyCents.coerceAtLeast(0L) +
-                untargetedWindfallPool
-
-        if (extraPool > 0L) {
-            val ordered = orderByStrategy(states.filter { it.balanceCents > 0L }, config.strategy)
-            for (state in ordered) {
-                if (extraPool <= 0L) break
-                val paid = minOf(state.balanceCents, extraPool)
-                state.balanceCents -= paid
-                extraPool -= paid
-                monthPayment += paid
-                if (state.balanceCents == 0L && !state.paidOff) {
-                    state.paidOff = true
-                    newlyPaidOff.add(state.item.name)
-                }
-            }
-        }
+                acc.untargetedWindfallPool
+        allocateExtraPool(states, config.strategy, extraPool, acc)
 
         val remainingTotal = states.sumOf { it.balanceCents }
-        val principalPaid = (monthPayment - monthInterest).coerceAtLeast(0L)
+        val principalPaid = (acc.payment - acc.interest).coerceAtLeast(0L)
         return MonthlyAmortizationRow(
             monthIndex = month,
             yearMonth = config.startYearMonth.plusMonths(month.toLong()),
-            totalPaymentCents = monthPayment,
+            totalPaymentCents = acc.payment,
             principalPaidCents = principalPaid,
-            interestPaidCents = monthInterest,
+            interestPaidCents = acc.interest,
             remainingBalanceCents = remainingTotal,
-            cumulativeInterestCents = priorCumulativeInterest + monthInterest,
-            paidOffDebtNames = newlyPaidOff,
+            cumulativeInterestCents = priorCumulativeInterest + acc.interest,
+            paidOffDebtNames = acc.newlyPaidOff,
         )
+    }
+
+    private fun accrueMonthlyInterest(
+        states: List<MutableDebtState>,
+        biweeklyBoost: Boolean,
+        enableRollover: Boolean,
+        acc: MonthAccumulator,
+    ) {
+        for (state in states) {
+            if (state.balanceCents <= 0L) {
+                if (enableRollover) {
+                    acc.freedMinimumPool += effectiveMinimumCents(state.item, biweeklyBoost)
+                }
+            } else {
+                val interest = computeMonthlyInterestCents(state.balanceCents, state.item.aprBasisPoints)
+                state.balanceCents += interest
+                acc.interest += interest
+            }
+        }
+    }
+
+    private fun payMinimums(
+        states: List<MutableDebtState>,
+        biweeklyBoost: Boolean,
+        enableRollover: Boolean,
+        acc: MonthAccumulator,
+    ) {
+        for (state in states) {
+            if (state.balanceCents <= 0L) continue
+            val minDue = effectiveMinimumCents(state.item, biweeklyBoost)
+            val paid = minOf(state.balanceCents, minDue)
+            state.balanceCents -= paid
+            acc.payment += paid
+            if (enableRollover && paid < minDue) {
+                acc.freedMinimumPool += (minDue - paid)
+            }
+            markPaidOffIfZero(state, acc)
+        }
+    }
+
+    private fun applyWindfalls(
+        month: Int,
+        states: List<MutableDebtState>,
+        config: SimulationConfig,
+        acc: MonthAccumulator,
+    ) {
+        val monthWindfalls = config.windfalls.filter { it.monthOffset == month && it.amountCents > 0L }
+        for (wf in monthWindfalls) {
+            val target =
+                wf.targetDebtId?.let { id -> states.firstOrNull { it.item.id == id && it.balanceCents > 0L } }
+            if (target != null) {
+                val paid = minOf(target.balanceCents, wf.amountCents)
+                target.balanceCents -= paid
+                acc.payment += paid
+                acc.untargetedWindfallPool += (wf.amountCents - paid)
+                markPaidOffIfZero(target, acc)
+            } else {
+                acc.untargetedWindfallPool += wf.amountCents
+            }
+        }
+    }
+
+    private fun allocateExtraPool(
+        states: List<MutableDebtState>,
+        strategy: PayoffStrategy,
+        initialExtraPool: Long,
+        acc: MonthAccumulator,
+    ) {
+        var extraPool = initialExtraPool
+        if (extraPool <= 0L) return
+        val ordered = orderByStrategy(states.filter { it.balanceCents > 0L }, strategy)
+        for (state in ordered) {
+            if (extraPool <= 0L) break
+            val paid = minOf(state.balanceCents, extraPool)
+            state.balanceCents -= paid
+            extraPool -= paid
+            acc.payment += paid
+            markPaidOffIfZero(state, acc)
+        }
+    }
+
+    private fun markPaidOffIfZero(state: MutableDebtState, acc: MonthAccumulator) {
+        if (state.balanceCents == 0L && !state.paidOff) {
+            state.paidOff = true
+            acc.newlyPaidOff.add(state.item.name)
+        }
     }
 
     private fun orderByStrategy(
@@ -258,20 +270,19 @@ object AmortizationEngine {
     fun computeMonthlyInterestCents(balanceCents: Long, aprBasisPoints: Int): Long {
         if (balanceCents <= 0L || aprBasisPoints <= 0) return 0L
         return BigDecimal(balanceCents)
-            .multiply(BigDecimal(aprBasisPoints), MATH_CONTEXT)
-            .divide(BASIS_DIVISOR, 0, RoundingMode.HALF_EVEN)
+            .multiply(BigDecimal(aprBasisPoints), mathContext)
+            .divide(basisDivisor, 0, RoundingMode.HALF_EVEN)
             .longValueExact()
     }
 
     private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
         val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
         val applyBiweekly = (globalBiweeklyBoost && item.category.supportsBiweeklyDefault) || item.biweeklyEnabled
-        if (!applyBiweekly || baseMin == 0L) return baseMin
-        // 26 bi-weekly half-payments = 13 monthly payments/year -> +1/12 extra minimum each month
-        val boost =
-            BigDecimal(baseMin)
-                .divide(TWELVE, 0, RoundingMode.HALF_EVEN)
-                .longValueExact()
-        return baseMin + boost
+        return if (!applyBiweekly || baseMin == 0L) {
+            baseMin
+        } else {
+            val boost = BigDecimal(baseMin).divide(twelve, 0, RoundingMode.HALF_EVEN).longValueExact()
+            baseMin + boost
+        }
     }
 }

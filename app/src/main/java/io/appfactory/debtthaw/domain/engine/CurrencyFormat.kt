@@ -51,23 +51,21 @@ object CurrencyFormat {
 
     fun parseDollarsToCents(input: String): Long? {
         val cleaned = input.trim().replace(",", "").replace("$", "")
-        if (cleaned.isEmpty()) return null
-        val parsed = runCatching { BigDecimal(cleaned) }.getOrNull() ?: return null
-        if (parsed < BigDecimal.ZERO) return null
+        val parsed = if (cleaned.isEmpty()) null else runCatching { BigDecimal(cleaned) }.getOrNull()
         return parsed
-            .multiply(BigDecimal(100))
-            .setScale(0, RoundingMode.HALF_EVEN)
-            .longValueExact()
+            ?.takeIf { it >= BigDecimal.ZERO }
+            ?.multiply(BigDecimal(100))
+            ?.setScale(0, RoundingMode.HALF_EVEN)
+            ?.longValueExact()
     }
 
     fun parseAprToBasisPoints(input: String): Int? {
         val cleaned = input.trim().replace("%", "")
-        if (cleaned.isEmpty()) return null
-        val parsed = runCatching { BigDecimal(cleaned) }.getOrNull() ?: return null
-        if (parsed < BigDecimal.ZERO || parsed > BigDecimal(100)) return null
+        val parsed = if (cleaned.isEmpty()) null else runCatching { BigDecimal(cleaned) }.getOrNull()
         return parsed
-            .multiply(BigDecimal(100))
-            .setScale(0, RoundingMode.HALF_EVEN)
-            .intValueExact()
+            ?.takeIf { it >= BigDecimal.ZERO && it <= BigDecimal(100) }
+            ?.multiply(BigDecimal(100))
+            ?.setScale(0, RoundingMode.HALF_EVEN)
+            ?.intValueExact()
     }
 }

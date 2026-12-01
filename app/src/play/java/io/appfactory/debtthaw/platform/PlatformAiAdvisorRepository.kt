@@ -88,7 +88,8 @@ class PlatformAiAdvisorRepository(
             "(${comparison.snowballSchedule.monthsToPayoff}m). " +
             "Avalanche interest: ${CurrencyFormat.formatCents(comparison.avalancheSchedule.totalInterestCents)} " +
             "(${comparison.avalancheSchedule.monthsToPayoff}m). " +
-            "Reply in 4 concise bullet lines: headline, Snowball vs Avalanche tradeoff, windfall allocation tip, and next step."
+            "Reply in 4 concise bullet lines: headline, Snowball vs Avalanche tradeoff, " +
+            "windfall allocation tip, and next step."
     }
 
     private companion object {

@@ -92,47 +92,57 @@ fun PlanScreen(
         }
 
         item(key = "amortization_header") {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Amortization Schedule",
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = "${schedule.monthlyRows.size} months total",
-                    style = TabularCaptionStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            AmortizationSectionHeader(totalMonths = schedule.monthlyRows.size)
         }
 
         if (visibleRows.isEmpty()) {
             item(key = "no_schedule") {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = "Add a debt on the Ledger tab to generate your penny-accurate schedule.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(16.dp),
-                    )
-                }
+                EmptyScheduleHint()
             }
         } else {
             items(items = visibleRows, key = { it.monthIndex }) { row ->
                 AmortizationMonthRow(row = row)
             }
         }
+    }
+}
+
+@Composable
+private fun AmortizationSectionHeader(totalMonths: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "Amortization Schedule",
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = "$totalMonths months total",
+            style = TabularCaptionStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun EmptyScheduleHint() {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = "Add a debt on the Ledger tab to generate your penny-accurate schedule.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }
 
@@ -213,8 +223,10 @@ private fun SnowballVsAvalancheCard(
                 when {
                     interestDeltaCents > 0L ->
                         "Avalanche saves ${CurrencyFormat.formatCents(interestDeltaCents)} more interest than Snowball."
-                    interestDeltaCents < 0L ->
-                        "Snowball saves ${CurrencyFormat.formatCents(-interestDeltaCents)} more interest on this portfolio."
+                    interestDeltaCents < 0L -> {
+                        val saved = CurrencyFormat.formatCents(-interestDeltaCents)
+                        "Snowball saves $saved more interest on this portfolio."
+                    }
                     else -> "Both strategies produce identical total interest on your current debts."
                 }
             Surface(

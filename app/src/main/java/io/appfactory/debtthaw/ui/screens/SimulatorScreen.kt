@@ -345,7 +345,12 @@ private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(windfall.label, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = windfall.label,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = "Month ${windfall.monthOffset}  •  ${CurrencyFormat.formatCents(windfall.amountCents)}",
                     style = TabularCaptionStyle,
@@ -379,8 +384,19 @@ private fun AiStrategistCard(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("AI Debt-Freedom Strategist", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(engineLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        text = "AI Debt-Freedom Strategist",
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = engineLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
             Button(
@@ -406,10 +422,18 @@ private fun AiStrategistCard(
                     modifier = Modifier.testTag("txt_ai_headline"),
                 )
                 plan.rationaleBullets.forEach { bullet ->
-                    Text("• $bullet", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+                    Text(
+                        text = "• $bullet",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
                 plan.windfallAllocationTips.forEach { tip ->
-                    Text("• $tip", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        text = "• $tip",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.small) {
                     Text(
@@ -432,9 +456,15 @@ private fun RefinanceBreakevenCard(
     onUpdate: (RefinanceInput) -> Unit,
     onEnableProPreview: () -> Unit,
 ) {
-    var balanceText by remember(input.currentBalanceCents) { mutableStateOf((input.currentBalanceCents / 100L).toString()) }
-    var newAprText by remember(input.newAprBasisPoints) { mutableStateOf("%.2f".format(input.newAprBasisPoints / 100.0)) }
-    var closingText by remember(input.closingCostsCents) { mutableStateOf((input.closingCostsCents / 100L).toString()) }
+    var balanceText by remember(input.currentBalanceCents) {
+        mutableStateOf((input.currentBalanceCents / 100L).toString())
+    }
+    var newAprText by remember(input.newAprBasisPoints) {
+        mutableStateOf("%.2f".format(input.newAprBasisPoints / 100.0))
+    }
+    var closingText by remember(input.closingCostsCents) {
+        mutableStateOf((input.closingCostsCents / 100L).toString())
+    }
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -443,7 +473,12 @@ private fun RefinanceBreakevenCard(
         modifier = Modifier.fillMaxWidth().testTag("card_refinance"),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Refinance & Balance-Transfer Breakeven", style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = "Refinance & Balance-Transfer Breakeven",
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = balanceText,

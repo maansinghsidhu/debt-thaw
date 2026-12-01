@@ -4,11 +4,7 @@ import android.app.Activity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoGraph
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -30,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,17 +41,6 @@ import io.appfactory.debtthaw.ui.sheets.AddWindfallSheet
 import io.appfactory.debtthaw.ui.sheets.LogPaymentSheet
 import io.appfactory.debtthaw.ui.state.DebtThawAction
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
-
-enum class DebtThawTab(
-    val label: String,
-    val icon: ImageVector,
-    val testTag: String,
-) {
-    LEDGER("Ledger", Icons.Rounded.AccountBalanceWallet, "nav_ledger"),
-    PLAN("Plan", Icons.Rounded.AutoGraph, "nav_plan"),
-    SIMULATOR("Simulate", Icons.Rounded.Tune, "nav_simulator"),
-    SETTINGS("Settings", Icons.Rounded.Settings, "nav_settings"),
-}
 
 @Composable
 fun AppRoot(

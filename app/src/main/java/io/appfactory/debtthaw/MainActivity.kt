@@ -21,19 +21,7 @@ class MainActivity : ComponentActivity() {
         val shortcutAction = intent?.getStringExtra("shortcut_action")
 
         setContent {
-            val viewModel: DebtThawViewModel =
-                viewModel(
-                    factory =
-                        DebtThawViewModel.Factory(
-                            appContext = container.appContext,
-                            repository = container.repository,
-                            preferencesRepository = container.preferencesRepository,
-                            entitlementRepository = container.entitlementRepository,
-                            accountAuthRepository = container.accountAuthRepository,
-                            aiAdvisorRepository = container.aiAdvisorRepository,
-                            pdfScheduleExporter = container.pdfScheduleExporter,
-                        ),
-                )
+            val viewModel: DebtThawViewModel = viewModel(factory = DebtThawViewModel.Factory(container))
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val darkTheme =
                 when (uiState.preferences.themeMode) {
