@@ -49,11 +49,7 @@ private data class DebtFormInput(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddEditDebtSheet(
-    existing: DebtItem?,
-    onDismiss: () -> Unit,
-    onSave: (DebtItem) -> Unit,
-) {
+fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtItem) -> Unit) {
     var name by remember(existing) { mutableStateOf(existing?.name.orEmpty()) }
     var category by remember(existing) { mutableStateOf(existing?.category ?: DebtCategory.CREDIT_CARD) }
     var balanceText by remember(existing) {
@@ -70,12 +66,12 @@ fun AddEditDebtSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-                    .navigationBarsPadding()
-                    .imePadding(),
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .navigationBarsPadding()
+                .imePadding(),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
@@ -222,11 +218,11 @@ fun LogPaymentSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-                    .navigationBarsPadding()
-                    .imePadding(),
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .navigationBarsPadding()
+                .imePadding(),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Log Payment — ${debt.name}", style = MaterialTheme.typography.titleLarge)
@@ -277,10 +273,7 @@ fun LogPaymentSheet(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddWindfallSheet(
-    onDismiss: () -> Unit,
-    onSave: (WindfallEvent) -> Unit,
-) {
+fun AddWindfallSheet(onDismiss: () -> Unit, onSave: (WindfallEvent) -> Unit) {
     var label by remember { mutableStateOf("Tax Refund") }
     var amountText by remember { mutableStateOf("1000") }
     var monthText by remember { mutableStateOf("3") }
@@ -288,11 +281,11 @@ fun AddWindfallSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-                    .navigationBarsPadding()
-                    .imePadding(),
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .navigationBarsPadding()
+                .imePadding(),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Schedule Lump-Sum Windfall", style = MaterialTheme.typography.titleLarge)

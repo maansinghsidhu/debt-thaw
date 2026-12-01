@@ -52,31 +52,26 @@ object RefinanceAnalyzer {
         )
     }
 
-    fun calculateMonthlyPaymentCents(
-        principalCents: Long,
-        aprBasisPoints: Int,
-        termMonths: Int,
-    ): Long =
-        when {
-            principalCents <= 0L || termMonths <= 0 -> 0L
-            aprBasisPoints <= 0 ->
-                BigDecimal(principalCents)
-                    .divide(BigDecimal(termMonths), 0, RoundingMode.HALF_EVEN)
+    fun calculateMonthlyPaymentCents(principalCents: Long, aprBasisPoints: Int, termMonths: Int): Long = when {
+        principalCents <= 0L || termMonths <= 0 -> 0L
+        aprBasisPoints <= 0 ->
+            BigDecimal(principalCents)
+                .divide(BigDecimal(termMonths), 0, RoundingMode.HALF_EVEN)
+                .longValueExact()
+        else -> {
+            val principal = BigDecimal(principalCents)
+            val r = BigDecimal(aprBasisPoints).divide(basisDivisor, mathContext)
+            val factor = BigDecimal.ONE.add(r, mathContext).pow(termMonths, mathContext)
+            val denominator = factor.subtract(BigDecimal.ONE, mathContext)
+            if (denominator.compareTo(BigDecimal.ZERO) == 0) {
+                0L
+            } else {
+                principal
+                    .multiply(r, mathContext)
+                    .multiply(factor, mathContext)
+                    .divide(denominator, 0, RoundingMode.HALF_EVEN)
                     .longValueExact()
-            else -> {
-                val principal = BigDecimal(principalCents)
-                val r = BigDecimal(aprBasisPoints).divide(basisDivisor, mathContext)
-                val factor = BigDecimal.ONE.add(r, mathContext).pow(termMonths, mathContext)
-                val denominator = factor.subtract(BigDecimal.ONE, mathContext)
-                if (denominator.compareTo(BigDecimal.ZERO) == 0) {
-                    0L
-                } else {
-                    principal
-                        .multiply(r, mathContext)
-                        .multiply(factor, mathContext)
-                        .divide(denominator, 0, RoundingMode.HALF_EVEN)
-                        .longValueExact()
-                }
             }
         }
+    }
 }

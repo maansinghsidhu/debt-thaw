@@ -4,10 +4,7 @@ import kotlinx.serialization.Serializable
 import java.time.YearMonth
 
 @Serializable
-enum class DebtCategory(
-    val displayName: String,
-    val supportsBiweeklyDefault: Boolean = false,
-) {
+enum class DebtCategory(val displayName: String, val supportsBiweeklyDefault: Boolean = false) {
     MORTGAGE("Mortgage", supportsBiweeklyDefault = true),
     AUTO_LOAN("Auto Loan", supportsBiweeklyDefault = true),
     STUDENT_LOAN("Student Loan"),
@@ -18,19 +15,14 @@ enum class DebtCategory(
 }
 
 @Serializable
-enum class PayoffStrategy(
-    val displayName: String,
-    val shortDescription: String,
-) {
+enum class PayoffStrategy(val displayName: String, val shortDescription: String) {
     SNOWBALL("Snowball", "Smallest balance first for fast momentum"),
     AVALANCHE("Avalanche", "Highest APR first to minimize total interest"),
     CUSTOM("Custom Order", "Your personal drag-ordered priority list"),
 }
 
 @Serializable
-enum class ThemeMode(
-    val displayName: String,
-) {
+enum class ThemeMode(val displayName: String) {
     SYSTEM("System"),
     LIGHT("Frost Light"),
     DARK("Fjord Dark"),

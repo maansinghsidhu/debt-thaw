@@ -11,9 +11,7 @@ import io.appfactory.debtthaw.platform.FlavorPlatformFactory
 import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
 import io.appfactory.debtthaw.platform.PdfScheduleExporter
 
-class AppContainer(
-    val appContext: Context,
-) {
+class AppContainer(val appContext: Context) {
     val database: DebtThawDatabase by lazy { DebtThawDatabase.build(appContext) }
     val repository: DebtThawRepository by lazy { DebtThawRepository(database) }
     val preferencesRepository: UserPreferencesRepository by lazy { UserPreferencesRepository(appContext) }

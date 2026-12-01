@@ -120,19 +120,19 @@ class AmortizationEngineTest {
             AmortizationEngine.simulate(
                 debts = debts,
                 config =
-                    SimulationConfig(
-                        windfalls =
-                            listOf(
-                                WindfallEvent(
-                                    id = 1L,
-                                    label = "Tax Refund",
-                                    amountCents = 300_000L,
-                                    monthOffset = 3,
-                                    targetDebtId = 1L,
-                                ),
-                            ),
-                        startYearMonth = fixedStart,
+                SimulationConfig(
+                    windfalls =
+                    listOf(
+                        WindfallEvent(
+                            id = 1L,
+                            label = "Tax Refund",
+                            amountCents = 300_000L,
+                            monthOffset = 3,
+                            targetDebtId = 1L,
+                        ),
                     ),
+                    startYearMonth = fixedStart,
+                ),
             )
 
         assertTrue(withWindfall.monthsToPayoff < baseline.monthsToPayoff)
@@ -241,14 +241,13 @@ class AmortizationEngineTest {
         balanceCents: Long,
         aprBasisPoints: Int,
         minPaymentCents: Long,
-    ): DebtItem =
-        DebtItem(
-            id = id,
-            name = name,
-            category = category,
-            originalBalanceCents = balanceCents,
-            currentBalanceCents = balanceCents,
-            aprBasisPoints = aprBasisPoints,
-            minimumPaymentCents = minPaymentCents,
-        )
+    ): DebtItem = DebtItem(
+        id = id,
+        name = name,
+        category = category,
+        originalBalanceCents = balanceCents,
+        currentBalanceCents = balanceCents,
+        aprBasisPoints = aprBasisPoints,
+        minimumPaymentCents = minPaymentCents,
+    )
 }

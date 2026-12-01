@@ -22,10 +22,7 @@ object VaultCryptoEngine {
     private const val PBKDF2_ITERATIONS = 120_000
     private val secureRandom = SecureRandom()
 
-    fun encrypt(
-        plaintext: String,
-        passphrase: String,
-    ): String {
+    fun encrypt(plaintext: String, passphrase: String): String {
         require(passphrase.length >= 6) { "Passphrase must be at least 6 characters." }
         val salt = ByteArray(SALT_BYTES).also { secureRandom.nextBytes(it) }
         val iv = ByteArray(IV_BYTES).also { secureRandom.nextBytes(it) }
@@ -43,10 +40,7 @@ object VaultCryptoEngine {
         ).joinToString(":")
     }
 
-    fun decrypt(
-        envelope: String,
-        passphrase: String,
-    ): String {
+    fun decrypt(envelope: String, passphrase: String): String {
         val parts = envelope.trim().split(":")
         require(parts.size == 4 && parts[0] == HEADER) { "Unsupported or corrupted DebtThaw backup format." }
         val decoder = Base64.getDecoder()
@@ -62,10 +56,7 @@ object VaultCryptoEngine {
         return String(plaintext, StandardCharsets.UTF_8)
     }
 
-    private fun deriveKey(
-        passphrase: String,
-        salt: ByteArray,
-    ): SecretKeySpec {
+    private fun deriveKey(passphrase: String, salt: ByteArray): SecretKeySpec {
         val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
         val spec = PBEKeySpec(passphrase.toCharArray(), salt, PBKDF2_ITERATIONS, KEY_BITS)
         val keyBytes = factory.generateSecret(spec).encoded

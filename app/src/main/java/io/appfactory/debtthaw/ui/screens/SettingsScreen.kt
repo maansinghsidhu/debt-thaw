@@ -96,10 +96,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewCard(
-    tier: AppTier,
-    onTogglePro: (Boolean) -> Unit,
-) {
+private fun TierPreviewCard(tier: AppTier, onTogglePro: (Boolean) -> Unit) {
     val isPro = tier == AppTier.PRO
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -256,11 +253,7 @@ private fun EncryptedVaultCard(
 }
 
 @Composable
-private fun AccountSyncCard(
-    accountState: AccountState,
-    onSignIn: () -> Unit,
-    onSignOut: () -> Unit,
-) {
+private fun AccountSyncCard(accountState: AccountState, onSignIn: () -> Unit, onSignOut: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.large,

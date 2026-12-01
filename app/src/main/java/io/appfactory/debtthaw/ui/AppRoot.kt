@@ -146,11 +146,11 @@ private fun DebtThawTopBar(isPro: Boolean) {
         actions = {
             Surface(
                 color =
-                    if (isPro) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.primaryContainer
-                    },
+                if (isPro) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.padding(end = 12.dp),
             ) {
@@ -158,11 +158,11 @@ private fun DebtThawTopBar(isPro: Boolean) {
                     text = if (isPro) "PRO PREVIEW" else "OFFLINE",
                     style = MaterialTheme.typography.labelSmall,
                     color =
-                        if (isPro) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        },
+                    if (isPro) {
+                        MaterialTheme.colorScheme.onSecondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    },
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
@@ -172,10 +172,7 @@ private fun DebtThawTopBar(isPro: Boolean) {
 }
 
 @Composable
-private fun DebtThawBottomBar(
-    selectedTab: DebtThawTab,
-    onSelect: (DebtThawTab) -> Unit,
-) {
+private fun DebtThawBottomBar(selectedTab: DebtThawTab, onSelect: (DebtThawTab) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         DebtThawTab.entries.forEach { tab ->
             NavigationBarItem(

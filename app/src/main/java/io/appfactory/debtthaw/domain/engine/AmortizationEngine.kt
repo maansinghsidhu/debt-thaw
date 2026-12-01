@@ -10,11 +10,7 @@ import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
 
-private data class MutableDebtState(
-    val item: DebtItem,
-    var balanceCents: Long,
-    var paidOff: Boolean = false,
-)
+private data class MutableDebtState(val item: DebtItem, var balanceCents: Long, var paidOff: Boolean = false)
 
 /**
  * Pure-Kotlin BigDecimal multi-debt amortization engine.
@@ -34,10 +30,7 @@ object AmortizationEngine {
         val newlyPaidOff: MutableList<String> = mutableListOf(),
     )
 
-    fun compareStrategies(
-        debts: List<DebtItem>,
-        config: SimulationConfig,
-    ): StrategyComparison {
+    fun compareStrategies(debts: List<DebtItem>, config: SimulationConfig): StrategyComparison {
         val baselineConfig =
             SimulationConfig(
                 strategy = PayoffStrategy.AVALANCHE,
@@ -69,15 +62,11 @@ object AmortizationEngine {
         )
     }
 
-    fun simulateBaseline(
-        debts: List<DebtItem>,
-        config: SimulationConfig,
-    ): PayoffSchedule = runSimulation(debts = debts, config = config, enableRollover = false)
+    fun simulateBaseline(debts: List<DebtItem>, config: SimulationConfig): PayoffSchedule =
+        runSimulation(debts = debts, config = config, enableRollover = false)
 
-    fun simulate(
-        debts: List<DebtItem>,
-        config: SimulationConfig,
-    ): PayoffSchedule = runSimulation(debts = debts, config = config, enableRollover = true)
+    fun simulate(debts: List<DebtItem>, config: SimulationConfig): PayoffSchedule =
+        runSimulation(debts = debts, config = config, enableRollover = true)
 
     private fun runSimulation(
         debts: List<DebtItem>,
@@ -244,10 +233,7 @@ object AmortizationEngine {
         }
     }
 
-    fun computeMonthlyInterestCents(
-        balanceCents: Long,
-        aprBasisPoints: Int,
-    ): Long {
+    fun computeMonthlyInterestCents(balanceCents: Long, aprBasisPoints: Int): Long {
         if (balanceCents <= 0L || aprBasisPoints <= 0) return 0L
         return BigDecimal(balanceCents)
             .multiply(BigDecimal(aprBasisPoints), mathContext)
@@ -256,10 +242,7 @@ object AmortizationEngine {
     }
 }
 
-private fun orderByStrategy(
-    activeStates: List<MutableDebtState>,
-    strategy: PayoffStrategy,
-): List<MutableDebtState> =
+private fun orderByStrategy(activeStates: List<MutableDebtState>, strategy: PayoffStrategy): List<MutableDebtState> =
     when (strategy) {
         PayoffStrategy.SNOWBALL ->
             activeStates.sortedWith(
@@ -280,10 +263,7 @@ private fun orderByStrategy(
             )
     }
 
-private fun effectiveMinimumCents(
-    item: DebtItem,
-    globalBiweeklyBoost: Boolean,
-): Long {
+private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
     val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
     val applyBiweekly = (globalBiweeklyBoost && item.category.supportsBiweeklyDefault) || item.biweeklyEnabled
     return if (!applyBiweekly || baseMin == 0L) {

@@ -13,9 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 
-class DebtThawRepository(
-    private val database: DebtThawDatabase,
-) {
+class DebtThawRepository(private val database: DebtThawDatabase) {
     private val debtDao = database.debtDao()
     private val paymentDao = database.paymentDao()
     private val windfallDao = database.windfallDao()
@@ -59,10 +57,7 @@ class DebtThawRepository(
         windfallDao.deleteById(windfallId)
     }
 
-    suspend fun moveDebtOrder(
-        debtId: Long,
-        moveUp: Boolean,
-    ) {
+    suspend fun moveDebtOrder(debtId: Long, moveUp: Boolean) {
         val current = debtDao.getAll().toMutableList()
         val index = current.indexOfFirst { it.id == debtId }
         if (index == -1) return
@@ -118,32 +113,27 @@ class DebtThawRepository(
         debtDao.upsertAll(samples.map { it.toEntity() })
     }
 
-    suspend fun exportEncryptedBackup(passphrase: String): Result<String> =
-        runCatching {
-            val payload =
-                DebtThawBackupPayload(
-                    schemaVersion = 1,
-                    exportedAtEpochMillis = System.currentTimeMillis(),
-                    debts = debtDao.getAll().map { it.toDomain() },
-                    payments = paymentDao.getAll().map { it.toDomain() },
-                    windfalls = windfallDao.getAll().map { it.toDomain() },
-                )
-            VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
-        }
+    suspend fun exportEncryptedBackup(passphrase: String): Result<String> = runCatching {
+        val payload =
+            DebtThawBackupPayload(
+                schemaVersion = 1,
+                exportedAtEpochMillis = System.currentTimeMillis(),
+                debts = debtDao.getAll().map { it.toDomain() },
+                payments = paymentDao.getAll().map { it.toDomain() },
+                windfalls = windfallDao.getAll().map { it.toDomain() },
+            )
+        VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
+    }
 
-    suspend fun restoreEncryptedBackup(
-        envelope: String,
-        passphrase: String,
-    ): Result<Int> =
-        runCatching {
-            val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
-            val payload = ExportFormatter.decodeBackupJson(decrypted)
-            paymentDao.deleteAll()
-            windfallDao.deleteAll()
-            debtDao.deleteAll()
-            debtDao.upsertAll(payload.debts.map { it.toEntity() })
-            paymentDao.insertAll(payload.payments.map { it.toEntity() })
-            windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
-            payload.debts.size
-        }
+    suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
+        val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
+        val payload = ExportFormatter.decodeBackupJson(decrypted)
+        paymentDao.deleteAll()
+        windfallDao.deleteAll()
+        debtDao.deleteAll()
+        debtDao.upsertAll(payload.debts.map { it.toEntity() })
+        paymentDao.insertAll(payload.payments.map { it.toEntity() })
+        windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
+        payload.debts.size
+    }
 }

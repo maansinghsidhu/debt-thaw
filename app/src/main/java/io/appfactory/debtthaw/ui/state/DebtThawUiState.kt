@@ -46,12 +46,11 @@ data class DebtThawUiState(
         get() = tier == AppTier.PRO
 }
 
-fun defaultRefinanceInput(): RefinanceInput =
-    RefinanceInput(
-        currentBalanceCents = 25_000_000L,
-        currentAprBasisPoints = 725,
-        remainingMonths = 300,
-        newAprBasisPoints = 585,
-        newTermMonths = 300,
-        closingCostsCents = 450_000L,
-    )
+fun defaultRefinanceInput(): RefinanceInput = RefinanceInput(
+    currentBalanceCents = 25_000_000L,
+    currentAprBasisPoints = 725,
+    remainingMonths = 300,
+    newAprBasisPoints = 585,
+    newTermMonths = 300,
+    closingCostsCents = 450_000L,
+)

@@ -58,11 +58,7 @@ private data class ChartRenderSpec(
 )
 
 @Composable
-fun PayoffHorizonCanvas(
-    baseline: PayoffSchedule,
-    accelerated: PayoffSchedule,
-    modifier: Modifier = Modifier,
-) {
+fun PayoffHorizonCanvas(baseline: PayoffSchedule, accelerated: PayoffSchedule, modifier: Modifier = Modifier) {
     val maxMonths = maxOf(baseline.monthsToPayoff, accelerated.monthsToPayoff, 1)
     val maxBalance = maxOf(baseline.startingBalanceCents, accelerated.startingBalanceCents, 1L)
     var scrubMonth by remember { mutableIntStateOf(-1) }
@@ -89,14 +85,14 @@ fun PayoffHorizonCanvas(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.medium,
         modifier =
-            modifier
-                .fillMaxWidth()
-                .testTag("payoff_horizon_chart")
-                .semantics {
-                    contentDescription =
-                        "Payoff Horizon Chart comparing baseline ${baseline.monthsToPayoff} months " +
-                        "versus ${accelerated.strategy.displayName} ${accelerated.monthsToPayoff} months"
-                },
+        modifier
+            .fillMaxWidth()
+            .testTag("payoff_horizon_chart")
+            .semantics {
+                contentDescription =
+                    "Payoff Horizon Chart comparing baseline ${baseline.monthsToPayoff} months " +
+                    "versus ${accelerated.strategy.displayName} ${accelerated.monthsToPayoff} months"
+            },
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             ChartLegendRow(
@@ -122,10 +118,7 @@ fun PayoffHorizonCanvas(
 }
 
 @Composable
-private fun DualCurvePlot(
-    spec: ChartRenderSpec,
-    onScrubChange: (Int) -> Unit,
-) {
+private fun DualCurvePlot(spec: ChartRenderSpec, onScrubChange: (Int) -> Unit) {
     val latestMaxMonths by rememberUpdatedState(spec.maxMonths)
     val latestScrub by rememberUpdatedState(spec.scrubMonth)
     val latestOnScrub by rememberUpdatedState(onScrubChange)
@@ -133,26 +126,26 @@ private fun DualCurvePlot(
 
     Canvas(
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(180.dp)
-                .pointerInput(Unit) {
-                    detectTapGestures { offset ->
-                        val ratio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
-                        val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
+        Modifier
+            .fillMaxWidth()
+            .height(180.dp)
+            .pointerInput(Unit) {
+                detectTapGestures { offset ->
+                    val ratio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
+                    latestOnScrub(month)
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                }
+            }.pointerInput(Unit) {
+                detectDragGestures { change, _ ->
+                    val ratio = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
+                    if (month != latestScrub) {
                         latestOnScrub(month)
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     }
-                }.pointerInput(Unit) {
-                    detectDragGestures { change, _ ->
-                        val ratio = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
-                        val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
-                        if (month != latestScrub) {
-                            latestOnScrub(month)
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                    }
-                },
+                }
+            },
     ) {
         drawPayoffCurves(spec)
     }
@@ -204,21 +197,13 @@ private fun sampleCurvePoints(
     return basePts to accelPts
 }
 
-private fun balanceAtMonth(
-    schedule: PayoffSchedule,
-    month: Int,
-): Long =
-    if (month == 0) {
-        schedule.startingBalanceCents
-    } else {
-        schedule.monthlyRows.getOrNull(month - 1)?.remainingBalanceCents ?: 0L
-    }
+private fun balanceAtMonth(schedule: PayoffSchedule, month: Int): Long = if (month == 0) {
+    schedule.startingBalanceCents
+} else {
+    schedule.monthlyRows.getOrNull(month - 1)?.remainingBalanceCents ?: 0L
+}
 
-private fun DrawScope.drawCurvePaths(
-    basePts: List<Offset>,
-    accelPts: List<Offset>,
-    spec: ChartRenderSpec,
-) {
+private fun DrawScope.drawCurvePaths(basePts: List<Offset>, accelPts: List<Offset>, spec: ChartRenderSpec) {
     val fillPath =
         Path().apply {
             moveTo(basePts.first().x, basePts.first().y)
@@ -271,8 +256,8 @@ private fun ChartFooterReadout(
             )
             Text(
                 text =
-                    "Plan: ${CurrencyFormat.formatCompactCents(accelRow?.remainingBalanceCents ?: 0L)} vs " +
-                        "Base: ${CurrencyFormat.formatCompactCents(baseRow?.remainingBalanceCents ?: 0L)}",
+                "Plan: ${CurrencyFormat.formatCompactCents(accelRow?.remainingBalanceCents ?: 0L)} vs " +
+                    "Base: ${CurrencyFormat.formatCompactCents(baseRow?.remainingBalanceCents ?: 0L)}",
                 style = TabularCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
@@ -330,10 +315,7 @@ private fun ChartLegendRow(
 }
 
 @Composable
-private fun LegendDotLabel(
-    color: Color,
-    text: String,
-) {
+private fun LegendDotLabel(color: Color, text: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -364,9 +346,9 @@ fun ThawProgressRing(
 
     Box(
         modifier =
-            modifier
-                .size(sizeDp.dp)
-                .semantics { contentDescription = "$label principal thawed" },
+        modifier
+            .size(sizeDp.dp)
+            .semantics { contentDescription = "$label principal thawed" },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.size(sizeDp.dp)) {

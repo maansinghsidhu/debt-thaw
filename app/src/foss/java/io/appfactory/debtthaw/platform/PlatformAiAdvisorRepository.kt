@@ -16,14 +16,13 @@ class PlatformAiAdvisorRepository : AiAdvisorRepository {
         comparison: StrategyComparison,
         extraMonthlyCents: Long,
         windfalls: List<WindfallEvent>,
-    ): Result<AdvisorPlan> =
-        Result.success(
-            OfflineDebtStrategist.buildPlan(
-                debts = debts,
-                comparison = comparison,
-                extraMonthlyCents = extraMonthlyCents,
-                windfalls = windfalls,
-                engineLabel = engineDescription,
-            ),
-        )
+    ): Result<AdvisorPlan> = Result.success(
+        OfflineDebtStrategist.buildPlan(
+            debts = debts,
+            comparison = comparison,
+            extraMonthlyCents = extraMonthlyCents,
+            windfalls = windfalls,
+            engineLabel = engineDescription,
+        ),
+    )
 }

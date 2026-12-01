@@ -25,15 +25,14 @@ abstract class DebtThawDatabase : RoomDatabase() {
         @Volatile
         private var instance: DebtThawDatabase? = null
 
-        fun build(context: Context): DebtThawDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room
-                    .databaseBuilder(
-                        context.applicationContext,
-                        DebtThawDatabase::class.java,
-                        "debt_thaw.db",
-                    ).build()
-                    .also { instance = it }
-            }
+        fun build(context: Context): DebtThawDatabase = instance ?: synchronized(this) {
+            instance ?: Room
+                .databaseBuilder(
+                    context.applicationContext,
+                    DebtThawDatabase::class.java,
+                    "debt_thaw.db",
+                ).build()
+                .also { instance = it }
+        }
     }
 }

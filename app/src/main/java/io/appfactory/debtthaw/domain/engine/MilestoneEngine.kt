@@ -13,10 +13,7 @@ object MilestoneEngine {
         return (paid.toDouble() / totalOriginal.toDouble()).toFloat().coerceIn(0f, 1f)
     }
 
-    fun computeMilestones(
-        debts: List<DebtItem>,
-        payments: List<PaymentRecord>,
-    ): List<MilestoneBadge> {
+    fun computeMilestones(debts: List<DebtItem>, payments: List<PaymentRecord>): List<MilestoneBadge> {
         val thawed = computeThawedFraction(debts)
         val paidOffCount = debts.count { it.isPaidOff }
         val allPaidOff = debts.isNotEmpty() && debts.all { it.isPaidOff }

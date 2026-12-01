@@ -131,11 +131,7 @@ fun LedgerScreen(
 }
 
 @Composable
-private fun FirstRunWelcomeCard(
-    onAddDebtClick: () -> Unit,
-    onLoadSampleClick: () -> Unit,
-    onDismiss: () -> Unit,
-) {
+private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () -> Unit, onDismiss: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer,
         shape = MaterialTheme.shapes.large,
@@ -234,10 +230,7 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
 }
 
 @Composable
-private fun HeroMetricPill(
-    label: String,
-    value: String,
-) {
+private fun HeroMetricPill(label: String, value: String) {
     Column {
         Text(
             text = label,
@@ -304,10 +297,7 @@ private fun MilestonesRow(milestones: List<MilestoneBadge>) {
 }
 
 @Composable
-private fun EmptyLedgerCard(
-    onAddDebtClick: () -> Unit,
-    onLoadSampleClick: () -> Unit,
-) {
+private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.large,

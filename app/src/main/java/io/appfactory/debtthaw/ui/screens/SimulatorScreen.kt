@@ -157,8 +157,8 @@ private fun ProPreviewBanner(onEnableProPreview: () -> Unit) {
             )
             Text(
                 text =
-                    "Unlock Extra-Payment Slider, Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, " +
-                        "PDF/CSV Export & AI Debt Strategist with zero payment required in preview mode.",
+                "Unlock Extra-Payment Slider, Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, " +
+                    "PDF/CSV Export & AI Debt Strategist with zero payment required in preview mode.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
@@ -250,10 +250,7 @@ private fun ExtraPaymentSliderCard(
 }
 
 @Composable
-private fun SimMetric(
-    label: String,
-    value: String,
-) {
+private fun SimMetric(label: String, value: String) {
     Column {
         Text(
             text = label,
@@ -273,11 +270,7 @@ private fun SimMetric(
 }
 
 @Composable
-private fun BiweeklyAcceleratorCard(
-    isPro: Boolean,
-    enabled: Boolean,
-    onToggle: (Boolean) -> Unit,
-) {
+private fun BiweeklyAcceleratorCard(isPro: Boolean, enabled: Boolean, onToggle: (Boolean) -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.medium,
@@ -313,11 +306,7 @@ private fun BiweeklyAcceleratorCard(
 }
 
 @Composable
-private fun WindfallsHeaderRow(
-    isPro: Boolean,
-    count: Int,
-    onAddClick: () -> Unit,
-) {
+private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -338,10 +327,7 @@ private fun WindfallsHeaderRow(
 }
 
 @Composable
-private fun WindfallRowCard(
-    windfall: WindfallEvent,
-    onDelete: () -> Unit,
-) {
+private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.small,

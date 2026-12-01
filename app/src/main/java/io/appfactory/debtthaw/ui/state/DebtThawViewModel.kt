@@ -33,51 +33,28 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 sealed interface DebtThawAction {
-    data class UpsertDebt(
-        val debt: DebtItem,
-    ) : DebtThawAction
+    data class UpsertDebt(val debt: DebtItem) : DebtThawAction
 
-    data class DeleteDebt(
-        val debtId: Long,
-    ) : DebtThawAction
+    data class DeleteDebt(val debtId: Long) : DebtThawAction
 
-    data class LogPayment(
-        val debtId: Long,
-        val amountCents: Long,
-        val isExtra: Boolean,
-        val note: String,
-    ) : DebtThawAction
+    data class LogPayment(val debtId: Long, val amountCents: Long, val isExtra: Boolean, val note: String) :
+        DebtThawAction
 
-    data class MoveDebtOrder(
-        val debtId: Long,
-        val moveUp: Boolean,
-    ) : DebtThawAction
+    data class MoveDebtOrder(val debtId: Long, val moveUp: Boolean) : DebtThawAction
 
     data object LoadSamplePortfolio : DebtThawAction
 
-    data class SelectStrategy(
-        val strategy: PayoffStrategy,
-    ) : DebtThawAction
+    data class SelectStrategy(val strategy: PayoffStrategy) : DebtThawAction
 
-    data class SetExtraMonthly(
-        val cents: Long,
-    ) : DebtThawAction
+    data class SetExtraMonthly(val cents: Long) : DebtThawAction
 
-    data class SetBiweeklyBoost(
-        val enabled: Boolean,
-    ) : DebtThawAction
+    data class SetBiweeklyBoost(val enabled: Boolean) : DebtThawAction
 
-    data class AddWindfall(
-        val windfall: WindfallEvent,
-    ) : DebtThawAction
+    data class AddWindfall(val windfall: WindfallEvent) : DebtThawAction
 
-    data class DeleteWindfall(
-        val windfallId: Long,
-    ) : DebtThawAction
+    data class DeleteWindfall(val windfallId: Long) : DebtThawAction
 
-    data class UpdateRefinance(
-        val input: RefinanceInput,
-    ) : DebtThawAction
+    data class UpdateRefinance(val input: RefinanceInput) : DebtThawAction
 
     data object GenerateAiPlan : DebtThawAction
 
@@ -85,32 +62,19 @@ sealed interface DebtThawAction {
 
     data object ExportCsv : DebtThawAction
 
-    data class ExportEncryptedBackup(
-        val passphrase: String,
-    ) : DebtThawAction
+    data class ExportEncryptedBackup(val passphrase: String) : DebtThawAction
 
-    data class RestoreEncryptedBackup(
-        val envelope: String,
-        val passphrase: String,
-    ) : DebtThawAction
+    data class RestoreEncryptedBackup(val envelope: String, val passphrase: String) : DebtThawAction
 
-    data class SetPreviewTier(
-        val tier: AppTier,
-    ) : DebtThawAction
+    data class SetPreviewTier(val tier: AppTier) : DebtThawAction
 
-    data class SetThemeMode(
-        val mode: ThemeMode,
-    ) : DebtThawAction
+    data class SetThemeMode(val mode: ThemeMode) : DebtThawAction
 
-    data class SetDynamicColor(
-        val enabled: Boolean,
-    ) : DebtThawAction
+    data class SetDynamicColor(val enabled: Boolean) : DebtThawAction
 
     data object CompleteOnboarding : DebtThawAction
 
-    data class SignIn(
-        val activity: Activity?,
-    ) : DebtThawAction
+    data class SignIn(val activity: Activity?) : DebtThawAction
 
     data object SignOut : DebtThawAction
 
@@ -125,9 +89,7 @@ private data class LocalTransientState(
     val statusMessage: String? = null,
 )
 
-class DebtThawViewModel(
-    private val container: AppContainer,
-) : ViewModel() {
+class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
     private val localState = MutableStateFlow(LocalTransientState())
 
     private val coreDataFlow =
@@ -177,12 +139,12 @@ class DebtThawViewModel(
             AmortizationEngine.compareStrategies(
                 debts = core.debts,
                 config =
-                    SimulationConfig(
-                        strategy = effectiveStrategy,
-                        extraMonthlyCents = effectiveExtra,
-                        windfalls = effectiveWindfalls,
-                        biweeklyBoostEnabled = effectiveBiweekly,
-                    ),
+                SimulationConfig(
+                    strategy = effectiveStrategy,
+                    extraMonthlyCents = effectiveExtra,
+                    windfalls = effectiveWindfalls,
+                    biweeklyBoostEnabled = effectiveBiweekly,
+                ),
             )
         val thawedFraction = MilestoneEngine.computeThawedFraction(core.debts)
         val totalCurrent = core.debts.sumOf { it.currentBalanceCents }
@@ -241,78 +203,76 @@ class DebtThawViewModel(
         handleSettingsAction(action)
     }
 
-    private fun handleLedgerAction(action: DebtThawAction): Boolean =
-        when (action) {
-            is DebtThawAction.UpsertDebt -> {
-                runIo("Saved ${action.debt.name}") { container.repository.upsertDebt(action.debt) }
-                true
-            }
-            is DebtThawAction.DeleteDebt -> {
-                runIo("Debt removed") { container.repository.deleteDebt(action.debtId) }
-                true
-            }
-            is DebtThawAction.LogPayment -> {
-                runIo("Logged ${CurrencyFormat.formatCents(action.amountCents)} payment") {
-                    container.repository.logPayment(action.debtId, action.amountCents, action.isExtra, action.note)
-                }
-                true
-            }
-            is DebtThawAction.MoveDebtOrder -> {
-                runIo(null) { container.repository.moveDebtOrder(action.debtId, action.moveUp) }
-                true
-            }
-            DebtThawAction.LoadSamplePortfolio -> {
-                runIo("Loaded 3 sample debts offline") {
-                    container.repository.loadSamplePortfolio()
-                    container.preferencesRepository.setOnboardingCompleted(true)
-                }
-                true
-            }
-            else -> false
+    private fun handleLedgerAction(action: DebtThawAction): Boolean = when (action) {
+        is DebtThawAction.UpsertDebt -> {
+            runIo("Saved ${action.debt.name}") { container.repository.upsertDebt(action.debt) }
+            true
         }
+        is DebtThawAction.DeleteDebt -> {
+            runIo("Debt removed") { container.repository.deleteDebt(action.debtId) }
+            true
+        }
+        is DebtThawAction.LogPayment -> {
+            runIo("Logged ${CurrencyFormat.formatCents(action.amountCents)} payment") {
+                container.repository.logPayment(action.debtId, action.amountCents, action.isExtra, action.note)
+            }
+            true
+        }
+        is DebtThawAction.MoveDebtOrder -> {
+            runIo(null) { container.repository.moveDebtOrder(action.debtId, action.moveUp) }
+            true
+        }
+        DebtThawAction.LoadSamplePortfolio -> {
+            runIo("Loaded 3 sample debts offline") {
+                container.repository.loadSamplePortfolio()
+                container.preferencesRepository.setOnboardingCompleted(true)
+            }
+            true
+        }
+        else -> false
+    }
 
-    private fun handleSimAndExportAction(action: DebtThawAction): Boolean =
-        when (action) {
-            is DebtThawAction.SelectStrategy -> {
-                runIo(null) { container.preferencesRepository.setStrategy(action.strategy) }
-                true
-            }
-            is DebtThawAction.SetExtraMonthly -> {
-                runIo(null) { container.preferencesRepository.setExtraMonthlyCents(action.cents) }
-                true
-            }
-            is DebtThawAction.SetBiweeklyBoost -> {
-                runIo(null) { container.preferencesRepository.setBiweeklyBoostEnabled(action.enabled) }
-                true
-            }
-            is DebtThawAction.AddWindfall -> {
-                runIo("Added ${action.windfall.label} windfall") {
-                    container.repository.upsertWindfall(action.windfall)
-                }
-                true
-            }
-            is DebtThawAction.DeleteWindfall -> {
-                runIo(null) { container.repository.deleteWindfall(action.windfallId) }
-                true
-            }
-            is DebtThawAction.UpdateRefinance -> {
-                localState.value = localState.value.copy(refinanceInput = action.input)
-                true
-            }
-            DebtThawAction.GenerateAiPlan -> {
-                generateAiStrategyPlan()
-                true
-            }
-            DebtThawAction.ExportPdf -> {
-                exportSchedule(asPdf = true)
-                true
-            }
-            DebtThawAction.ExportCsv -> {
-                exportSchedule(asPdf = false)
-                true
-            }
-            else -> false
+    private fun handleSimAndExportAction(action: DebtThawAction): Boolean = when (action) {
+        is DebtThawAction.SelectStrategy -> {
+            runIo(null) { container.preferencesRepository.setStrategy(action.strategy) }
+            true
         }
+        is DebtThawAction.SetExtraMonthly -> {
+            runIo(null) { container.preferencesRepository.setExtraMonthlyCents(action.cents) }
+            true
+        }
+        is DebtThawAction.SetBiweeklyBoost -> {
+            runIo(null) { container.preferencesRepository.setBiweeklyBoostEnabled(action.enabled) }
+            true
+        }
+        is DebtThawAction.AddWindfall -> {
+            runIo("Added ${action.windfall.label} windfall") {
+                container.repository.upsertWindfall(action.windfall)
+            }
+            true
+        }
+        is DebtThawAction.DeleteWindfall -> {
+            runIo(null) { container.repository.deleteWindfall(action.windfallId) }
+            true
+        }
+        is DebtThawAction.UpdateRefinance -> {
+            localState.value = localState.value.copy(refinanceInput = action.input)
+            true
+        }
+        DebtThawAction.GenerateAiPlan -> {
+            generateAiStrategyPlan()
+            true
+        }
+        DebtThawAction.ExportPdf -> {
+            exportSchedule(asPdf = true)
+            true
+        }
+        DebtThawAction.ExportCsv -> {
+            exportSchedule(asPdf = false)
+            true
+        }
+        else -> false
+    }
 
     private fun handleSettingsAction(action: DebtThawAction) {
         when (action) {
@@ -347,10 +307,7 @@ class DebtThawViewModel(
         }
     }
 
-    private fun runIo(
-        successMsg: String?,
-        block: suspend () -> Unit,
-    ) {
+    private fun runIo(successMsg: String?, block: suspend () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {
             block()
             if (successMsg != null) postStatus(successMsg)
@@ -437,9 +394,7 @@ class DebtThawViewModel(
         val prefs: UserPreferences,
     )
 
-    class Factory(
-        private val container: AppContainer,
-    ) : ViewModelProvider.Factory {
+    class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T = DebtThawViewModel(container) as T
     }

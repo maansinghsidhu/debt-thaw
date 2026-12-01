@@ -178,26 +178,26 @@ class RefinanceMilestoneVaultTest {
                 exportedAtEpochMillis = 1_767_225_600_000L,
                 debts = listOf(debt),
                 payments =
-                    listOf(
-                        PaymentRecord(
-                            id = 7L,
-                            debtId = 1L,
-                            amountCents = 5_000L,
-                            isExtraPayment = true,
-                            paidAtEpochDay = 20_454L,
-                            note = "Bonus",
-                        ),
+                listOf(
+                    PaymentRecord(
+                        id = 7L,
+                        debtId = 1L,
+                        amountCents = 5_000L,
+                        isExtraPayment = true,
+                        paidAtEpochDay = 20_454L,
+                        note = "Bonus",
                     ),
+                ),
                 windfalls =
-                    listOf(
-                        WindfallEvent(
-                            id = 3L,
-                            label = "Tax Refund",
-                            amountCents = 10_000L,
-                            monthOffset = 1,
-                            targetDebtId = 1L,
-                        ),
+                listOf(
+                    WindfallEvent(
+                        id = 3L,
+                        label = "Tax Refund",
+                        amountCents = 10_000L,
+                        monthOffset = 1,
+                        targetDebtId = 1L,
                     ),
+                ),
             )
 
         val encoded = ExportFormatter.encodeBackupJson(payload)
@@ -232,11 +232,11 @@ class RefinanceMilestoneVaultTest {
             AmortizationEngine.compareStrategies(
                 debts = avalancheDebts,
                 config =
-                    SimulationConfig(
-                        strategy = PayoffStrategy.AVALANCHE,
-                        extraMonthlyCents = 15_000L,
-                        startYearMonth = YearMonth.of(2026, 1),
-                    ),
+                SimulationConfig(
+                    strategy = PayoffStrategy.AVALANCHE,
+                    extraMonthlyCents = 15_000L,
+                    startYearMonth = YearMonth.of(2026, 1),
+                ),
             )
 
         val avalanchePlan =
@@ -282,11 +282,11 @@ class RefinanceMilestoneVaultTest {
             AmortizationEngine.compareStrategies(
                 debts = snowballDebts,
                 config =
-                    SimulationConfig(
-                        strategy = PayoffStrategy.SNOWBALL,
-                        extraMonthlyCents = 10_000L,
-                        startYearMonth = YearMonth.of(2026, 1),
-                    ),
+                SimulationConfig(
+                    strategy = PayoffStrategy.SNOWBALL,
+                    extraMonthlyCents = 10_000L,
+                    startYearMonth = YearMonth.of(2026, 1),
+                ),
             )
 
         val snowballPlan =

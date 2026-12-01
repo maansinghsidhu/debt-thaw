@@ -184,11 +184,7 @@ private fun StrategySelectorRow(
 }
 
 @Composable
-private fun SnowballVsAvalancheCard(
-    snowball: PayoffSchedule,
-    avalanche: PayoffSchedule,
-    interestDeltaCents: Long,
-) {
+private fun SnowballVsAvalancheCard(snowball: PayoffSchedule, avalanche: PayoffSchedule, interestDeltaCents: Long) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.large,

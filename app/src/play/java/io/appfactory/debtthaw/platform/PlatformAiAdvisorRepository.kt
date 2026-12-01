@@ -14,9 +14,7 @@ import io.appfactory.debtthaw.domain.model.WindfallEvent
  * Automatically falls back to [OfflineDebtStrategist] when `google-services.json` is
  * not provisioned yet or when the device is offline.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     private val isFirebaseReady: Boolean
         get() = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 

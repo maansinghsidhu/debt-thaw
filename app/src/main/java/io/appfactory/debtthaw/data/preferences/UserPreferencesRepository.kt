@@ -24,9 +24,7 @@ data class UserPreferences(
     val onboardingCompleted: Boolean = false,
 )
 
-class UserPreferencesRepository(
-    private val dataStore: DataStore<Preferences>,
-) {
+class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.userPrefsDataStore)
 
     private object Keys {

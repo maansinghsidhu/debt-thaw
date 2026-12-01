@@ -42,10 +42,7 @@ object WidgetSnapshotStore {
     private const val KEY_BALANCE = "balance"
     private const val KEY_STRATEGY = "strategy"
 
-    fun save(
-        context: Context,
-        snapshot: WidgetSnapshot,
-    ) {
+    fun save(context: Context, snapshot: WidgetSnapshot) {
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
@@ -72,10 +69,7 @@ object WidgetSnapshotStore {
 }
 
 class DebtThawWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(
-        context: Context,
-        id: GlanceId,
-    ) {
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         val snapshot = WidgetSnapshotStore.load(context)
         provideContent {
             DebtThawWidgetContent(snapshot)
@@ -93,11 +87,11 @@ private fun DebtThawWidgetContent(snapshot: WidgetSnapshot) {
 
     Column(
         modifier =
-            GlanceModifier
-                .fillMaxSize()
-                .background(bgColor)
-                .clickable(actionStartActivity<MainActivity>())
-                .padding(14.dp),
+        GlanceModifier
+            .fillMaxSize()
+            .background(bgColor)
+            .clickable(actionStartActivity<MainActivity>())
+            .padding(14.dp),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
         Row(
