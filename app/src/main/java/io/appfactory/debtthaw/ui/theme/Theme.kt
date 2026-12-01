@@ -8,28 +8,68 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-// Replace these starter tokens with your bespoke palette from docs/DESIGN_IDENTITY.md
-private val LightColors =
+private val NordicLightColors =
     lightColorScheme(
-        primary = Color(0xFF1F5E5B),
-        onPrimary = Color(0xFFFFFFFF),
-        surface = Color(0xFFFBF9F5),
-        onSurface = Color(0xFF191C1B),
+        primary = GlacierTealLight,
+        onPrimary = OnGlacierTealLight,
+        primaryContainer = GlacierTealContainerLight,
+        onPrimaryContainer = OnGlacierTealContainerLight,
+        secondary = MilestoneAmberLight,
+        onSecondary = OnMilestoneAmberLight,
+        secondaryContainer = MilestoneAmberContainerLight,
+        onSecondaryContainer = OnMilestoneAmberContainerLight,
+        tertiary = FjordTealLight,
+        onTertiary = OnFjordTealLight,
+        tertiaryContainer = FjordTealContainerLight,
+        onTertiaryContainer = OnFjordTealContainerLight,
+        background = FrostBackground,
+        onBackground = SlateInkLight,
+        surface = FrostBackground,
+        onSurface = SlateInkLight,
+        surfaceVariant = FrostSurfaceContainer,
+        onSurfaceVariant = SlateMutedLight,
+        surfaceContainerLowest = FrostSurfaceLowest,
+        surfaceContainerLow = FrostSurfaceLow,
+        surfaceContainer = FrostSurfaceContainer,
+        surfaceContainerHigh = FrostSurfaceHigh,
+        outline = SlateMutedLight,
+        outlineVariant = HairlineLight,
+        error = ErrorCrimsonLight,
     )
 
-private val DarkColors =
+private val FjordDarkColors =
     darkColorScheme(
-        primary = Color(0xFF7FD5CE),
-        onPrimary = Color(0xFF003734),
-        surface = Color(0xFF111413),
-        onSurface = Color(0xFFE1E3E1),
+        primary = GlacierTealDark,
+        onPrimary = OnGlacierTealDark,
+        primaryContainer = GlacierTealContainerDark,
+        onPrimaryContainer = OnGlacierTealContainerDark,
+        secondary = MilestoneAmberDark,
+        onSecondary = OnMilestoneAmberDark,
+        secondaryContainer = MilestoneAmberContainerDark,
+        onSecondaryContainer = OnMilestoneAmberContainerDark,
+        tertiary = FjordTealDark,
+        onTertiary = OnFjordTealDark,
+        tertiaryContainer = FjordTealContainerDark,
+        onTertiaryContainer = OnFjordTealContainerDark,
+        background = FjordBackground,
+        onBackground = FrostInkDark,
+        surface = FjordBackground,
+        onSurface = FrostInkDark,
+        surfaceVariant = FjordSurfaceContainer,
+        onSurfaceVariant = SlateMutedDark,
+        surfaceContainerLowest = FjordSurfaceLowest,
+        surfaceContainerLow = FjordSurfaceLow,
+        surfaceContainer = FjordSurfaceContainer,
+        surfaceContainerHigh = FjordSurfaceHigh,
+        outline = SlateMutedDark,
+        outlineVariant = HairlineDark,
+        error = ErrorCrimsonDark,
     )
 
 @Composable
-fun AppFactoryTheme(
+fun DebtThawTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
@@ -40,12 +80,23 @@ fun AppFactoryTheme(
                 val context = LocalContext.current
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             }
-            darkTheme -> DarkColors
-            else -> LightColors
+            darkTheme -> FjordDarkColors
+            else -> NordicLightColors
         }
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = DebtThawTypography,
+        shapes = DebtThawShapes,
         content = content,
     )
+}
+
+@Composable
+fun AppFactoryTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    DebtThawTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, content = content)
 }

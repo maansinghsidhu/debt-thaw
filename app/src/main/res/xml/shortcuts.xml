@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="log_payment"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_log_payment_short"
+        android:shortcutLongLabel="@string/shortcut_log_payment_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.debtthaw"
+            android:targetClass="io.appfactory.debtthaw.MainActivity">
+            <extra android:name="shortcut_action" android:value="log_payment" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="extra_payment_sim"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_sim_short"
+        android:shortcutLongLabel="@string/shortcut_sim_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.debtthaw"
+            android:targetClass="io.appfactory.debtthaw.MainActivity">
+            <extra android:name="shortcut_action" android:value="simulator" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="snowball_vs_avalanche"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_compare_short"
+        android:shortcutLongLabel="@string/shortcut_compare_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.debtthaw"
+            android:targetClass="io.appfactory.debtthaw.MainActivity">
+            <extra android:name="shortcut_action" android:value="plan" />
+        </intent>
+    </shortcut>
+</shortcuts>
