@@ -244,7 +244,10 @@ object AmortizationEngine {
         }
     }
 
-    fun computeMonthlyInterestCents(balanceCents: Long, aprBasisPoints: Int): Long {
+    fun computeMonthlyInterestCents(
+        balanceCents: Long,
+        aprBasisPoints: Int,
+    ): Long {
         if (balanceCents <= 0L || aprBasisPoints <= 0) return 0L
         return BigDecimal(balanceCents)
             .multiply(BigDecimal(aprBasisPoints), mathContext)
@@ -277,7 +280,10 @@ private fun orderByStrategy(
             )
     }
 
-private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean): Long {
+private fun effectiveMinimumCents(
+    item: DebtItem,
+    globalBiweeklyBoost: Boolean,
+): Long {
     val baseMin = item.minimumPaymentCents.coerceAtLeast(0L)
     val applyBiweekly = (globalBiweeklyBoost && item.category.supportsBiweeklyDefault) || item.biweeklyEnabled
     return if (!applyBiweekly || baseMin == 0L) {

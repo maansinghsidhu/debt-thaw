@@ -59,7 +59,10 @@ class DebtThawRepository(
         windfallDao.deleteById(windfallId)
     }
 
-    suspend fun moveDebtOrder(debtId: Long, moveUp: Boolean) {
+    suspend fun moveDebtOrder(
+        debtId: Long,
+        moveUp: Boolean,
+    ) {
         val current = debtDao.getAll().toMutableList()
         val index = current.indexOfFirst { it.id == debtId }
         if (index == -1) return
@@ -128,7 +131,10 @@ class DebtThawRepository(
             VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
         }
 
-    suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> =
+    suspend fun restoreEncryptedBackup(
+        envelope: String,
+        passphrase: String,
+    ): Result<Int> =
         runCatching {
             val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
             val payload = ExportFormatter.decodeBackupJson(decrypted)

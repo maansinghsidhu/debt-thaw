@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -251,7 +250,10 @@ private fun ExtraPaymentSliderCard(
 }
 
 @Composable
-private fun SimMetric(label: String, value: String) {
+private fun SimMetric(
+    label: String,
+    value: String,
+) {
     Column {
         Text(
             text = label,
@@ -311,7 +313,11 @@ private fun BiweeklyAcceleratorCard(
 }
 
 @Composable
-private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Unit) {
+private fun WindfallsHeaderRow(
+    isPro: Boolean,
+    count: Int,
+    onAddClick: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -332,7 +338,10 @@ private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Uni
 }
 
 @Composable
-private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
+private fun WindfallRowCard(
+    windfall: WindfallEvent,
+    onDelete: () -> Unit,
+) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.small,

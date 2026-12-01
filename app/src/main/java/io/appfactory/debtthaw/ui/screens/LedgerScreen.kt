@@ -234,7 +234,10 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
 }
 
 @Composable
-private fun HeroMetricPill(label: String, value: String) {
+private fun HeroMetricPill(
+    label: String,
+    value: String,
+) {
     Column {
         Text(
             text = label,

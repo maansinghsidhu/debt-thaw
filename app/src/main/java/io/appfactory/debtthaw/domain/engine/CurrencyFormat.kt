@@ -10,7 +10,10 @@ import java.util.Locale
 object CurrencyFormat {
     private val monthYearFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM yyyy", Locale.US)
 
-    fun formatCents(cents: Long, includeCents: Boolean = true): String {
+    fun formatCents(
+        cents: Long,
+        includeCents: Boolean = true,
+    ): String {
         val sign = if (cents < 0L) "-" else ""
         val absDollars = BigDecimal(kotlin.math.abs(cents)).divide(BigDecimal(100), 2, RoundingMode.HALF_EVEN)
         val formatter =

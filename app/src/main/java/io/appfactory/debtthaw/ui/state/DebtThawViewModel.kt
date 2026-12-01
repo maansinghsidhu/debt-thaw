@@ -33,9 +33,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 sealed interface DebtThawAction {
-    data class UpsertDebt(val debt: DebtItem) : DebtThawAction
+    data class UpsertDebt(
+        val debt: DebtItem,
+    ) : DebtThawAction
 
-    data class DeleteDebt(val debtId: Long) : DebtThawAction
+    data class DeleteDebt(
+        val debtId: Long,
+    ) : DebtThawAction
 
     data class LogPayment(
         val debtId: Long,
@@ -44,21 +48,36 @@ sealed interface DebtThawAction {
         val note: String,
     ) : DebtThawAction
 
-    data class MoveDebtOrder(val debtId: Long, val moveUp: Boolean) : DebtThawAction
+    data class MoveDebtOrder(
+        val debtId: Long,
+        val moveUp: Boolean,
+    ) : DebtThawAction
 
     data object LoadSamplePortfolio : DebtThawAction
 
-    data class SelectStrategy(val strategy: PayoffStrategy) : DebtThawAction
+    data class SelectStrategy(
+        val strategy: PayoffStrategy,
+    ) : DebtThawAction
 
-    data class SetExtraMonthly(val cents: Long) : DebtThawAction
+    data class SetExtraMonthly(
+        val cents: Long,
+    ) : DebtThawAction
 
-    data class SetBiweeklyBoost(val enabled: Boolean) : DebtThawAction
+    data class SetBiweeklyBoost(
+        val enabled: Boolean,
+    ) : DebtThawAction
 
-    data class AddWindfall(val windfall: WindfallEvent) : DebtThawAction
+    data class AddWindfall(
+        val windfall: WindfallEvent,
+    ) : DebtThawAction
 
-    data class DeleteWindfall(val windfallId: Long) : DebtThawAction
+    data class DeleteWindfall(
+        val windfallId: Long,
+    ) : DebtThawAction
 
-    data class UpdateRefinance(val input: RefinanceInput) : DebtThawAction
+    data class UpdateRefinance(
+        val input: RefinanceInput,
+    ) : DebtThawAction
 
     data object GenerateAiPlan : DebtThawAction
 
@@ -66,19 +85,32 @@ sealed interface DebtThawAction {
 
     data object ExportCsv : DebtThawAction
 
-    data class ExportEncryptedBackup(val passphrase: String) : DebtThawAction
+    data class ExportEncryptedBackup(
+        val passphrase: String,
+    ) : DebtThawAction
 
-    data class RestoreEncryptedBackup(val envelope: String, val passphrase: String) : DebtThawAction
+    data class RestoreEncryptedBackup(
+        val envelope: String,
+        val passphrase: String,
+    ) : DebtThawAction
 
-    data class SetPreviewTier(val tier: AppTier) : DebtThawAction
+    data class SetPreviewTier(
+        val tier: AppTier,
+    ) : DebtThawAction
 
-    data class SetThemeMode(val mode: ThemeMode) : DebtThawAction
+    data class SetThemeMode(
+        val mode: ThemeMode,
+    ) : DebtThawAction
 
-    data class SetDynamicColor(val enabled: Boolean) : DebtThawAction
+    data class SetDynamicColor(
+        val enabled: Boolean,
+    ) : DebtThawAction
 
     data object CompleteOnboarding : DebtThawAction
 
-    data class SignIn(val activity: Activity?) : DebtThawAction
+    data class SignIn(
+        val activity: Activity?,
+    ) : DebtThawAction
 
     data object SignOut : DebtThawAction
 
@@ -315,7 +347,10 @@ class DebtThawViewModel(
         }
     }
 
-    private fun runIo(successMsg: String?, block: suspend () -> Unit) {
+    private fun runIo(
+        successMsg: String?,
+        block: suspend () -> Unit,
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
             block()
             if (successMsg != null) postStatus(successMsg)

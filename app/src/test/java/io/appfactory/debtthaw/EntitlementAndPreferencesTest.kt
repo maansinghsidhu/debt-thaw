@@ -8,8 +8,6 @@ import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.EntitlementSource
 import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -18,6 +16,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.nio.file.Files
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class EntitlementAndPreferencesTest {

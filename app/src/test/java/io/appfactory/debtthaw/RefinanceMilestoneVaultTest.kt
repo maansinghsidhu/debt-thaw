@@ -14,7 +14,6 @@ import io.appfactory.debtthaw.domain.model.RefinanceInput
 import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.OfflineDebtStrategist
-import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -22,6 +21,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.YearMonth
 
 class RefinanceMilestoneVaultTest {
     @Test

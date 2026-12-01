@@ -57,8 +57,13 @@ class PlatformAiAdvisorRepository(
                 val lines =
                     text
                         .lines()
-                        .map { it.trim().removePrefix("-").removePrefix("*").trim() }
-                        .filter { it.isNotBlank() }
+                        .map {
+                            it
+                                .trim()
+                                .removePrefix("-")
+                                .removePrefix("*")
+                                .trim()
+                        }.filter { it.isNotBlank() }
                 fallback.copy(
                     headline = lines.firstOrNull()?.take(110) ?: fallback.headline,
                     rationaleBullets = lines.drop(1).take(3).ifEmpty { fallback.rationaleBullets },

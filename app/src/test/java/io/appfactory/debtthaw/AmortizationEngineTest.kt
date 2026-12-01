@@ -7,12 +7,12 @@ import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.WindfallEvent
-import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.YearMonth
 
 class AmortizationEngineTest {
     private val fixedStart = YearMonth.of(2026, 1)

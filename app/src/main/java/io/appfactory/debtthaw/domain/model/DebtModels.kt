@@ -28,7 +28,9 @@ enum class PayoffStrategy(
 }
 
 @Serializable
-enum class ThemeMode(val displayName: String) {
+enum class ThemeMode(
+    val displayName: String,
+) {
     SYSTEM("System"),
     LIGHT("Frost Light"),
     DARK("Fjord Dark"),

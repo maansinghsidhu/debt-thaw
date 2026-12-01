@@ -204,7 +204,10 @@ private fun sampleCurvePoints(
     return basePts to accelPts
 }
 
-private fun balanceAtMonth(schedule: PayoffSchedule, month: Int): Long =
+private fun balanceAtMonth(
+    schedule: PayoffSchedule,
+    month: Int,
+): Long =
     if (month == 0) {
         schedule.startingBalanceCents
     } else {
@@ -327,7 +330,10 @@ private fun ChartLegendRow(
 }
 
 @Composable
-private fun LegendDotLabel(color: Color, text: String) {
+private fun LegendDotLabel(
+    color: Color,
+    text: String,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),

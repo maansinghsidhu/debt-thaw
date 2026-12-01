@@ -114,7 +114,11 @@ class PdfScheduleExporter(
             backupFile
         }
 
-    fun shareFile(file: File, mimeType: String, chooserTitle: String) {
+    fun shareFile(
+        file: File,
+        mimeType: String,
+        chooserTitle: String,
+    ) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val intent =
             Intent(Intent.ACTION_SEND).apply {

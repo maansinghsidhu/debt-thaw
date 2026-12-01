@@ -14,11 +14,11 @@ import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.ui.AppRoot
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
 import io.appfactory.debtthaw.ui.theme.DebtThawTheme
-import java.time.YearMonth
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.time.YearMonth
 
 @RunWith(RobolectricTestRunner::class)
 class AppRootUiTest {
