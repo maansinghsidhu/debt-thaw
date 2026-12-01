@@ -8,9 +8,7 @@ import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.EntitlementSource
 import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,7 +17,6 @@ import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class EntitlementAndPreferencesTest {
     @Test
     fun entitlementRepository_defaultsToFree_andPersistsProUpgradeAndDowngrade() = runTest {
@@ -29,7 +26,7 @@ class EntitlementAndPreferencesTest {
             }
 
         val initialRepo = LocalPreviewEntitlementRepository(dataStore = dataStore, scope = backgroundScope)
-        advanceUntilIdle()
+        initialRepo.refreshEntitlements()
         assertEquals(AppTier.FREE, initialRepo.tier.value)
         assertEquals(EntitlementSource.DEFAULT_FREE, initialRepo.source.value)
 
@@ -39,7 +36,7 @@ class EntitlementAndPreferencesTest {
 
         val freshRepoAfterUpgrade =
             LocalPreviewEntitlementRepository(dataStore = dataStore, scope = backgroundScope)
-        advanceUntilIdle()
+        freshRepoAfterUpgrade.refreshEntitlements()
         assertEquals(AppTier.PRO, freshRepoAfterUpgrade.tier.value)
         assertEquals(EntitlementSource.LOCAL_PREVIEW_UNLOCK, freshRepoAfterUpgrade.source.value)
 
@@ -49,7 +46,7 @@ class EntitlementAndPreferencesTest {
 
         val freshRepoAfterDowngrade =
             LocalPreviewEntitlementRepository(dataStore = dataStore, scope = backgroundScope)
-        advanceUntilIdle()
+        freshRepoAfterDowngrade.refreshEntitlements()
         assertEquals(AppTier.FREE, freshRepoAfterDowngrade.tier.value)
         assertEquals(EntitlementSource.DEFAULT_FREE, freshRepoAfterDowngrade.source.value)
     }
