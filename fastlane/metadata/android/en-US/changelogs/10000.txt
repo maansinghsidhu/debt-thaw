@@ -1,1 +1,1 @@
-Initial release of DebtThaw.
+v1.0.0 initial release: offline debt snowball/avalanche calculator, dual-curve payoff chart, payment logging, Glance widget, and Pro preview simulator.

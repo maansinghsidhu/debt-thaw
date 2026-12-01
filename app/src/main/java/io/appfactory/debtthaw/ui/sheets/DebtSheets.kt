@@ -1,0 +1,307 @@
+package io.appfactory.debtthaw.ui.sheets
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.domain.engine.CurrencyFormat
+import io.appfactory.debtthaw.domain.model.DebtCategory
+import io.appfactory.debtthaw.domain.model.DebtItem
+import io.appfactory.debtthaw.domain.model.WindfallEvent
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddEditDebtSheet(
+    existing: DebtItem?,
+    onDismiss: () -> Unit,
+    onSave: (DebtItem) -> Unit,
+) {
+    var name by remember(existing) { mutableStateOf(existing?.name.orEmpty()) }
+    var category by remember(existing) { mutableStateOf(existing?.category ?: DebtCategory.CREDIT_CARD) }
+    var balanceText by remember(existing) {
+        mutableStateOf(existing?.let { "%.2f".format(it.currentBalanceCents / 100.0) }.orEmpty())
+    }
+    var aprText by remember(existing) {
+        mutableStateOf(existing?.let { "%.2f".format(it.aprBasisPoints / 100.0) }.orEmpty())
+    }
+    var minPaymentText by remember(existing) {
+        mutableStateOf(existing?.let { "%.2f".format(it.minimumPaymentCents / 100.0) }.orEmpty())
+    }
+    var errorText by remember { mutableStateOf<String?>(null) }
+
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .navigationBarsPadding()
+                    .imePadding(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = if (existing == null) "Add Debt Account" else "Edit Debt Account",
+                style = MaterialTheme.typography.titleLarge,
+            )
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(DebtCategory.entries) { cat ->
+                    FilterChip(
+                        selected = category == cat,
+                        onClick = { category = cat },
+                        label = { Text(cat.displayName, maxLines = 1) },
+                    )
+                }
+            }
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                label = { Text("Account Name (e.g. Visa Platinum)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_debt_name"),
+            )
+            OutlinedTextField(
+                value = balanceText,
+                onValueChange = { balanceText = it },
+                label = { Text("Current Balance ($)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_debt_balance"),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = aprText,
+                    onValueChange = { aprText = it },
+                    label = { Text("APR (%)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true,
+                    modifier = Modifier.weight(1f).testTag("input_debt_apr"),
+                )
+                OutlinedTextField(
+                    value = minPaymentText,
+                    onValueChange = { minPaymentText = it },
+                    label = { Text("Min Payment ($)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true,
+                    modifier = Modifier.weight(1f).testTag("input_debt_min_payment"),
+                )
+            }
+            if (errorText != null) {
+                Text(errorText.orEmpty(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                Button(
+                    onClick = {
+                        validateAndBuildDebt(existing, name, category, balanceText, aprText, minPaymentText)
+                            .onSuccess(onSave)
+                            .onFailure { errorText = it.message }
+                    },
+                    modifier = Modifier.weight(1f).testTag("btn_save_debt"),
+                ) {
+                    Text("Save Debt")
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+private fun validateAndBuildDebt(
+    existing: DebtItem?,
+    name: String,
+    category: DebtCategory,
+    balanceText: String,
+    aprText: String,
+    minPaymentText: String,
+): Result<DebtItem> {
+    val bal = CurrencyFormat.parseDollarsToCents(balanceText)
+    val apr = CurrencyFormat.parseAprToBasisPoints(aprText)
+    val min = CurrencyFormat.parseDollarsToCents(minPaymentText)
+    return when {
+        name.isBlank() -> Result.failure(IllegalArgumentException("Enter an account name."))
+        bal == null || bal <= 0L -> Result.failure(IllegalArgumentException("Enter a valid positive balance."))
+        apr == null -> Result.failure(IllegalArgumentException("Enter APR between 0% and 100%."))
+        min == null || min <= 0L -> Result.failure(IllegalArgumentException("Enter a valid minimum monthly payment."))
+        else ->
+            Result.success(
+                DebtItem(
+                    id = existing?.id ?: 0L,
+                    name = name.trim(),
+                    category = category,
+                    originalBalanceCents = maxOf(existing?.originalBalanceCents ?: bal, bal),
+                    currentBalanceCents = bal,
+                    aprBasisPoints = apr,
+                    minimumPaymentCents = min,
+                    dueDayOfMonth = existing?.dueDayOfMonth ?: 15,
+                    customOrder = existing?.customOrder ?: 0,
+                    biweeklyEnabled = existing?.biweeklyEnabled ?: category.supportsBiweeklyDefault,
+                    notes = existing?.notes.orEmpty(),
+                ),
+            )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LogPaymentSheet(
+    debt: DebtItem,
+    onDismiss: () -> Unit,
+    onConfirm: (amountCents: Long, isExtra: Boolean, note: String) -> Unit,
+) {
+    var amountText by remember(debt) {
+        mutableStateOf("%.2f".format(minOf(debt.minimumPaymentCents, debt.currentBalanceCents) / 100.0))
+    }
+    var isExtra by remember { mutableStateOf(false) }
+    var note by remember { mutableStateOf("") }
+
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .navigationBarsPadding()
+                    .imePadding(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("Log Payment — ${debt.name}", style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = "Current Balance: ${CurrencyFormat.formatCents(debt.currentBalanceCents)}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedTextField(
+                value = amountText,
+                onValueChange = { amountText = it },
+                label = { Text("Payment Amount ($)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_payment_amount"),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text("Mark as Extra Principal Payment", style = MaterialTheme.typography.bodyMedium)
+                Switch(checked = isExtra, onCheckedChange = { isExtra = it })
+            }
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text("Note (optional)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                Button(
+                    onClick = {
+                        val cents = CurrencyFormat.parseDollarsToCents(amountText)
+                        if (cents != null && cents > 0L) onConfirm(cents, isExtra, note)
+                    },
+                    modifier = Modifier.weight(1f).testTag("btn_confirm_payment"),
+                ) {
+                    Text("Confirm")
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddWindfallSheet(
+    onDismiss: () -> Unit,
+    onSave: (WindfallEvent) -> Unit,
+) {
+    var label by remember { mutableStateOf("Tax Refund") }
+    var amountText by remember { mutableStateOf("1000") }
+    var monthText by remember { mutableStateOf("3") }
+
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .navigationBarsPadding()
+                    .imePadding(),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text("Schedule Lump-Sum Windfall", style = MaterialTheme.typography.titleLarge)
+            OutlinedTextField(
+                value = label,
+                onValueChange = { label = it },
+                label = { Text("Label (e.g. Tax Refund, Bonus)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_windfall_label"),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = amountText,
+                    onValueChange = { amountText = it },
+                    label = { Text("Amount ($)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true,
+                    modifier = Modifier.weight(1f).testTag("input_windfall_amount"),
+                )
+                OutlinedTextField(
+                    value = monthText,
+                    onValueChange = { monthText = it },
+                    label = { Text("In Month #") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    modifier = Modifier.weight(1f).testTag("input_windfall_month"),
+                )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+                Button(
+                    onClick = {
+                        val cents = CurrencyFormat.parseDollarsToCents(amountText)
+                        val month = monthText.trim().toIntOrNull()?.coerceIn(1, 360)
+                        if (label.isNotBlank() && cents != null && cents > 0L && month != null) {
+                            onSave(WindfallEvent(label = label.trim(), amountCents = cents, monthOffset = month))
+                        }
+                    },
+                    modifier = Modifier.weight(1f).testTag("btn_save_windfall"),
+                ) {
+                    Text("Add Windfall")
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}

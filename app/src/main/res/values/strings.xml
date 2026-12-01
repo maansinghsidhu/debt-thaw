@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DebtThaw</string>
+    <string name="widget_name">DebtThaw Payoff Horizon</string>
+    <string name="widget_description">Track your debt-free target date and total principal thawed offline.</string>
+    <string name="shortcut_log_payment_short">Log Payment</string>
+    <string name="shortcut_log_payment_long">Log a Debt Payment</string>
+    <string name="shortcut_sim_short">Extra-Pay Sim</string>
+    <string name="shortcut_sim_long">Open Extra-Payment Simulator</string>
+    <string name="shortcut_compare_short">Snowball vs Av.</string>
+    <string name="shortcut_compare_long">Compare Snowball vs Avalanche</string>
 </resources>
