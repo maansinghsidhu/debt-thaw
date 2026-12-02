@@ -126,12 +126,14 @@ class EntitlementAndPreferencesTest {
 
         repo.setOnboardingCompleted(true)
         repo.applySyncedPreferences(
-            strategy = PayoffStrategy.CUSTOM,
-            extraMonthlyCents = 42_000L,
-            biweeklyBoostEnabled = true,
-            themeMode = ThemeMode.LIGHT,
-            dynamicColorEnabled = true,
-            hapticsEnabled = true,
+            UserPreferences(
+                selectedStrategy = PayoffStrategy.CUSTOM,
+                extraMonthlyCents = 42_000L,
+                biweeklyBoostEnabled = true,
+                themeMode = ThemeMode.LIGHT,
+                dynamicColorEnabled = true,
+                hapticsEnabled = true,
+            ),
         )
 
         val synced = repo.preferences.first()
@@ -144,12 +146,14 @@ class EntitlementAndPreferencesTest {
         assertTrue(synced.onboardingCompleted)
 
         repo.applySyncedPreferences(
-            strategy = PayoffStrategy.SNOWBALL,
-            extraMonthlyCents = -500L,
-            biweeklyBoostEnabled = false,
-            themeMode = ThemeMode.DARK,
-            dynamicColorEnabled = false,
-            hapticsEnabled = false,
+            UserPreferences(
+                selectedStrategy = PayoffStrategy.SNOWBALL,
+                extraMonthlyCents = -500L,
+                biweeklyBoostEnabled = false,
+                themeMode = ThemeMode.DARK,
+                dynamicColorEnabled = false,
+                hapticsEnabled = false,
+            ),
         )
 
         val clamped = repo.preferences.first()

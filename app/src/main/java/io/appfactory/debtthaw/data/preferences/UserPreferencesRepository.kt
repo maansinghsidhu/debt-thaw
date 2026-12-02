@@ -87,21 +87,14 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[Keys.onboardingCompleted] = completed }
     }
 
-    suspend fun applySyncedPreferences(
-        strategy: PayoffStrategy,
-        extraMonthlyCents: Long,
-        biweeklyBoostEnabled: Boolean,
-        themeMode: ThemeMode,
-        dynamicColorEnabled: Boolean,
-        hapticsEnabled: Boolean,
-    ) {
+    suspend fun applySyncedPreferences(synced: UserPreferences) {
         dataStore.edit {
-            it[Keys.strategy] = strategy.name
-            it[Keys.extraMonthlyCents] = extraMonthlyCents.coerceAtLeast(0L)
-            it[Keys.biweeklyBoost] = biweeklyBoostEnabled
-            it[Keys.themeMode] = themeMode.name
-            it[Keys.dynamicColor] = dynamicColorEnabled
-            it[Keys.hapticsEnabled] = hapticsEnabled
+            it[Keys.strategy] = synced.selectedStrategy.name
+            it[Keys.extraMonthlyCents] = synced.extraMonthlyCents.coerceAtLeast(0L)
+            it[Keys.biweeklyBoost] = synced.biweeklyBoostEnabled
+            it[Keys.themeMode] = synced.themeMode.name
+            it[Keys.dynamicColor] = synced.dynamicColorEnabled
+            it[Keys.hapticsEnabled] = synced.hapticsEnabled
         }
     }
 }
