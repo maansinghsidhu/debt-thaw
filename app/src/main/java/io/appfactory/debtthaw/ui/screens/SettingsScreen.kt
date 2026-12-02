@@ -164,7 +164,7 @@ private fun SettingsLazyList(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("screen_settings"),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 36.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "account_card") {

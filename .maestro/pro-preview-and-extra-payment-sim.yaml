@@ -20,6 +20,9 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "switch_pro_preview"
+- scrollUntilVisible:
+    element: "Pro Preview Active"
+    direction: DOWN
 - assertVisible: "Pro Preview Active"
 - takeScreenshot: "05-settings-pro-preview"
 - tapOn:
