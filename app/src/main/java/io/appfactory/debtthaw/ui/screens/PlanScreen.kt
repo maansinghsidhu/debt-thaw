@@ -3,6 +3,8 @@ package io.appfactory.debtthaw.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,7 +47,7 @@ fun PlanScreen(
     onSelectStrategy: (PayoffStrategy) -> Unit,
     onExportPdf: () -> Unit,
     onExportCsv: () -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val comparison = uiState.comparison
@@ -62,7 +64,7 @@ fun PlanScreen(
                 selected = uiState.effectiveStrategy,
                 isPro = uiState.isPro,
                 onSelect = onSelectStrategy,
-                onEnableProPreview = onEnableProPreview,
+                onOpenSubscription = onOpenSubscription,
             )
         }
 
@@ -78,6 +80,7 @@ fun PlanScreen(
             PayoffHorizonCanvas(
                 baseline = comparison.baselineSchedule,
                 accelerated = schedule,
+                hapticsEnabled = uiState.preferences.hapticsEnabled,
             )
         }
 
@@ -87,7 +90,7 @@ fun PlanScreen(
                 hasRows = schedule.monthlyRows.isNotEmpty(),
                 onExportPdf = onExportPdf,
                 onExportCsv = onExportCsv,
-                onEnableProPreview = onEnableProPreview,
+                onOpenSubscription = onOpenSubscription,
             )
         }
 
@@ -102,6 +105,17 @@ fun PlanScreen(
         } else {
             items(items = visibleRows, key = { it.monthIndex }) { row ->
                 AmortizationMonthRow(row = row)
+            }
+            if (schedule.monthlyRows.size > visibleRows.size) {
+                item(key = "schedule_truncated_hint") {
+                    Text(
+                        text =
+                        "Showing first ${visibleRows.size} of ${schedule.monthlyRows.size} months. " +
+                            "Export PDF or CSV for the full schedule.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -146,16 +160,18 @@ private fun EmptyScheduleHint() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StrategySelectorRow(
     selected: PayoffStrategy,
     isPro: Boolean,
     onSelect: (PayoffStrategy) -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         PayoffStrategy.entries.forEach { strategy ->
             val locked = strategy == PayoffStrategy.CUSTOM && !isPro
@@ -168,7 +184,7 @@ private fun StrategySelectorRow(
             FilterChip(
                 selected = selected == strategy,
                 onClick = {
-                    if (locked) onEnableProPreview() else onSelect(strategy)
+                    if (locked) onOpenSubscription() else onSelect(strategy)
                 },
                 label = {
                     Text(
@@ -177,7 +193,7 @@ private fun StrategySelectorRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
-                modifier = Modifier.weight(1f).testTag(tag),
+                modifier = Modifier.testTag(tag),
             )
         }
     }
@@ -292,11 +308,11 @@ private fun ExportScheduleBar(
     hasRows: Boolean,
     onExportPdf: () -> Unit,
     onExportCsv: () -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedButton(
-            onClick = { if (isPro) onExportPdf() else onEnableProPreview() },
+            onClick = { if (isPro) onExportPdf() else onOpenSubscription() },
             enabled = hasRows || !isPro,
             modifier = Modifier.weight(1f).testTag("btn_export_pdf"),
         ) {
@@ -306,10 +322,10 @@ private fun ExportScheduleBar(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text("PDF Schedule", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("PDF Schedule", maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
-            onClick = { if (isPro) onExportCsv() else onEnableProPreview() },
+            onClick = { if (isPro) onExportCsv() else onOpenSubscription() },
             enabled = hasRows || !isPro,
             modifier = Modifier.weight(1f).testTag("btn_export_csv"),
         ) {
@@ -319,7 +335,7 @@ private fun ExportScheduleBar(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text("CSV Export", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("CSV Export", maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

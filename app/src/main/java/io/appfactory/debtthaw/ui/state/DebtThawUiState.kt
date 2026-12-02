@@ -15,7 +15,17 @@ import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.AccountState
 import io.appfactory.debtthaw.platform.AdvisorPlan
 import io.appfactory.debtthaw.platform.AppTier
+import io.appfactory.debtthaw.platform.AuthCapabilities
+import io.appfactory.debtthaw.platform.AuthProviderKind
+import io.appfactory.debtthaw.platform.BillingPlanOption
+import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
+
+data class ReauthPromptState(
+    val providerKind: AuthProviderKind,
+    val email: String,
+    val message: String,
+)
 
 data class DebtThawUiState(
     val debts: List<DebtItem> = emptyList(),
@@ -24,7 +34,22 @@ data class DebtThawUiState(
     val preferences: UserPreferences = UserPreferences(),
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
+    val authCapabilities: AuthCapabilities =
+        AuthCapabilities(
+            isCloudAuthSupported = false,
+            isEmailAuthSupported = false,
+            isLiveFirebaseConfigured = false,
+            providerLabel = "100% Offline",
+        ),
+    val cloudSyncStatus: CloudSyncStatus = CloudSyncStatus(),
+    val isAuthBusy: Boolean = false,
+    val authErrorMessage: String? = null,
+    val authSuccessTick: Int = 0,
+    val passwordResetMessage: String? = null,
+    val reauthPrompt: ReauthPromptState? = null,
     val comparison: StrategyComparison = AmortizationEngine.compareStrategies(emptyList(), SimulationConfig()),
     val milestones: List<MilestoneBadge> = emptyList(),
     val totalOriginalCents: Long = 0L,

@@ -114,21 +114,15 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
         debtDao.upsertAll(samples.map { it.toEntity() })
     }
 
-    suspend fun exportEncryptedBackup(passphrase: String): Result<String> = runCatching {
-        val payload =
-            DebtThawBackupPayload(
-                schemaVersion = 1,
-                exportedAtEpochMillis = System.currentTimeMillis(),
-                debts = debtDao.getAll().map { it.toDomain() },
-                payments = paymentDao.getAll().map { it.toDomain() },
-                windfalls = windfallDao.getAll().map { it.toDomain() },
-            )
-        VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
-    }
+    suspend fun buildBackupPayload(): DebtThawBackupPayload = DebtThawBackupPayload(
+        schemaVersion = 1,
+        exportedAtEpochMillis = System.currentTimeMillis(),
+        debts = debtDao.getAll().map { it.toDomain() },
+        payments = paymentDao.getAll().map { it.toDomain() },
+        windfalls = windfallDao.getAll().map { it.toDomain() },
+    )
 
-    suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
-        val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
-        val payload = ExportFormatter.decodeBackupJson(decrypted)
+    suspend fun restoreBackupPayload(payload: DebtThawBackupPayload): Int {
         database.withTransaction {
             paymentDao.deleteAll()
             windfallDao.deleteAll()
@@ -137,6 +131,25 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
             paymentDao.insertAll(payload.payments.map { it.toEntity() })
             windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
         }
-        payload.debts.size
+        return payload.debts.size
+    }
+
+    suspend fun clearAllLocalData() {
+        database.withTransaction {
+            paymentDao.deleteAll()
+            windfallDao.deleteAll()
+            debtDao.deleteAll()
+        }
+    }
+
+    suspend fun exportEncryptedBackup(passphrase: String): Result<String> = runCatching {
+        val payload = buildBackupPayload()
+        VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
+    }
+
+    suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
+        val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
+        val payload = ExportFormatter.decodeBackupJson(decrypted)
+        restoreBackupPayload(payload)
     }
 }

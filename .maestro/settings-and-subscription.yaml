@@ -1,0 +1,31 @@
+appId: io.appfactory.debtthaw
+---
+- launchApp:
+    clearState: true
+- assertVisible: "DebtThaw"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_subscription"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_subscription"
+- assertVisible:
+    id: "screen_subscription"
+- scrollUntilVisible:
+    element:
+      id: "plan_card_lifetime"
+    direction: DOWN
+- tapOn:
+    id: "plan_card_lifetime"
+- scrollUntilVisible:
+    element:
+      id: "btn_upgrade_pro"
+    direction: DOWN
+- tapOn:
+    id: "btn_upgrade_pro"
+- tapOn:
+    id: "btn_subscription_back"
+- assertVisible: "DebtThaw Pro"
+- takeScreenshot: "07-settings-subscription"

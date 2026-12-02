@@ -1,6 +1,8 @@
 package io.appfactory.debtthaw.ui
 
 import android.app.Activity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -21,6 +23,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,16 +37,26 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.domain.model.DebtItem
-import io.appfactory.debtthaw.platform.AppTier
+import io.appfactory.debtthaw.platform.DistributionInfo
+import io.appfactory.debtthaw.ui.screens.AuthScreen
 import io.appfactory.debtthaw.ui.screens.LedgerScreen
 import io.appfactory.debtthaw.ui.screens.PlanScreen
 import io.appfactory.debtthaw.ui.screens.SettingsScreen
 import io.appfactory.debtthaw.ui.screens.SimulatorScreen
+import io.appfactory.debtthaw.ui.screens.SubscriptionScreen
 import io.appfactory.debtthaw.ui.sheets.AddEditDebtSheet
 import io.appfactory.debtthaw.ui.sheets.AddWindfallSheet
+import io.appfactory.debtthaw.ui.sheets.LegalDocumentSheet
+import io.appfactory.debtthaw.ui.sheets.LegalSheetType
 import io.appfactory.debtthaw.ui.sheets.LogPaymentSheet
 import io.appfactory.debtthaw.ui.state.DebtThawAction
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
+
+private enum class AppOverlay {
+    NONE,
+    AUTH,
+    SUBSCRIPTION,
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -54,82 +67,181 @@ fun AppRoot(
     modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(DebtThawTab.LEDGER) }
+    var activeOverlay by rememberSaveable { mutableStateOf(AppOverlay.NONE) }
+    var legalSheet by rememberSaveable { mutableStateOf<LegalSheetType?>(null) }
     var showAddDebtSheet by rememberSaveable { mutableStateOf(false) }
     var editingDebtId by rememberSaveable { mutableStateOf<Long?>(null) }
     var paymentTargetDebtId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showAddWindfallSheet by rememberSaveable { mutableStateOf(false) }
+    var localNotice by rememberSaveable { mutableStateOf<String?>(null) }
+    var lastHandledAuthTick by rememberSaveable { mutableIntStateOf(uiState.authSuccessTick) }
+    var lastHandledShortcut by rememberSaveable { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val activity = LocalContext.current as? Activity
 
-    val editingDebt = editingDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } }
-    val paymentTargetDebt = paymentTargetDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } }
-
-    LaunchedEffect(initialShortcutAction) {
-        when (initialShortcutAction) {
-            "simulator" -> selectedTab = DebtThawTab.SIMULATOR
-            "plan" -> selectedTab = DebtThawTab.PLAN
-            "log_payment" -> {
-                selectedTab = DebtThawTab.LEDGER
-                uiState.debts.firstOrNull { !it.isPaidOff }?.let { paymentTargetDebtId = it.id }
+    LaunchedEffect(initialShortcutAction, uiState.debts) {
+        if (initialShortcutAction != null && initialShortcutAction != lastHandledShortcut) {
+            when (initialShortcutAction) {
+                "simulator" -> {
+                    selectedTab = DebtThawTab.SIMULATOR
+                    lastHandledShortcut = initialShortcutAction
+                }
+                "plan" -> {
+                    selectedTab = DebtThawTab.PLAN
+                    lastHandledShortcut = initialShortcutAction
+                }
+                "log_payment" -> {
+                    selectedTab = DebtThawTab.LEDGER
+                    val target = uiState.debts.firstOrNull { !it.isPaidOff }
+                    if (target != null) {
+                        paymentTargetDebtId = target.id
+                        lastHandledShortcut = initialShortcutAction
+                    }
+                }
             }
         }
     }
 
-    LaunchedEffect(uiState.statusMessage) {
-        val msg = uiState.statusMessage
-        if (!msg.isNullOrBlank()) {
-            snackbarHostState.showSnackbar(msg)
-            onAction(DebtThawAction.ClearStatus)
+    LaunchedEffect(uiState.authSuccessTick) {
+        if (uiState.authSuccessTick > lastHandledAuthTick) {
+            lastHandledAuthTick = uiState.authSuccessTick
+            if (activeOverlay == AppOverlay.AUTH) activeOverlay = AppOverlay.NONE
         }
     }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = { DebtThawTopBar(isPro = uiState.isPro) },
-        floatingActionButton = {
-            DebtThawFab(
-                visible = selectedTab == DebtThawTab.LEDGER,
-                onClick = {
-                    editingDebtId = null
-                    showAddDebtSheet = true
-                },
-            )
-        },
-        bottomBar = { DebtThawBottomBar(selectedTab = selectedTab, onSelect = { selectedTab = it }) },
-    ) { innerPadding ->
-        DebtThawTabHost(
-            selectedTab = selectedTab,
-            uiState = uiState,
-            activity = activity,
-            onAction = onAction,
-            onAddDebt = {
-                editingDebtId = null
-                showAddDebtSheet = true
-            },
-            onEditDebt = {
-                editingDebtId = it.id
-                showAddDebtSheet = true
-            },
-            onLogPayment = { paymentTargetDebtId = it.id },
-            onAddWindfall = { showAddWindfallSheet = true },
-            modifier = Modifier.padding(innerPadding),
-        )
+    LaunchedEffect(uiState.statusMessage, localNotice) {
+        val msg = localNotice ?: uiState.statusMessage
+        if (!msg.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(msg)
+            if (localNotice != null) localNotice = null else onAction(DebtThawAction.ClearStatus)
+        }
     }
+
+    BackHandler(enabled = activeOverlay != AppOverlay.NONE) { activeOverlay = AppOverlay.NONE }
+
+    AppRootContent(
+        activeOverlay = activeOverlay,
+        selectedTab = selectedTab,
+        uiState = uiState,
+        activity = activity,
+        snackbarHostState = snackbarHostState,
+        onSelectTab = { selectedTab = it },
+        onSetOverlay = { activeOverlay = it },
+        onOpenLegalSheet = { legalSheet = it },
+        onNotify = { localNotice = it },
+        onAddDebt = {
+            editingDebtId = null
+            showAddDebtSheet = true
+        },
+        onEditDebt = {
+            editingDebtId = it.id
+            showAddDebtSheet = true
+        },
+        onLogPayment = { paymentTargetDebtId = it.id },
+        onAddWindfall = { showAddWindfallSheet = true },
+        onAction = onAction,
+        modifier = modifier,
+    )
 
     DebtThawSheetsHost(
         showAddDebtSheet = showAddDebtSheet,
-        editingDebt = editingDebt,
-        paymentTargetDebt = paymentTargetDebt,
+        editingDebt = editingDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } },
+        paymentTargetDebt = paymentTargetDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } },
         showAddWindfallSheet = showAddWindfallSheet,
+        legalSheet = legalSheet,
         onDismissAddDebt = {
             showAddDebtSheet = false
             editingDebtId = null
         },
         onDismissPayment = { paymentTargetDebtId = null },
         onDismissWindfall = { showAddWindfallSheet = false },
+        onDismissLegalSheet = { legalSheet = null },
         onAction = onAction,
     )
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun AppRootContent(
+    activeOverlay: AppOverlay,
+    selectedTab: DebtThawTab,
+    uiState: DebtThawUiState,
+    activity: Activity?,
+    snackbarHostState: SnackbarHostState,
+    onSelectTab: (DebtThawTab) -> Unit,
+    onSetOverlay: (AppOverlay) -> Unit,
+    onOpenLegalSheet: (LegalSheetType) -> Unit,
+    onNotify: (String) -> Unit,
+    onAddDebt: () -> Unit,
+    onEditDebt: (DebtItem) -> Unit,
+    onLogPayment: (DebtItem) -> Unit,
+    onAddWindfall: () -> Unit,
+    onAction: (DebtThawAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (activeOverlay) {
+        AppOverlay.AUTH ->
+            AuthScreen(
+                isBusy = uiState.isAuthBusy,
+                errorMessage = uiState.authErrorMessage,
+                passwordResetMessage = uiState.passwordResetMessage,
+                isCloudAuthSupported = uiState.authCapabilities.isCloudAuthSupported,
+                onGoogleSignIn = { onAction(DebtThawAction.SignInWithGoogle(activity)) },
+                onEmailSignIn = { email, pwd -> onAction(DebtThawAction.SignInWithEmail(email, pwd)) },
+                onEmailCreateAccount = { name, email, pwd ->
+                    onAction(DebtThawAction.CreateAccountWithEmail(name, email, pwd))
+                },
+                onForgotPassword = { email -> onAction(DebtThawAction.SendPasswordReset(email)) },
+                onClearFeedback = { onAction(DebtThawAction.ClearAuthFeedback) },
+                onContinueOffline = { onSetOverlay(AppOverlay.NONE) },
+                modifier = modifier,
+            )
+        AppOverlay.SUBSCRIPTION ->
+            SubscriptionScreen(
+                tier = uiState.tier,
+                selectedPlan = uiState.selectedBillingPlan,
+                isBillingLive = uiState.isBillingLive,
+                isFossBuild = DistributionInfo.IS_FOSS,
+                onSelectPlan = { onAction(DebtThawAction.SelectBillingPlan(it)) },
+                onUpgradePlan = { onAction(DebtThawAction.UpgradePlan(it)) },
+                onRestorePurchases = { onAction(DebtThawAction.RestorePurchases) },
+                onOpenPrivacyPolicy = { onOpenLegalSheet(LegalSheetType.PRIVACY_POLICY) },
+                onOpenTerms = { onOpenLegalSheet(LegalSheetType.TERMS_OF_SERVICE) },
+                onBack = { onSetOverlay(AppOverlay.NONE) },
+                modifier = modifier,
+            )
+        AppOverlay.NONE ->
+            Scaffold(
+                modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
+                snackbarHost = { SnackbarHost(snackbarHostState) },
+                topBar = {
+                    DebtThawTopBar(
+                        isPro = uiState.isPro,
+                        onOpenSubscription = { onSetOverlay(AppOverlay.SUBSCRIPTION) },
+                    )
+                },
+                floatingActionButton = {
+                    DebtThawFab(visible = selectedTab == DebtThawTab.LEDGER, onClick = onAddDebt)
+                },
+                bottomBar = { DebtThawBottomBar(selectedTab = selectedTab, onSelect = onSelectTab) },
+            ) { innerPadding ->
+                DebtThawTabHost(
+                    selectedTab = selectedTab,
+                    uiState = uiState,
+                    activity = activity,
+                    onAction = onAction,
+                    onOpenAuth = { onSetOverlay(AppOverlay.AUTH) },
+                    onOpenSubscription = { onSetOverlay(AppOverlay.SUBSCRIPTION) },
+                    onOpenLegalSheet = onOpenLegalSheet,
+                    onNotify = onNotify,
+                    onAddDebt = onAddDebt,
+                    onEditDebt = onEditDebt,
+                    onLogPayment = onLogPayment,
+                    onAddWindfall = onAddWindfall,
+                    modifier = Modifier.padding(innerPadding),
+                )
+            }
+    }
 }
 
 @Composable
@@ -147,7 +259,7 @@ private fun DebtThawFab(visible: Boolean, onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DebtThawTopBar(isPro: Boolean) {
+private fun DebtThawTopBar(isPro: Boolean, onOpenSubscription: () -> Unit) {
     TopAppBar(
         title = {
             Text(
@@ -166,10 +278,14 @@ private fun DebtThawTopBar(isPro: Boolean) {
                     MaterialTheme.colorScheme.primaryContainer
                 },
                 shape = MaterialTheme.shapes.small,
-                modifier = Modifier.padding(end = 12.dp).testTag("badge_tier"),
+                modifier =
+                Modifier
+                    .padding(end = 12.dp)
+                    .clickable(onClick = onOpenSubscription)
+                    .testTag("badge_tier"),
             ) {
                 Text(
-                    text = if (isPro) "PRO PREVIEW" else "OFFLINE",
+                    text = if (isPro) "PRO" else "OFFLINE",
                     style = MaterialTheme.typography.labelSmall,
                     color =
                     if (isPro) {
@@ -206,6 +322,10 @@ private fun DebtThawTabHost(
     uiState: DebtThawUiState,
     activity: Activity?,
     onAction: (DebtThawAction) -> Unit,
+    onOpenAuth: () -> Unit,
+    onOpenSubscription: () -> Unit,
+    onOpenLegalSheet: (LegalSheetType) -> Unit,
+    onNotify: (String) -> Unit,
     onAddDebt: () -> Unit,
     onEditDebt: (DebtItem) -> Unit,
     onLogPayment: (DebtItem) -> Unit,
@@ -231,7 +351,7 @@ private fun DebtThawTabHost(
                 onSelectStrategy = { onAction(DebtThawAction.SelectStrategy(it)) },
                 onExportPdf = { onAction(DebtThawAction.ExportPdf) },
                 onExportCsv = { onAction(DebtThawAction.ExportCsv) },
-                onEnableProPreview = { onAction(DebtThawAction.SetPreviewTier(AppTier.PRO)) },
+                onOpenSubscription = onOpenSubscription,
                 modifier = modifier,
             )
         DebtThawTab.SIMULATOR ->
@@ -243,7 +363,7 @@ private fun DebtThawTabHost(
                 onDeleteWindfall = { onAction(DebtThawAction.DeleteWindfall(it)) },
                 onGenerateAiPlan = { onAction(DebtThawAction.GenerateAiPlan) },
                 onUpdateRefinance = { onAction(DebtThawAction.UpdateRefinance(it)) },
-                onEnableProPreview = { onAction(DebtThawAction.SetPreviewTier(AppTier.PRO)) },
+                onOpenSubscription = onOpenSubscription,
                 modifier = modifier,
             )
         DebtThawTab.SETTINGS ->
@@ -252,12 +372,25 @@ private fun DebtThawTabHost(
                 onSetPreviewTier = { onAction(DebtThawAction.SetPreviewTier(it)) },
                 onSetThemeMode = { onAction(DebtThawAction.SetThemeMode(it)) },
                 onSetDynamicColor = { onAction(DebtThawAction.SetDynamicColor(it)) },
+                onSelectStrategy = { onAction(DebtThawAction.SelectStrategy(it)) },
+                onSetHapticsEnabled = { onAction(DebtThawAction.SetHapticsEnabled(it)) },
                 onExportEncryptedBackup = { onAction(DebtThawAction.ExportEncryptedBackup(it)) },
                 onRestoreEncryptedBackup = { env, pass ->
                     onAction(DebtThawAction.RestoreEncryptedBackup(env, pass))
                 },
-                onSignInClick = { onAction(DebtThawAction.SignIn(activity)) },
-                onSignOutClick = { onAction(DebtThawAction.SignOut) },
+                onOpenAuth = onOpenAuth,
+                onOpenSubscription = onOpenSubscription,
+                onSyncNow = { onAction(DebtThawAction.SyncCloudNow) },
+                onRestoreCloud = { onAction(DebtThawAction.RestoreFromCloud) },
+                onSignOut = { onAction(DebtThawAction.SignOut) },
+                onRequestDeleteAccount = { onAction(DebtThawAction.RequestDeleteAccount) },
+                onReauthGoogleAndDelete = { onAction(DebtThawAction.ReauthenticateGoogleAndDelete(activity)) },
+                onReauthEmailAndDelete = { pwd -> onAction(DebtThawAction.ReauthenticateEmailAndDelete(pwd)) },
+                onCancelReauthDelete = { onAction(DebtThawAction.CancelAccountDeletionReauth) },
+                onClearExportCache = { onAction(DebtThawAction.ClearExportCache) },
+                onClearAllLocalData = { onAction(DebtThawAction.ClearAllLocalData) },
+                onOpenLegalSheet = onOpenLegalSheet,
+                onNotify = onNotify,
                 modifier = modifier,
             )
     }
@@ -269,9 +402,11 @@ private fun DebtThawSheetsHost(
     editingDebt: DebtItem?,
     paymentTargetDebt: DebtItem?,
     showAddWindfallSheet: Boolean,
+    legalSheet: LegalSheetType?,
     onDismissAddDebt: () -> Unit,
     onDismissPayment: () -> Unit,
     onDismissWindfall: () -> Unit,
+    onDismissLegalSheet: () -> Unit,
     onAction: (DebtThawAction) -> Unit,
 ) {
     if (showAddDebtSheet) {
@@ -303,4 +438,5 @@ private fun DebtThawSheetsHost(
             },
         )
     }
+    legalSheet?.let { type -> LegalDocumentSheet(type = type, onDismiss = onDismissLegalSheet) }
 }

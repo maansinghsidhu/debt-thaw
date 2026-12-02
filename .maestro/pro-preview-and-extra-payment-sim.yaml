@@ -8,8 +8,16 @@ appId: io.appfactory.debtthaw
 - assertVisible: "Sapphire Rewards Card"
 - tapOn:
     id: "nav_settings"
-- assertVisible:
-    id: "switch_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "btn_toggle_dev_section"
+    direction: DOWN
+- tapOn:
+    id: "btn_toggle_dev_section"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
 - tapOn:
     id: "switch_pro_preview"
 - assertVisible: "Pro Preview Active"

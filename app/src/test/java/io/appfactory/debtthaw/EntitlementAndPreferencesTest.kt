@@ -6,6 +6,7 @@ import io.appfactory.debtthaw.data.preferences.UserPreferencesRepository
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.platform.AppTier
+import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.EntitlementSource
 import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
 import kotlinx.coroutines.flow.first
@@ -52,6 +53,34 @@ class EntitlementAndPreferencesTest {
     }
 
     @Test
+    fun entitlementRepository_selectPlanUpgradeAndRestore_persistsAcrossInstances() = runTest {
+        val dataStore =
+            PreferenceDataStoreFactory.create(scope = backgroundScope) {
+                File(Files.createTempDirectory("ds_entitlement_plans").toFile(), "plans.preferences_pb")
+            }
+
+        val repo = LocalPreviewEntitlementRepository(dataStore = dataStore, scope = backgroundScope)
+        repo.refreshEntitlements()
+        assertEquals(BillingPlanOption.YEARLY, repo.selectedPlan.value)
+        assertEquals(Result.success(AppTier.FREE), repo.restorePurchases())
+
+        repo.selectPlan(BillingPlanOption.LIFETIME)
+        assertEquals(BillingPlanOption.LIFETIME, repo.selectedPlan.value)
+
+        val upgradeResult = repo.purchaseOrPreviewUpgrade(BillingPlanOption.MONTHLY)
+        assertEquals(Result.success(AppTier.PRO), upgradeResult)
+        assertEquals(BillingPlanOption.MONTHLY, repo.selectedPlan.value)
+        assertEquals(AppTier.PRO, repo.tier.value)
+        assertEquals(EntitlementSource.LOCAL_PREVIEW_UNLOCK, repo.source.value)
+
+        val restoredRepo = LocalPreviewEntitlementRepository(dataStore = dataStore, scope = backgroundScope)
+        val restored = restoredRepo.restorePurchases()
+        assertEquals(Result.success(AppTier.PRO), restored)
+        assertEquals(AppTier.PRO, restoredRepo.tier.value)
+        assertEquals(BillingPlanOption.MONTHLY, restoredRepo.selectedPlan.value)
+    }
+
+    @Test
     fun userPreferencesRepository_defaultsAndPersistsAllSettings() = runTest {
         val dataStore =
             PreferenceDataStoreFactory.create(scope = backgroundScope) {
@@ -81,5 +110,55 @@ class EntitlementAndPreferencesTest {
         val clamped = repo.preferences.first()
         assertEquals(0L, clamped.extraMonthlyCents)
         assertFalse(clamped.biweeklyBoostEnabled)
+    }
+
+    @Test
+    fun userPreferencesRepository_setHapticsAndApplySyncedPreferences_persistsAndClamps() = runTest {
+        val dataStore =
+            PreferenceDataStoreFactory.create(scope = backgroundScope) {
+                File(Files.createTempDirectory("ds_prefs_sync").toFile(), "prefs_sync.preferences_pb")
+            }
+        val repo = UserPreferencesRepository(dataStore)
+
+        assertTrue(repo.preferences.first().hapticsEnabled)
+        repo.setHapticsEnabled(false)
+        assertFalse(repo.preferences.first().hapticsEnabled)
+
+        repo.setOnboardingCompleted(true)
+        repo.applySyncedPreferences(
+            strategy = PayoffStrategy.CUSTOM,
+            extraMonthlyCents = 42_000L,
+            biweeklyBoostEnabled = true,
+            themeMode = ThemeMode.LIGHT,
+            dynamicColorEnabled = true,
+            hapticsEnabled = true,
+        )
+
+        val synced = repo.preferences.first()
+        assertEquals(PayoffStrategy.CUSTOM, synced.selectedStrategy)
+        assertEquals(42_000L, synced.extraMonthlyCents)
+        assertTrue(synced.biweeklyBoostEnabled)
+        assertEquals(ThemeMode.LIGHT, synced.themeMode)
+        assertTrue(synced.dynamicColorEnabled)
+        assertTrue(synced.hapticsEnabled)
+        assertTrue(synced.onboardingCompleted)
+
+        repo.applySyncedPreferences(
+            strategy = PayoffStrategy.SNOWBALL,
+            extraMonthlyCents = -500L,
+            biweeklyBoostEnabled = false,
+            themeMode = ThemeMode.DARK,
+            dynamicColorEnabled = false,
+            hapticsEnabled = false,
+        )
+
+        val clamped = repo.preferences.first()
+        assertEquals(PayoffStrategy.SNOWBALL, clamped.selectedStrategy)
+        assertEquals(0L, clamped.extraMonthlyCents)
+        assertFalse(clamped.biweeklyBoostEnabled)
+        assertEquals(ThemeMode.DARK, clamped.themeMode)
+        assertFalse(clamped.dynamicColorEnabled)
+        assertFalse(clamped.hapticsEnabled)
+        assertTrue(clamped.onboardingCompleted)
     }
 }

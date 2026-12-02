@@ -3,6 +3,8 @@ package io.appfactory.debtthaw.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +35,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -42,7 +48,9 @@ import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.MilestoneBadge
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
+import io.appfactory.debtthaw.ui.components.GlacierThawHeroCanvas
 import io.appfactory.debtthaw.ui.components.ThawProgressRing
+import io.appfactory.debtthaw.ui.sheets.ConfirmDestructiveActionDialog
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
 import io.appfactory.debtthaw.ui.theme.TabularCaptionStyle
 import io.appfactory.debtthaw.ui.theme.TabularHeroStyle
@@ -54,6 +62,47 @@ fun LedgerScreen(
     onAddDebtClick: () -> Unit,
     onEditDebtClick: (DebtItem) -> Unit,
     onDeleteDebtClick: (Long) -> Unit,
+    onLogPaymentClick: (DebtItem) -> Unit,
+    onMoveDebtOrder: (Long, Boolean) -> Unit,
+    onLoadSampleClick: () -> Unit,
+    onDismissOnboarding: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var pendingDeleteDebtId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val pendingDeleteDebt = pendingDeleteDebtId?.let { id -> uiState.debts.firstOrNull { it.id == id } }
+
+    LedgerListContent(
+        uiState = uiState,
+        onAddDebtClick = onAddDebtClick,
+        onEditDebtClick = onEditDebtClick,
+        onRequestDeleteDebt = { pendingDeleteDebtId = it },
+        onLogPaymentClick = onLogPaymentClick,
+        onMoveDebtOrder = onMoveDebtOrder,
+        onLoadSampleClick = onLoadSampleClick,
+        onDismissOnboarding = onDismissOnboarding,
+        modifier = modifier,
+    )
+
+    pendingDeleteDebt?.let { debt ->
+        ConfirmDestructiveActionDialog(
+            title = "Remove ${debt.name}?",
+            body = "This removes the debt account and its payment history from your local ledger.",
+            confirmLabel = "Remove",
+            onDismiss = { pendingDeleteDebtId = null },
+            onConfirm = {
+                pendingDeleteDebtId = null
+                onDeleteDebtClick(debt.id)
+            },
+        )
+    }
+}
+
+@Composable
+private fun LedgerListContent(
+    uiState: DebtThawUiState,
+    onAddDebtClick: () -> Unit,
+    onEditDebtClick: (DebtItem) -> Unit,
+    onRequestDeleteDebt: (Long) -> Unit,
     onLogPaymentClick: (DebtItem) -> Unit,
     onMoveDebtOrder: (Long, Boolean) -> Unit,
     onLoadSampleClick: () -> Unit,
@@ -74,54 +123,25 @@ fun LedgerScreen(
                 )
             }
         }
-
-        item(key = "hero_summary") {
-            LedgerHeroCard(uiState = uiState)
-        }
-
+        item(key = "hero_summary") { LedgerHeroCard(uiState = uiState) }
         if (uiState.milestones.isNotEmpty() && uiState.debts.isNotEmpty()) {
-            item(key = "milestones_strip") {
-                MilestonesRow(milestones = uiState.milestones)
-            }
+            item(key = "milestones_strip") { MilestonesRow(milestones = uiState.milestones) }
         }
-
         if (uiState.debts.isEmpty()) {
             item(key = "empty_ledger") {
-                EmptyLedgerCard(
-                    onAddDebtClick = onAddDebtClick,
-                    onLoadSampleClick = onLoadSampleClick,
-                )
+                EmptyLedgerCard(onAddDebtClick = onAddDebtClick, onLoadSampleClick = onLoadSampleClick)
             }
         } else {
             item(key = "accounts_header") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "Debt Accounts (${uiState.debts.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = "Min/mo ${CurrencyFormat.formatCents(uiState.totalMinimumCents, false)}",
-                        style = TabularCaptionStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                AccountsSectionHeader(count = uiState.debts.size, minMonthlyCents = uiState.totalMinimumCents)
             }
-
             items(items = uiState.debts, key = { it.id }) { debt ->
                 DebtAccountCard(
                     debt = debt,
                     showReorderControls = uiState.isPro && uiState.effectiveStrategy == PayoffStrategy.CUSTOM,
                     onLogPayment = { onLogPaymentClick(debt) },
                     onEdit = { onEditDebtClick(debt) },
-                    onDelete = { onDeleteDebtClick(debt.id) },
+                    onDelete = { onRequestDeleteDebt(debt.id) },
                     onMoveUp = { onMoveDebtOrder(debt.id, true) },
                     onMoveDown = { onMoveDebtOrder(debt.id, false) },
                 )
@@ -130,6 +150,30 @@ fun LedgerScreen(
     }
 }
 
+@Composable
+private fun AccountsSectionHeader(count: Int, minMonthlyCents: Long) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "Debt Accounts ($count)",
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = "Min/mo ${CurrencyFormat.formatCents(minMonthlyCents, false)}",
+            style = TabularCaptionStyle,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () -> Unit, onDismiss: () -> Unit) {
     Surface(
@@ -157,7 +201,10 @@ private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: (
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Button(
                     onClick = {
                         onDismiss()
@@ -210,16 +257,17 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
                     text = CurrencyFormat.formatCents(uiState.totalCurrentCents),
                     style = TabularHeroStyle,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("txt_total_balance"),
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    HeroMetricPill(label = "Debt-Free", value = debtFreeText)
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    HeroMetricPill(label = "Debt-Free", value = debtFreeText, modifier = Modifier.weight(1f))
                     HeroMetricPill(
                         label = "Interest Saved",
                         value = CurrencyFormat.formatCompactCents(uiState.comparison.interestSavedVsBaselineCents),
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
@@ -230,8 +278,8 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
 }
 
 @Composable
-private fun HeroMetricPill(label: String, value: String) {
-    Column {
+private fun HeroMetricPill(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
@@ -296,6 +344,7 @@ private fun MilestonesRow(milestones: List<MilestoneBadge>) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () -> Unit) {
     Surface(
@@ -305,10 +354,11 @@ private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () ->
         modifier = Modifier.fillMaxWidth().testTag("card_empty_ledger"),
     ) {
         Column(
-            modifier = Modifier.padding(24.dp).fillMaxWidth(),
+            modifier = Modifier.padding(20.dp).fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            GlacierThawHeroCanvas(heightDp = 96, contentLabel = "Empty debt ledger horizon")
             Text(
                 text = "Start Your Offline Debt Ledger",
                 style = MaterialTheme.typography.titleLarge,
@@ -320,7 +370,10 @@ private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () ->
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 Button(onClick = onAddDebtClick, modifier = Modifier.testTag("btn_empty_add_debt")) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))

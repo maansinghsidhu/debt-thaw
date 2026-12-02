@@ -1,4 +1,4 @@
-Take full control of your financial freedom with DebtThaw, the ultimate offline debt snowball calculator offline no bank login. Say goodbye to intrusive cloud trackers and forced bank credentials—DebtThaw works 100% locally on your device with zero ads and complete privacy.
+Take full control of your financial freedom with DebtThaw, the ultimate offline debt payoff planner. Say goodbye to intrusive cloud trackers and forced bank credentials—DebtThaw works 100% locally on your device with zero ads and complete privacy.
 
 Whether you are tackling credit cards, student loans, auto loans, or mortgages, DebtThaw provides powerful tools to accelerate your journey to being debt-free.
 
@@ -9,7 +9,7 @@ Whether you are tackling credit cards, student loans, auto loans, or mortgages, 
 - **Payment Logging & Progress Rings**: Track every extra payment, celebrate milestones, and watch your debt shrink in real time.
 - **Glance Home Screen Widget**: Keep your debt-free target date and principal thawed percentage right on your home screen.
 
-### 🚀 Pro Features (Local Free ↔ Pro Preview Switcher)
+### 🚀 DebtThaw Pro Features
 - **Extra Payment & Lump-Sum Simulator**: Test 'what-if' scenarios with recurring extra monthly budgets or windfall lump-sum injections.
 - **Refinance & Balance-Transfer Analyzer**: Compare transfer fees and closing costs against APR savings.
 - **Custom Debt Priority & Bi-Weekly Accelerator**: Tailor your avalanche/snowball order or switch to bi-weekly mortgage compounding.

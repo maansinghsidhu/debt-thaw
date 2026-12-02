@@ -6,6 +6,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,8 +20,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,10 +60,15 @@ private data class ChartRenderSpec(
 )
 
 @Composable
-fun PayoffHorizonCanvas(baseline: PayoffSchedule, accelerated: PayoffSchedule, modifier: Modifier = Modifier) {
+fun PayoffHorizonCanvas(
+    baseline: PayoffSchedule,
+    accelerated: PayoffSchedule,
+    hapticsEnabled: Boolean = true,
+    modifier: Modifier = Modifier,
+) {
     val maxMonths = maxOf(baseline.monthsToPayoff, accelerated.monthsToPayoff, 1)
     val maxBalance = maxOf(baseline.startingBalanceCents, accelerated.startingBalanceCents, 1L)
-    var scrubMonth by remember { mutableIntStateOf(-1) }
+    var scrubMonth by rememberSaveable { mutableIntStateOf(-1) }
     val clampedScrub = scrubMonth.coerceIn(-1, maxMonths)
 
     val tealColor = MaterialTheme.colorScheme.primary
@@ -104,7 +111,7 @@ fun PayoffHorizonCanvas(baseline: PayoffSchedule, accelerated: PayoffSchedule, m
                 amberColor = amberColor,
             )
             Spacer(modifier = Modifier.height(10.dp))
-            DualCurvePlot(spec = renderSpec, onScrubChange = { scrubMonth = it })
+            DualCurvePlot(spec = renderSpec, hapticsEnabled = hapticsEnabled, onScrubChange = { scrubMonth = it })
             Spacer(modifier = Modifier.height(8.dp))
             ChartFooterReadout(
                 baseline = baseline,
@@ -118,10 +125,11 @@ fun PayoffHorizonCanvas(baseline: PayoffSchedule, accelerated: PayoffSchedule, m
 }
 
 @Composable
-private fun DualCurvePlot(spec: ChartRenderSpec, onScrubChange: (Int) -> Unit) {
+private fun DualCurvePlot(spec: ChartRenderSpec, hapticsEnabled: Boolean, onScrubChange: (Int) -> Unit) {
     val latestMaxMonths by rememberUpdatedState(spec.maxMonths)
     val latestScrub by rememberUpdatedState(spec.scrubMonth)
     val latestOnScrub by rememberUpdatedState(onScrubChange)
+    val latestHapticsEnabled by rememberUpdatedState(hapticsEnabled)
     val haptics = LocalHapticFeedback.current
 
     Canvas(
@@ -134,7 +142,9 @@ private fun DualCurvePlot(spec: ChartRenderSpec, onScrubChange: (Int) -> Unit) {
                     val ratio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
                     val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
                     latestOnScrub(month)
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    if (latestHapticsEnabled) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
                 }
             }.pointerInput(Unit) {
                 detectHorizontalDragGestures { change, _ ->
@@ -142,7 +152,9 @@ private fun DualCurvePlot(spec: ChartRenderSpec, onScrubChange: (Int) -> Unit) {
                     val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
                     if (month != latestScrub) {
                         latestOnScrub(month)
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (latestHapticsEnabled) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
                     }
                 }
             },
@@ -294,6 +306,7 @@ private fun ChartFooterReadout(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChartLegendRow(
     baselineMonths: Int,
@@ -303,10 +316,10 @@ private fun ChartLegendRow(
     tealColor: Color,
     amberColor: Color,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         LegendDotLabel(tealColor, "$acceleratedName (${CurrencyFormat.formatMonthsDuration(acceleratedMonths)})")
         LegendDotLabel(baselineColor, "Min-Only (${CurrencyFormat.formatMonthsDuration(baselineMonths)})")

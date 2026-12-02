@@ -4,6 +4,8 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +65,7 @@ fun SimulatorScreen(
     onDeleteWindfall: (Long) -> Unit,
     onGenerateAiPlan: () -> Unit,
     onUpdateRefinance: (RefinanceInput) -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -72,11 +74,8 @@ fun SimulatorScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (!uiState.isPro) {
-            item(key = "pro_unlock_banner") {
-                ProPreviewBanner(onEnableProPreview = onEnableProPreview)
-            }
+            item(key = "pro_unlock_banner") { ProUpgradeBanner(onOpenSubscription = onOpenSubscription) }
         }
-
         item(key = "extra_payment_slider") {
             ExtraPaymentSliderCard(
                 isPro = uiState.isPro,
@@ -85,63 +84,58 @@ fun SimulatorScreen(
                 interestSavedCents = uiState.comparison.interestSavedVsBaselineCents,
                 debtFreeDateLabel = CurrencyFormat.formatYearMonth(uiState.comparison.activeSchedule.debtFreeDate),
                 onExtraMonthlyChange = onExtraMonthlyChange,
-                onEnableProPreview = onEnableProPreview,
+                onOpenSubscription = onOpenSubscription,
             )
         }
-
         item(key = "live_sim_chart") {
             PayoffHorizonCanvas(
                 baseline = uiState.comparison.baselineSchedule,
                 accelerated = uiState.comparison.activeSchedule,
+                hapticsEnabled = uiState.preferences.hapticsEnabled,
             )
         }
-
         item(key = "biweekly_card") {
             BiweeklyAcceleratorCard(
                 isPro = uiState.isPro,
                 enabled = uiState.preferences.biweeklyBoostEnabled,
-                onToggle = { if (uiState.isPro) onBiweeklyChange(it) else onEnableProPreview() },
+                onToggle = { if (uiState.isPro) onBiweeklyChange(it) else onOpenSubscription() },
             )
         }
-
         item(key = "windfalls_header") {
             WindfallsHeaderRow(
                 isPro = uiState.isPro,
                 count = if (uiState.isPro) uiState.windfalls.size else 0,
-                onAddClick = { if (uiState.isPro) onAddWindfallClick() else onEnableProPreview() },
+                onAddClick = { if (uiState.isPro) onAddWindfallClick() else onOpenSubscription() },
             )
         }
-
         if (uiState.isPro && uiState.windfalls.isNotEmpty()) {
             items(items = uiState.windfalls, key = { it.id }) { wf ->
                 WindfallRowCard(windfall = wf, onDelete = { onDeleteWindfall(wf.id) })
             }
         }
-
         item(key = "ai_strategist") {
             AiStrategistCard(
                 isPro = uiState.isPro,
                 isLoading = uiState.isAdvisorLoading,
                 engineLabel = uiState.advisorEngineDescription,
                 plan = uiState.advisorPlan,
-                onGenerate = { if (uiState.isPro) onGenerateAiPlan() else onEnableProPreview() },
+                onGenerate = { if (uiState.isPro) onGenerateAiPlan() else onOpenSubscription() },
             )
         }
-
         item(key = "refinance_analyzer") {
             RefinanceBreakevenCard(
                 isPro = uiState.isPro,
                 input = uiState.refinanceInput,
                 analysis = uiState.refinanceAnalysis,
                 onUpdate = onUpdateRefinance,
-                onEnableProPreview = onEnableProPreview,
+                onOpenSubscription = onOpenSubscription,
             )
         }
     }
 }
 
 @Composable
-private fun ProPreviewBanner(onEnableProPreview: () -> Unit) {
+private fun ProUpgradeBanner(onOpenSubscription: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         shape = MaterialTheme.shapes.large,
@@ -149,7 +143,7 @@ private fun ProPreviewBanner(onEnableProPreview: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "DebtThaw Pro Lab (Local Preview)",
+                text = "DebtThaw Pro Accelerator",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 maxLines = 1,
@@ -157,23 +151,24 @@ private fun ProPreviewBanner(onEnableProPreview: () -> Unit) {
             )
             Text(
                 text =
-                "Unlock Extra-Payment Slider, Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, " +
-                    "PDF/CSV Export & AI Debt Strategist with zero payment required in preview mode.",
+                "Unlock Extra-Payment Slider, Lump-Sum Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, " +
+                    "PDF/CSV Export & AI Debt Strategist.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             Button(
-                onClick = onEnableProPreview,
+                onClick = onOpenSubscription,
                 modifier = Modifier.testTag("btn_enable_pro_from_sim"),
             ) {
                 Icon(Icons.Rounded.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Enable Pro Preview", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("Compare Plans & Unlock", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ExtraPaymentSliderCard(
     isPro: Boolean,
@@ -182,7 +177,7 @@ private fun ExtraPaymentSliderCard(
     interestSavedCents: Long,
     debtFreeDateLabel: String,
     onExtraMonthlyChange: (Long) -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
 ) {
     val dollars = (extraMonthlyCents / 100L).toFloat().coerceIn(0f, 2000f)
     Surface(
@@ -192,26 +187,7 @@ private fun ExtraPaymentSliderCard(
         modifier = Modifier.fillMaxWidth().testTag("card_extra_payment_sim"),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Extra Monthly Payment",
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                AnimatedContent(targetState = extraMonthlyCents, label = "extra_payment_roll") { cents ->
-                    Text(
-                        text = "+${CurrencyFormat.formatCents(cents, false)}/mo",
-                        style = TabularMetricStyle,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("txt_extra_monthly_value"),
-                    )
-                }
-            }
+            ExtraSliderHeader(extraMonthlyCents = extraMonthlyCents)
             Slider(
                 value = dollars,
                 onValueChange = { raw ->
@@ -219,39 +195,76 @@ private fun ExtraPaymentSliderCard(
                         val stepped = ((raw / 25f).roundToLong() * 25L).coerceIn(0L, 2000L)
                         onExtraMonthlyChange(stepped * 100L)
                     } else {
-                        onEnableProPreview()
+                        onOpenSubscription()
                     }
                 },
                 valueRange = 0f..2000f,
                 modifier = Modifier.fillMaxWidth().testTag("slider_extra_payment"),
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf(100L, 250L, 500L, 1000L).forEach { preset ->
-                    AssistChip(
-                        onClick = { if (isPro) onExtraMonthlyChange(preset * 100L) else onEnableProPreview() },
-                        label = {
-                            Text(
-                                text = "+$preset",
-                                style = TabularCaptionStyle,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        modifier = Modifier.weight(1f).testTag("chip_extra_$preset"),
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
+            ExtraPresetChipsRow(
+                isPro = isPro,
+                onExtraMonthlyChange = onExtraMonthlyChange,
+                onOpenSubscription = onOpenSubscription,
+            )
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 SimMetric("Debt-Free", debtFreeDateLabel)
                 SimMetric("Shaved", CurrencyFormat.formatMonthsDuration(monthsShaved))
                 SimMetric("Saved", CurrencyFormat.formatCompactCents(interestSavedCents))
             }
+        }
+    }
+}
+
+@Composable
+private fun ExtraSliderHeader(extraMonthlyCents: Long) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = "Extra Monthly Payment",
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
+        AnimatedContent(targetState = extraMonthlyCents, label = "extra_payment_roll") { cents ->
+            Text(
+                text = "+${CurrencyFormat.formatCents(cents, false)}/mo",
+                style = TabularMetricStyle,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("txt_extra_monthly_value"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExtraPresetChipsRow(
+    isPro: Boolean,
+    onExtraMonthlyChange: (Long) -> Unit,
+    onOpenSubscription: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        listOf(100L, 250L, 500L, 1000L).forEach { preset ->
+            AssistChip(
+                onClick = { if (isPro) onExtraMonthlyChange(preset * 100L) else onOpenSubscription() },
+                label = {
+                    Text(
+                        text = "+$preset",
+                        style = TabularCaptionStyle,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                modifier = Modifier.testTag("chip_extra_$preset"),
+            )
         }
     }
 }
@@ -407,10 +420,14 @@ private fun AiStrategistCard(
                 modifier = Modifier.fillMaxWidth().testTag("btn_generate_ai_plan"),
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 } else {
                     Text(
-                        text = if (isPro) "Generate Strategy Plan" else "Unlock AI Strategist (Pro Preview)",
+                        text = if (isPro) "Generate Strategy Plan" else "Unlock AI Strategist (Pro)",
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -456,17 +473,20 @@ private fun RefinanceBreakevenCard(
     input: RefinanceInput,
     analysis: RefinanceAnalysis,
     onUpdate: (RefinanceInput) -> Unit,
-    onEnableProPreview: () -> Unit,
+    onOpenSubscription: () -> Unit,
 ) {
-    var balanceText by remember(input.currentBalanceCents) {
+    var balanceText by rememberSaveable {
         mutableStateOf((input.currentBalanceCents / 100L).toString())
     }
-    var newAprText by remember(input.newAprBasisPoints) {
+    var newAprText by rememberSaveable {
         mutableStateOf("%.2f".format(java.util.Locale.US, input.newAprBasisPoints / 100.0))
     }
-    var closingText by remember(input.closingCostsCents) {
+    var closingText by rememberSaveable {
         mutableStateOf((input.closingCostsCents / 100L).toString())
     }
+    val balanceError = CurrencyFormat.parseDollarsToCents(balanceText)?.let { it <= 0L } ?: true
+    val aprError = CurrencyFormat.parseAprToBasisPoints(newAprText) == null
+    val closingError = closingText.isNotBlank() && CurrencyFormat.parseDollarsToCents(closingText) == null
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -486,10 +506,13 @@ private fun RefinanceBreakevenCard(
                     value = balanceText,
                     onValueChange = { v ->
                         balanceText = v
-                        CurrencyFormat.parseDollarsToCents(v)?.let { onUpdate(input.copy(currentBalanceCents = it)) }
+                        CurrencyFormat.parseDollarsToCents(v)
+                            ?.takeIf { it > 0L }
+                            ?.let { onUpdate(input.copy(currentBalanceCents = it)) }
                     },
                     label = { Text("Balance ($)", maxLines = 1) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    isError = isPro && balanceError,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     enabled = isPro,
                     modifier = Modifier.weight(1f),
@@ -501,6 +524,7 @@ private fun RefinanceBreakevenCard(
                         CurrencyFormat.parseAprToBasisPoints(v)?.let { onUpdate(input.copy(newAprBasisPoints = it)) }
                     },
                     label = { Text("New APR %", maxLines = 1) },
+                    isError = isPro && aprError,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     enabled = isPro,
@@ -510,18 +534,20 @@ private fun RefinanceBreakevenCard(
                     value = closingText,
                     onValueChange = { v ->
                         closingText = v
-                        CurrencyFormat.parseDollarsToCents(v)?.let { onUpdate(input.copy(closingCostsCents = it)) }
+                        val parsed = if (v.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(v)
+                        parsed?.let { onUpdate(input.copy(closingCostsCents = it)) }
                     },
                     label = { Text("Fees ($)", maxLines = 1) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    isError = isPro && closingError,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     enabled = isPro,
                     modifier = Modifier.weight(1f),
                 )
             }
             if (!isPro) {
-                FilledTonalButton(onClick = onEnableProPreview, modifier = Modifier.fillMaxWidth()) {
-                    Text("Enable Pro Preview to Customize", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                FilledTonalButton(onClick = onOpenSubscription, modifier = Modifier.fillMaxWidth()) {
+                    Text("Unlock Pro to Customize", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             val breakevenLabel = analysis.breakevenMonths?.let { "$it mo" } ?: "No breakeven"
