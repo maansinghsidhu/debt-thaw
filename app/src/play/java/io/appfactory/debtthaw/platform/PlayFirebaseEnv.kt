@@ -18,8 +18,7 @@ internal object PlayFirebaseEnv {
     const val DEFAULT_TENANT_ID = "debt-thaw-68ldq"
     const val DEFAULT_DATABASE_ID = "debt-thaw"
 
-    fun configuredTenantId(): String =
-        BuildConfig.FIREBASE_TENANT_ID.trim().ifEmpty { DEFAULT_TENANT_ID }
+    fun configuredTenantId(): String = BuildConfig.FIREBASE_TENANT_ID.trim().ifEmpty { DEFAULT_TENANT_ID }
 
     fun configuredFirestoreDatabaseId(): String =
         BuildConfig.FIRESTORE_DATABASE_ID.trim().ifEmpty { DEFAULT_DATABASE_ID }

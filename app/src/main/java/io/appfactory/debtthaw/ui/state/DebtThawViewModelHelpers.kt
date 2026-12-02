@@ -247,18 +247,18 @@ internal suspend fun exportAndShareSchedule(
 
 internal suspend fun exportAndShareVault(container: AppContainer, passphrase: String): Result<String> =
     withContext(Dispatchers.IO) {
-    container.repository.exportEncryptedBackup(passphrase).onSuccess { envelope ->
-        container.pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
-            withContext(Dispatchers.Main) {
-                container.pdfScheduleExporter.shareFile(
-                    file,
-                    "application/octet-stream",
-                    "Save Encrypted Vault",
-                )
+        container.repository.exportEncryptedBackup(passphrase).onSuccess { envelope ->
+            container.pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
+                withContext(Dispatchers.Main) {
+                    container.pdfScheduleExporter.shareFile(
+                        file,
+                        "application/octet-stream",
+                        "Save Encrypted Vault",
+                    )
+                }
             }
         }
     }
-}
 
 internal suspend fun clearExportCacheFiles(container: AppContainer): Boolean = withContext(Dispatchers.IO) {
     val exportDir = File(container.appContext.cacheDir, "exports")
