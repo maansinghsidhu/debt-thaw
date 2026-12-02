@@ -12,7 +12,7 @@ DebtThaw is a privacy-first, offline-first Android personal finance application 
 
 ## 🌟 Free vs. Pro Feature Breakdown
 
-| Feature | Free Tier | Pro Tier (Local Preview Toggle) |
+| Feature | Free Tier | DebtThaw Pro |
 | :--- | :---: | :---: |
 | **Offline Debts & Accounts** | Unlimited (Zero Bank Login) | Unlimited |
 | **Snowball vs. Avalanche** | Side-by-side comparison | Advanced Custom Sort & Bi-Weekly |
@@ -21,6 +21,8 @@ DebtThaw is a privacy-first, offline-first Android personal finance application 
 | **Extra-Payment Simulator** | Basic budgeting | Interactive Slider & Windfalls |
 | **Backup & Security** | Local storage | AES-256-GCM Password Backup |
 | **AI Strategist** | Rule-based offline engine | Gemini AI Integration (`src/play/`) |
+
+*Note: DebtThaw includes a built-in Free ↔ Pro Preview Switcher in Settings so you can test all Pro features locally before unlocking.*
 
 ---
 
@@ -40,7 +42,7 @@ DebtThaw is a privacy-first, offline-first Android personal finance application 
 - **Stack**: Kotlin, Jetpack Compose, Material 3, Coroutines, Flow, Room, Glance Widgets.
 - **Dual Flavors**: 
   - `foss`: 100% open source, zero analytics, zero Firebase.
-  - `play`: Optional Google Play billing & Firebase AI Logic (`src/play/`).
+  - `play`: Optional Google Play billing, optional Firebase Auth + isolated Cloud Sync, and Firebase AI Logic (`src/play/`).
 - **Engine**: Pure-Kotlin BigDecimal Multi-Debt Amortization Engine.
 
 ---

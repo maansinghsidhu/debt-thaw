@@ -8,6 +8,11 @@ object FlavorPlatformFactory {
         return PlatformAccountAuthRepository()
     }
 
+    fun createCloudSyncRepository(context: Context): CloudSyncRepository {
+        context.applicationContext
+        return PlatformCloudSyncRepository()
+    }
+
     fun createAiAdvisorRepository(context: Context): AiAdvisorRepository {
         context.applicationContext
         return PlatformAiAdvisorRepository()

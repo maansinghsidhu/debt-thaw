@@ -48,11 +48,15 @@
 -keep class io.appfactory.debtthaw.platform.DebtThawWidget { *; }
 -keep class io.appfactory.debtthaw.platform.DebtThawWidgetReceiver { *; }
 
-# Play-flavor Firebase AI Logic, Firebase Auth & Credential Manager (no-op in FOSS)
+# Play-flavor Firebase AI Logic, Firebase Auth, Firestore & Credential Manager (no-op in FOSS)
 -dontwarn com.google.firebase.ai.**
+-dontwarn com.google.firebase.auth.**
+-dontwarn com.google.firebase.firestore.**
 -dontwarn io.ktor.**
 -dontwarn androidx.credentials.**
 -keep class com.google.firebase.ai.** { *; }
+-keep class com.google.firebase.auth.** { *; }
+-keep class com.google.firebase.firestore.** { *; }
 
 # Coroutines
 -dontwarn kotlinx.coroutines.debug.**

@@ -20,7 +20,7 @@ private val Context.entitlementDataStore by preferencesDataStore(name = "entitle
 
 /**
  * Local DataStore-backed EntitlementRepository for pre-Play-Console builds and FOSS builds.
- * Lets users and QA toggle between FREE and PRO_PREVIEW at runtime with zero billing dependency.
+ * Lets users and QA toggle between FREE and PRO at runtime with zero billing dependency.
  */
 class LocalPreviewEntitlementRepository(
     private val dataStore: DataStore<Preferences>,
@@ -32,11 +32,14 @@ class LocalPreviewEntitlementRepository(
     ) : this(context.entitlementDataStore, scope)
 
     private val tierKey = stringPreferencesKey("preview_tier")
+    private val planKey = stringPreferencesKey("selected_plan")
     private val _tier = MutableStateFlow(AppTier.FREE)
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
+    private val _selectedPlan = MutableStateFlow(BillingPlanOption.YEARLY)
 
     override val tier: StateFlow<AppTier> = _tier.asStateFlow()
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
+    override val selectedPlan: StateFlow<BillingPlanOption> = _selectedPlan.asStateFlow()
     override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
 
     init {
@@ -50,10 +53,38 @@ class LocalPreviewEntitlementRepository(
         applyTier(tier)
     }
 
+    override suspend fun selectPlan(plan: BillingPlanOption) {
+        dataStore.edit { prefs ->
+            prefs[planKey] = plan.name
+        }
+        _selectedPlan.value = plan
+    }
+
+    override suspend fun purchaseOrPreviewUpgrade(plan: BillingPlanOption): Result<AppTier> {
+        selectPlan(plan)
+        return if (isBillingLive) {
+            Result.failure(IllegalStateException("Play Billing checkout flow is handled by Play Store."))
+        } else {
+            setPreviewTier(AppTier.PRO)
+            Result.success(AppTier.PRO)
+        }
+    }
+
+    override suspend fun restorePurchases(): Result<AppTier> {
+        refreshEntitlements()
+        return Result.success(_tier.value)
+    }
+
     override suspend fun refreshEntitlements() {
-        val saved = dataStore.data.first()[tierKey]
-        val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
-        applyTier(parsed)
+        val prefs = dataStore.data.first()
+        val savedTier = prefs[tierKey]
+        val parsedTier = runCatching { AppTier.valueOf(savedTier ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
+        val savedPlan = prefs[planKey]
+        val parsedPlan =
+            runCatching { BillingPlanOption.valueOf(savedPlan ?: BillingPlanOption.YEARLY.name) }
+                .getOrDefault(BillingPlanOption.YEARLY)
+        _selectedPlan.value = parsedPlan
+        applyTier(parsedTier)
     }
 
     private fun applyTier(newTier: AppTier) {

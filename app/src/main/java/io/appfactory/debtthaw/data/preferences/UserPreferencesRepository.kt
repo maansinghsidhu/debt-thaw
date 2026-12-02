@@ -21,6 +21,7 @@ data class UserPreferences(
     val biweeklyBoostEnabled: Boolean = false,
     val dynamicColorEnabled: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val hapticsEnabled: Boolean = true,
     val onboardingCompleted: Boolean = false,
 )
 
@@ -33,6 +34,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         val biweeklyBoost = booleanPreferencesKey("biweekly_boost_enabled")
         val dynamicColor = booleanPreferencesKey("dynamic_color_enabled")
         val themeMode = stringPreferencesKey("theme_mode")
+        val hapticsEnabled = booleanPreferencesKey("haptics_enabled")
         val onboardingCompleted = booleanPreferencesKey("onboarding_completed")
     }
 
@@ -52,6 +54,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
                 biweeklyBoostEnabled = prefs[Keys.biweeklyBoost] ?: false,
                 dynamicColorEnabled = prefs[Keys.dynamicColor] ?: false,
                 themeMode = themeMode,
+                hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
                 onboardingCompleted = prefs[Keys.onboardingCompleted] ?: false,
             )
         }
@@ -76,7 +79,22 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[Keys.themeMode] = mode.name }
     }
 
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.hapticsEnabled] = enabled }
+    }
+
     suspend fun setOnboardingCompleted(completed: Boolean) {
         dataStore.edit { it[Keys.onboardingCompleted] = completed }
+    }
+
+    suspend fun applySyncedPreferences(synced: UserPreferences) {
+        dataStore.edit {
+            it[Keys.strategy] = synced.selectedStrategy.name
+            it[Keys.extraMonthlyCents] = synced.extraMonthlyCents.coerceAtLeast(0L)
+            it[Keys.biweeklyBoost] = synced.biweeklyBoostEnabled
+            it[Keys.themeMode] = synced.themeMode.name
+            it[Keys.dynamicColor] = synced.dynamicColorEnabled
+            it[Keys.hapticsEnabled] = synced.hapticsEnabled
+        }
     }
 }
