@@ -31,7 +31,7 @@ internal class LivePlayAuthGateway(private val context: Context) : PlayAuthGatew
         val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
         val authResult = PlayFirebaseEnv.tenantAuth().signInWithCredential(firebaseCred).await()
         val user = checkNotNull(authResult.user) { "Firebase Auth returned null user." }
-        return user.toUserSnapshot(fallbackName = googleCred.displayName, fallbackEmail = googleCred.id)
+        return user.toUserSnapshot(defaultName = googleCred.displayName, defaultEmail = googleCred.id)
     }
 
     override suspend fun authenticateWithEmail(
@@ -52,7 +52,7 @@ internal class LivePlayAuthGateway(private val context: Context) : PlayAuthGatew
             val profileUpdate = userProfileChangeRequest { this.displayName = displayName.trim() }
             user.updateProfile(profileUpdate).await()
         }
-        return user.toUserSnapshot(fallbackName = displayName.ifBlank { null }, fallbackEmail = email)
+        return user.toUserSnapshot(defaultName = displayName.ifBlank { null }, defaultEmail = email)
     }
 
     override suspend fun sendPasswordReset(email: String) {

@@ -66,16 +66,13 @@ internal object PlayFirebaseEnv {
         return GoogleIdTokenCredential.createFrom(response.credential.data)
     }
 
-    fun FirebaseUser.toUserSnapshot(
-        fallbackName: String? = null,
-        fallbackEmail: String? = null,
-    ): FirebaseUserSnapshot {
+    fun FirebaseUser.toUserSnapshot(defaultName: String? = null, defaultEmail: String? = null): FirebaseUserSnapshot {
         val usesGoogle = providerData.any { it.providerId == GoogleAuthProvider.PROVIDER_ID }
         val providerKind = if (usesGoogle) AuthProviderKind.GOOGLE else AuthProviderKind.EMAIL
-        val resolvedEmail = email?.takeIf { it.isNotBlank() } ?: fallbackEmail.orEmpty()
+        val resolvedEmail = email?.takeIf { it.isNotBlank() } ?: defaultEmail.orEmpty()
         val resolvedName =
             displayName?.takeIf { it.isNotBlank() }
-                ?: fallbackName?.takeIf { it.isNotBlank() }
+                ?: defaultName?.takeIf { it.isNotBlank() }
                 ?: resolvedEmail.substringBefore("@").ifBlank { "DebtThaw Member" }
         return FirebaseUserSnapshot(
             uid = uid,

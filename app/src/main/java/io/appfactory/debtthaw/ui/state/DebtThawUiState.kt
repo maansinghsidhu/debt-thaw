@@ -21,11 +21,7 @@ import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
 
-data class ReauthPromptState(
-    val providerKind: AuthProviderKind,
-    val email: String,
-    val message: String,
-)
+data class ReauthPromptState(val providerKind: AuthProviderKind, val email: String, val message: String)
 
 data class DebtThawUiState(
     val debts: List<DebtItem> = emptyList(),

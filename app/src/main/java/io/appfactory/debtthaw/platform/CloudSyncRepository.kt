@@ -12,10 +12,7 @@ data class CloudSyncStatus(
     val errorMessage: String? = null,
 )
 
-data class CloudSyncResult(
-    val syncedAtEpochMillis: Long,
-    val itemCount: Int,
-)
+data class CloudSyncResult(val syncedAtEpochMillis: Long, val itemCount: Int)
 
 /**
  * Optional Cloud Sync abstraction.

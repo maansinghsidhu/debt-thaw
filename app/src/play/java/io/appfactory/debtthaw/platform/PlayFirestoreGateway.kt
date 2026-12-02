@@ -3,11 +3,7 @@ package io.appfactory.debtthaw.platform
 import android.content.Context
 import kotlinx.coroutines.tasks.await
 
-internal data class FirestoreBackupDocument(
-    val updatedAtMs: Long,
-    val payloadJson: String,
-    val itemCount: Int,
-)
+internal data class FirestoreBackupDocument(val updatedAtMs: Long, val payloadJson: String, val itemCount: Int)
 
 internal interface PlayFirestoreGateway {
     fun isReady(): Boolean

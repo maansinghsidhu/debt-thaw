@@ -404,10 +404,7 @@ private fun VaultActionButtonsRow(
 }
 
 @Composable
-private fun LocalMaintenanceRow(
-    onRequestClearCache: () -> Unit,
-    onRequestClearLocalData: () -> Unit,
-) {
+private fun LocalMaintenanceRow(onRequestClearCache: () -> Unit, onRequestClearLocalData: () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = onRequestClearCache,

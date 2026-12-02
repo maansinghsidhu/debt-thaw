@@ -221,10 +221,7 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
 }
 
 @Composable
-private fun PricingTierSelector(
-    selectedPlan: BillingPlanOption,
-    onSelectPlan: (BillingPlanOption) -> Unit,
-) {
+private fun PricingTierSelector(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Choose Your Plan", style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
@@ -295,11 +292,7 @@ private fun PricingTierSelector(
     }
 }
 
-private data class FeatureComparisonRow(
-    val feature: String,
-    val freeIncluded: Boolean,
-    val proIncluded: Boolean = true,
-)
+private data class FeatureComparisonRow(val feature: String, val freeIncluded: Boolean)
 
 @Composable
 private fun FeatureComparisonCard() {

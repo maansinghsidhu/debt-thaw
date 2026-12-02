@@ -204,10 +204,7 @@ internal data class WidgetSnapshotInput(
     val debtFreeDate: YearMonth,
 )
 
-internal suspend fun refreshWidgetSnapshot(
-    container: AppContainer,
-    input: WidgetSnapshotInput,
-) {
+internal suspend fun refreshWidgetSnapshot(container: AppContainer, input: WidgetSnapshotInput) {
     val snapshot =
         if (input.debts.isEmpty()) {
             WidgetSnapshot()
@@ -248,10 +245,8 @@ internal suspend fun exportAndShareSchedule(
     }
 }
 
-internal suspend fun exportAndShareVault(
-    container: AppContainer,
-    passphrase: String,
-): Result<String> = withContext(Dispatchers.IO) {
+internal suspend fun exportAndShareVault(container: AppContainer, passphrase: String): Result<String> =
+    withContext(Dispatchers.IO) {
     container.repository.exportEncryptedBackup(passphrase).onSuccess { envelope ->
         container.pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
             withContext(Dispatchers.Main) {

@@ -242,11 +242,7 @@ private fun ExtraSliderHeader(extraMonthlyCents: Long) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ExtraPresetChipsRow(
-    isPro: Boolean,
-    onExtraMonthlyChange: (Long) -> Unit,
-    onOpenSubscription: () -> Unit,
-) {
+private fun ExtraPresetChipsRow(isPro: Boolean, onExtraMonthlyChange: (Long) -> Unit, onOpenSubscription: () -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
