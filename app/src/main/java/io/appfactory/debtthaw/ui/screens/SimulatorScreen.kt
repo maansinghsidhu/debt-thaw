@@ -501,50 +501,30 @@ private fun RefinanceBreakevenCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = balanceText,
-                    onValueChange = { v ->
-                        balanceText = v
-                        CurrencyFormat.parseDollarsToCents(v)
-                            ?.takeIf { it > 0L }
-                            ?.let { onUpdate(input.copy(currentBalanceCents = it)) }
-                    },
-                    label = { Text("Balance ($)", maxLines = 1) },
-                    isError = isPro && balanceError,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    enabled = isPro,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = newAprText,
-                    onValueChange = { v ->
-                        newAprText = v
-                        CurrencyFormat.parseAprToBasisPoints(v)?.let { onUpdate(input.copy(newAprBasisPoints = it)) }
-                    },
-                    label = { Text("New APR %", maxLines = 1) },
-                    isError = isPro && aprError,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    enabled = isPro,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = closingText,
-                    onValueChange = { v ->
-                        closingText = v
-                        val parsed = if (v.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(v)
-                        parsed?.let { onUpdate(input.copy(closingCostsCents = it)) }
-                    },
-                    label = { Text("Fees ($)", maxLines = 1) },
-                    isError = isPro && closingError,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    enabled = isPro,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            RefinanceInputsRow(
+                isPro = isPro,
+                balanceText = balanceText,
+                newAprText = newAprText,
+                closingText = closingText,
+                balanceError = balanceError,
+                aprError = aprError,
+                closingError = closingError,
+                onBalanceChange = { v ->
+                    balanceText = v
+                    CurrencyFormat.parseDollarsToCents(v)
+                        ?.takeIf { it > 0L }
+                        ?.let { onUpdate(input.copy(currentBalanceCents = it)) }
+                },
+                onAprChange = { v ->
+                    newAprText = v
+                    CurrencyFormat.parseAprToBasisPoints(v)?.let { onUpdate(input.copy(newAprBasisPoints = it)) }
+                },
+                onClosingChange = { v ->
+                    closingText = v
+                    val parsed = if (v.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(v)
+                    parsed?.let { onUpdate(input.copy(closingCostsCents = it)) }
+                },
+            )
             if (!isPro) {
                 FilledTonalButton(onClick = onOpenSubscription, modifier = Modifier.fillMaxWidth()) {
                     Text("Unlock Pro to Customize", maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -557,5 +537,52 @@ private fun RefinanceBreakevenCard(
                 SimMetric("Net Lifetime", CurrencyFormat.formatCompactCents(analysis.lifetimeNetSavingsCents))
             }
         }
+    }
+}
+
+@Composable
+private fun RefinanceInputsRow(
+    isPro: Boolean,
+    balanceText: String,
+    newAprText: String,
+    closingText: String,
+    balanceError: Boolean,
+    aprError: Boolean,
+    closingError: Boolean,
+    onBalanceChange: (String) -> Unit,
+    onAprChange: (String) -> Unit,
+    onClosingChange: (String) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = balanceText,
+            onValueChange = onBalanceChange,
+            label = { Text("Balance ($)", maxLines = 1) },
+            isError = isPro && balanceError,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            enabled = isPro,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = newAprText,
+            onValueChange = onAprChange,
+            label = { Text("New APR %", maxLines = 1) },
+            isError = isPro && aprError,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            enabled = isPro,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = closingText,
+            onValueChange = onClosingChange,
+            label = { Text("Fees ($)", maxLines = 1) },
+            isError = isPro && closingError,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            enabled = isPro,
+            modifier = Modifier.weight(1f),
+        )
     }
 }

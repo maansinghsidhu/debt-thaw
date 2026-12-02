@@ -2,6 +2,7 @@ package io.appfactory.debtthaw.ui.state
 
 import io.appfactory.debtthaw.AppContainer
 import io.appfactory.debtthaw.data.preferences.UserPreferences
+import io.appfactory.debtthaw.data.repository.exportEncryptedBackup
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.PayoffSchedule
@@ -195,25 +196,33 @@ internal class DebtThawSideEffects(
     }
 }
 
+internal data class WidgetSnapshotInput(
+    val debts: List<DebtItem>,
+    val thawedFraction: Float,
+    val totalCurrent: Long,
+    val effectiveStrategy: PayoffStrategy,
+    val debtFreeDate: YearMonth,
+)
+
 internal suspend fun refreshWidgetSnapshot(
     container: AppContainer,
-    debts: List<DebtItem>,
-    thawedFraction: Float,
-    totalCurrent: Long,
-    effectiveStrategy: PayoffStrategy,
-    debtFreeDate: YearMonth,
+    input: WidgetSnapshotInput,
 ) {
     val snapshot =
-        if (debts.isEmpty()) {
+        if (input.debts.isEmpty()) {
             WidgetSnapshot()
         } else {
             val dateLabel =
-                if (debts.all { it.isPaidOff }) "Debt-Free!" else CurrencyFormat.formatYearMonth(debtFreeDate)
+                if (input.debts.all { it.isPaidOff }) {
+                    "Debt-Free!"
+                } else {
+                    CurrencyFormat.formatYearMonth(input.debtFreeDate)
+                }
             WidgetSnapshot(
                 debtFreeDateLabel = dateLabel,
-                thawedPercent = (thawedFraction * 100f).toInt(),
-                remainingBalanceLabel = CurrencyFormat.formatCents(totalCurrent, false),
-                strategyLabel = effectiveStrategy.displayName,
+                thawedPercent = (input.thawedFraction * 100f).toInt(),
+                remainingBalanceLabel = CurrencyFormat.formatCents(input.totalCurrent, false),
+                strategyLabel = input.effectiveStrategy.displayName,
             )
         }
     WidgetSnapshotStore.save(container.appContext, snapshot)

@@ -79,45 +79,31 @@ fun AppRoot(
     val snackbarHostState = remember { SnackbarHostState() }
     val activity = LocalContext.current as? Activity
 
-    LaunchedEffect(initialShortcutAction, uiState.debts) {
-        if (initialShortcutAction != null && initialShortcutAction != lastHandledShortcut) {
-            when (initialShortcutAction) {
-                "simulator" -> {
-                    selectedTab = DebtThawTab.SIMULATOR
-                    lastHandledShortcut = initialShortcutAction
-                }
-                "plan" -> {
-                    selectedTab = DebtThawTab.PLAN
-                    lastHandledShortcut = initialShortcutAction
-                }
-                "log_payment" -> {
-                    selectedTab = DebtThawTab.LEDGER
-                    val target = uiState.debts.firstOrNull { !it.isPaidOff }
-                    if (target != null) {
-                        paymentTargetDebtId = target.id
-                        lastHandledShortcut = initialShortcutAction
-                    }
-                }
+    AppRootEffects(
+        initialShortcutAction = initialShortcutAction,
+        uiState = uiState,
+        localNotice = localNotice,
+        activeOverlay = activeOverlay,
+        snackbarHostState = snackbarHostState,
+        lastHandledAuthTick = lastHandledAuthTick,
+        lastHandledShortcut = lastHandledShortcut,
+        onShortcutHandled = { shortcut, debtId ->
+            lastHandledShortcut = shortcut
+            if (shortcut == "simulator") selectedTab = DebtThawTab.SIMULATOR
+            if (shortcut == "plan") selectedTab = DebtThawTab.PLAN
+            if (shortcut == "log_payment") {
+                selectedTab = DebtThawTab.LEDGER
+                if (debtId != null) paymentTargetDebtId = debtId
             }
-        }
-    }
-
-    LaunchedEffect(uiState.authSuccessTick) {
-        if (uiState.authSuccessTick > lastHandledAuthTick) {
-            lastHandledAuthTick = uiState.authSuccessTick
+        },
+        onAuthSuccessTickHandled = { tick ->
+            lastHandledAuthTick = tick
             if (activeOverlay == AppOverlay.AUTH) activeOverlay = AppOverlay.NONE
-        }
-    }
-
-    LaunchedEffect(uiState.statusMessage, localNotice) {
-        val msg = localNotice ?: uiState.statusMessage
-        if (!msg.isNullOrBlank()) {
-            snackbarHostState.showSnackbar(msg)
-            if (localNotice != null) localNotice = null else onAction(DebtThawAction.ClearStatus)
-        }
-    }
-
-    BackHandler(enabled = activeOverlay != AppOverlay.NONE) { activeOverlay = AppOverlay.NONE }
+        },
+        onClearLocalNotice = { localNotice = null },
+        onClearRemoteStatus = { onAction(DebtThawAction.ClearStatus) },
+        onCloseOverlay = { activeOverlay = AppOverlay.NONE },
+    )
 
     AppRootContent(
         activeOverlay = activeOverlay,
@@ -158,6 +144,49 @@ fun AppRoot(
         onDismissLegalSheet = { legalSheet = null },
         onAction = onAction,
     )
+}
+
+@Composable
+private fun AppRootEffects(
+    initialShortcutAction: String?,
+    uiState: DebtThawUiState,
+    localNotice: String?,
+    activeOverlay: AppOverlay,
+    snackbarHostState: SnackbarHostState,
+    lastHandledAuthTick: Int,
+    lastHandledShortcut: String?,
+    onShortcutHandled: (shortcut: String, targetDebtId: Long?) -> Unit,
+    onAuthSuccessTickHandled: (Int) -> Unit,
+    onClearLocalNotice: () -> Unit,
+    onClearRemoteStatus: () -> Unit,
+    onCloseOverlay: () -> Unit,
+) {
+    LaunchedEffect(initialShortcutAction, uiState.debts) {
+        if (initialShortcutAction != null && initialShortcutAction != lastHandledShortcut) {
+            when (initialShortcutAction) {
+                "simulator", "plan" -> onShortcutHandled(initialShortcutAction, null)
+                "log_payment" -> {
+                    val target = uiState.debts.firstOrNull { !it.isPaidOff }
+                    if (target != null) {
+                        onShortcutHandled(initialShortcutAction, target.id)
+                    } else {
+                        onShortcutHandled("", null)
+                    }
+                }
+            }
+        }
+    }
+    LaunchedEffect(uiState.authSuccessTick) {
+        if (uiState.authSuccessTick > lastHandledAuthTick) onAuthSuccessTickHandled(uiState.authSuccessTick)
+    }
+    LaunchedEffect(uiState.statusMessage, localNotice) {
+        val msg = localNotice ?: uiState.statusMessage
+        if (!msg.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(msg)
+            if (localNotice != null) onClearLocalNotice() else onClearRemoteStatus()
+        }
+    }
+    BackHandler(enabled = activeOverlay != AppOverlay.NONE, onBack = onCloseOverlay)
 }
 
 @OptIn(ExperimentalComposeUiApi::class)

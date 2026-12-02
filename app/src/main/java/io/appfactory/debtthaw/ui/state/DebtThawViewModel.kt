@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.debtthaw.AppContainer
 import io.appfactory.debtthaw.data.preferences.UserPreferences
+import io.appfactory.debtthaw.data.repository.restoreEncryptedBackup
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.engine.MilestoneEngine
@@ -197,11 +198,14 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             refreshWidgetSnapshot(
                 container = container,
-                debts = core.debts,
-                thawedFraction = thawedFraction,
-                totalCurrent = totalCurrent,
-                effectiveStrategy = effectiveStrategy,
-                debtFreeDate = comparison.activeSchedule.debtFreeDate,
+                input =
+                WidgetSnapshotInput(
+                    debts = core.debts,
+                    thawedFraction = thawedFraction,
+                    totalCurrent = totalCurrent,
+                    effectiveStrategy = effectiveStrategy,
+                    debtFreeDate = comparison.activeSchedule.debtFreeDate,
+                ),
             )
         }
 
@@ -242,10 +246,12 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun onAction(action: DebtThawAction) {
-        if (handleLedgerAction(action)) return
-        if (handleSimAndExportAction(action)) return
-        if (handleAuthAndSyncAction(action)) return
-        handleSettingsAndPlanAction(action)
+        val handled =
+            handleLedgerAction(action) ||
+                handleSimAndExportAction(action) ||
+                handleAuthAndSyncAction(action) ||
+                handleBackupAndPlanAction(action)
+        if (!handled) handlePreferenceAndDataAction(action)
     }
 
     private fun handleLedgerAction(action: DebtThawAction): Boolean = when (action) {
@@ -382,47 +388,63 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
         else -> false
     }
 
-    private fun handleSettingsAndPlanAction(action: DebtThawAction) {
+    private fun handleBackupAndPlanAction(action: DebtThawAction): Boolean = when (action) {
+        is DebtThawAction.ExportEncryptedBackup -> {
+            viewModelScope.launch {
+                exportAndShareVault(container, action.passphrase)
+                    .onSuccess { envelope ->
+                        localState.value =
+                            localState.value.copy(
+                                lastEncryptedBackup = envelope,
+                                statusMessage = "AES-256-GCM encrypted backup ready",
+                            )
+                    }.onFailure { effects.postStatus(it.message ?: "Backup encryption failed") }
+            }
+            true
+        }
+        is DebtThawAction.RestoreEncryptedBackup -> {
+            viewModelScope.launch(Dispatchers.IO) {
+                container.repository
+                    .restoreEncryptedBackup(action.envelope, action.passphrase)
+                    .onSuccess { count -> effects.postStatus("Restored $count debt account(s)") }
+                    .onFailure { effects.postStatus("Restore failed: wrong passphrase or invalid vault") }
+            }
+            true
+        }
+        is DebtThawAction.SetPreviewTier -> {
+            runIo(if (action.tier == AppTier.PRO) "DebtThaw Pro activated" else "Switched to Free plan") {
+                container.entitlementRepository.setPreviewTier(action.tier)
+            }
+            true
+        }
+        is DebtThawAction.SelectBillingPlan -> {
+            runIo(null) { container.entitlementRepository.selectPlan(action.plan) }
+            true
+        }
+        is DebtThawAction.UpgradePlan -> {
+            viewModelScope.launch(Dispatchers.IO) {
+                container.entitlementRepository
+                    .purchaseOrPreviewUpgrade(action.plan)
+                    .onSuccess { effects.postStatus("DebtThaw Pro (${action.plan.title}) unlocked") }
+                    .onFailure { effects.postStatus(it.message ?: "Unable to start checkout") }
+            }
+            true
+        }
+        DebtThawAction.RestorePurchases -> {
+            viewModelScope.launch(Dispatchers.IO) {
+                container.entitlementRepository.restorePurchases().onSuccess { tier ->
+                    val msg =
+                        if (tier == AppTier.PRO) "Pro entitlement restored" else "No active Pro purchase found"
+                    effects.postStatus(msg)
+                }
+            }
+            true
+        }
+        else -> false
+    }
+
+    private fun handlePreferenceAndDataAction(action: DebtThawAction) {
         when (action) {
-            is DebtThawAction.ExportEncryptedBackup ->
-                viewModelScope.launch {
-                    exportAndShareVault(container, action.passphrase)
-                        .onSuccess { envelope ->
-                            localState.value =
-                                localState.value.copy(
-                                    lastEncryptedBackup = envelope,
-                                    statusMessage = "AES-256-GCM encrypted backup ready",
-                                )
-                        }.onFailure { effects.postStatus(it.message ?: "Backup encryption failed") }
-                }
-            is DebtThawAction.RestoreEncryptedBackup ->
-                viewModelScope.launch(Dispatchers.IO) {
-                    container.repository
-                        .restoreEncryptedBackup(action.envelope, action.passphrase)
-                        .onSuccess { count -> effects.postStatus("Restored $count debt account(s)") }
-                        .onFailure { effects.postStatus("Restore failed: wrong passphrase or invalid vault") }
-                }
-            is DebtThawAction.SetPreviewTier ->
-                runIo(if (action.tier == AppTier.PRO) "DebtThaw Pro activated" else "Switched to Free plan") {
-                    container.entitlementRepository.setPreviewTier(action.tier)
-                }
-            is DebtThawAction.SelectBillingPlan ->
-                runIo(null) { container.entitlementRepository.selectPlan(action.plan) }
-            is DebtThawAction.UpgradePlan ->
-                viewModelScope.launch(Dispatchers.IO) {
-                    container.entitlementRepository
-                        .purchaseOrPreviewUpgrade(action.plan)
-                        .onSuccess { effects.postStatus("DebtThaw Pro (${action.plan.title}) unlocked") }
-                        .onFailure { effects.postStatus(it.message ?: "Unable to start checkout") }
-                }
-            DebtThawAction.RestorePurchases ->
-                viewModelScope.launch(Dispatchers.IO) {
-                    container.entitlementRepository.restorePurchases().onSuccess { tier ->
-                        val msg =
-                            if (tier == AppTier.PRO) "Pro entitlement restored" else "No active Pro purchase found"
-                        effects.postStatus(msg)
-                    }
-                }
             is DebtThawAction.SetThemeMode -> runIo(null) { container.preferencesRepository.setThemeMode(action.mode) }
             is DebtThawAction.SetDynamicColor ->
                 runIo(null) { container.preferencesRepository.setDynamicColorEnabled(action.enabled) }

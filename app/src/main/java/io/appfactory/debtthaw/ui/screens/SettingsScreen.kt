@@ -83,70 +83,30 @@ fun SettingsScreen(
     var showClearLocalDialog by rememberSaveable { mutableStateOf(false) }
     var devSectionExpanded by rememberSaveable { mutableStateOf(false) }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize().testTag("screen_settings"),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 36.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        item(key = "account_card") {
-            AccountCloudCard(
-                accountState = uiState.accountState,
-                capabilities = uiState.authCapabilities,
-                syncStatus = uiState.cloudSyncStatus,
-                onOpenAuth = onOpenAuth,
-                onSyncNow = onSyncNow,
-                onRestoreCloud = onRestoreCloud,
-                onRequestLogout = { showLogoutDialog = true },
-                onRequestDeleteAccount = { deleteAccountStep = 1 },
-            )
-        }
-        item(key = "plan_card") {
-            PlanManagementCard(tier = uiState.tier, onOpenSubscription = onOpenSubscription)
-        }
-        item(key = "preferences_card") {
-            PreferencesCard(
-                themeMode = uiState.preferences.themeMode,
-                dynamicColor = uiState.preferences.dynamicColorEnabled,
-                defaultStrategy = uiState.effectiveStrategy,
-                isPro = uiState.isPro,
-                hapticsEnabled = uiState.preferences.hapticsEnabled,
-                onSelectTheme = onSetThemeMode,
-                onToggleDynamicColor = onSetDynamicColor,
-                onSelectStrategy = onSelectStrategy,
-                onToggleHaptics = onSetHapticsEnabled,
-                onOpenSubscription = onOpenSubscription,
-            )
-        }
-        item(key = "data_privacy_card") {
-            DataPrivacyCard(
-                isPro = uiState.isPro,
-                lastBackup = uiState.lastEncryptedBackup,
-                onExport = onExportEncryptedBackup,
-                onRestore = onRestoreEncryptedBackup,
-                onOpenSubscription = onOpenSubscription,
-                onRequestClearCache = { showClearCacheDialog = true },
-                onRequestClearLocalData = { showClearLocalDialog = true },
-                onOpenPrivacyPolicy = { onOpenLegalSheet(LegalSheetType.PRIVACY_POLICY) },
-                onOpenTerms = { onOpenLegalSheet(LegalSheetType.TERMS_OF_SERVICE) },
-            )
-        }
-        item(key = "about_card") {
-            AboutGrowthCard(
-                onRateApp = { openRateApp(context, onNotify) },
-                onShareApp = { shareDebtThaw(context) },
-                onSendFeedback = { openFeedbackEmail(context, onNotify) },
-                onOpenLicenses = { onOpenLegalSheet(LegalSheetType.OPEN_SOURCE_LICENSES) },
-            )
-        }
-        item(key = "developer_preview_card") {
-            CollapsibleDeveloperSection(
-                expanded = devSectionExpanded,
-                tier = uiState.tier,
-                onToggleExpanded = { devSectionExpanded = !devSectionExpanded },
-                onToggleProPreview = { enabled -> onSetPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE) },
-            )
-        }
-    }
+    SettingsLazyList(
+        uiState = uiState,
+        context = context,
+        devSectionExpanded = devSectionExpanded,
+        onToggleDevSection = { devSectionExpanded = !devSectionExpanded },
+        onSetPreviewTier = onSetPreviewTier,
+        onSetThemeMode = onSetThemeMode,
+        onSetDynamicColor = onSetDynamicColor,
+        onSelectStrategy = onSelectStrategy,
+        onSetHapticsEnabled = onSetHapticsEnabled,
+        onExportEncryptedBackup = onExportEncryptedBackup,
+        onRestoreEncryptedBackup = onRestoreEncryptedBackup,
+        onOpenAuth = onOpenAuth,
+        onOpenSubscription = onOpenSubscription,
+        onSyncNow = onSyncNow,
+        onRestoreCloud = onRestoreCloud,
+        onRequestLogout = { showLogoutDialog = true },
+        onRequestDeleteAccount = { deleteAccountStep = 1 },
+        onRequestClearCache = { showClearCacheDialog = true },
+        onRequestClearLocalData = { showClearLocalDialog = true },
+        onOpenLegalSheet = onOpenLegalSheet,
+        onNotify = onNotify,
+        modifier = modifier,
+    )
 
     SettingsDialogsHost(
         uiState = uiState,
@@ -175,6 +135,97 @@ fun SettingsScreen(
             onClearAllLocalData()
         },
     )
+}
+
+@Composable
+private fun SettingsLazyList(
+    uiState: DebtThawUiState,
+    context: Context,
+    devSectionExpanded: Boolean,
+    onToggleDevSection: () -> Unit,
+    onSetPreviewTier: (AppTier) -> Unit,
+    onSetThemeMode: (ThemeMode) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+    onSelectStrategy: (PayoffStrategy) -> Unit,
+    onSetHapticsEnabled: (Boolean) -> Unit,
+    onExportEncryptedBackup: (String) -> Unit,
+    onRestoreEncryptedBackup: (String, String) -> Unit,
+    onOpenAuth: () -> Unit,
+    onOpenSubscription: () -> Unit,
+    onSyncNow: () -> Unit,
+    onRestoreCloud: () -> Unit,
+    onRequestLogout: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    onRequestClearCache: () -> Unit,
+    onRequestClearLocalData: () -> Unit,
+    onOpenLegalSheet: (LegalSheetType) -> Unit,
+    onNotify: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize().testTag("screen_settings"),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 36.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item(key = "account_card") {
+            AccountCloudCard(
+                accountState = uiState.accountState,
+                capabilities = uiState.authCapabilities,
+                syncStatus = uiState.cloudSyncStatus,
+                onOpenAuth = onOpenAuth,
+                onSyncNow = onSyncNow,
+                onRestoreCloud = onRestoreCloud,
+                onRequestLogout = onRequestLogout,
+                onRequestDeleteAccount = onRequestDeleteAccount,
+            )
+        }
+        item(key = "plan_card") {
+            PlanManagementCard(tier = uiState.tier, onOpenSubscription = onOpenSubscription)
+        }
+        item(key = "preferences_card") {
+            PreferencesCard(
+                themeMode = uiState.preferences.themeMode,
+                dynamicColor = uiState.preferences.dynamicColorEnabled,
+                defaultStrategy = uiState.effectiveStrategy,
+                isPro = uiState.isPro,
+                hapticsEnabled = uiState.preferences.hapticsEnabled,
+                onSelectTheme = onSetThemeMode,
+                onToggleDynamicColor = onSetDynamicColor,
+                onSelectStrategy = onSelectStrategy,
+                onToggleHaptics = onSetHapticsEnabled,
+                onOpenSubscription = onOpenSubscription,
+            )
+        }
+        item(key = "data_privacy_card") {
+            DataPrivacyCard(
+                isPro = uiState.isPro,
+                lastBackup = uiState.lastEncryptedBackup,
+                onExport = onExportEncryptedBackup,
+                onRestore = onRestoreEncryptedBackup,
+                onOpenSubscription = onOpenSubscription,
+                onRequestClearCache = onRequestClearCache,
+                onRequestClearLocalData = onRequestClearLocalData,
+                onOpenPrivacyPolicy = { onOpenLegalSheet(LegalSheetType.PRIVACY_POLICY) },
+                onOpenTerms = { onOpenLegalSheet(LegalSheetType.TERMS_OF_SERVICE) },
+            )
+        }
+        item(key = "about_card") {
+            AboutGrowthCard(
+                onRateApp = { openRateApp(context, onNotify) },
+                onShareApp = { shareDebtThaw(context) },
+                onSendFeedback = { openFeedbackEmail(context, onNotify) },
+                onOpenLicenses = { onOpenLegalSheet(LegalSheetType.OPEN_SOURCE_LICENSES) },
+            )
+        }
+        item(key = "developer_preview_card") {
+            CollapsibleDeveloperSection(
+                expanded = devSectionExpanded,
+                tier = uiState.tier,
+                onToggleExpanded = onToggleDevSection,
+                onToggleProPreview = { enabled -> onSetPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE) },
+            )
+        }
+    }
 }
 
 @Composable

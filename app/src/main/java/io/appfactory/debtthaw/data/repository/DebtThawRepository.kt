@@ -141,15 +141,15 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
             debtDao.deleteAll()
         }
     }
+}
 
-    suspend fun exportEncryptedBackup(passphrase: String): Result<String> = runCatching {
-        val payload = buildBackupPayload()
-        VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
-    }
+suspend fun DebtThawRepository.exportEncryptedBackup(passphrase: String): Result<String> = runCatching {
+    val payload = buildBackupPayload()
+    VaultCryptoEngine.encrypt(ExportFormatter.encodeBackupJson(payload), passphrase)
+}
 
-    suspend fun restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
-        val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
-        val payload = ExportFormatter.decodeBackupJson(decrypted)
-        restoreBackupPayload(payload)
-    }
+suspend fun DebtThawRepository.restoreEncryptedBackup(envelope: String, passphrase: String): Result<Int> = runCatching {
+    val decrypted = VaultCryptoEngine.decrypt(envelope, passphrase)
+    val payload = ExportFormatter.decodeBackupJson(decrypted)
+    restoreBackupPayload(payload)
 }
