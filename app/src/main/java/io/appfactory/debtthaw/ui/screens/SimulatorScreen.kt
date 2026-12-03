@@ -42,15 +42,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.RefinanceAnalysis
 import io.appfactory.debtthaw.domain.model.RefinanceInput
 import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.AdvisorPlan
 import io.appfactory.debtthaw.ui.components.PayoffHorizonCanvas
+import io.appfactory.debtthaw.ui.components.localizedMonthsDuration
 import io.appfactory.debtthaw.ui.state.DebtThawUiState
 import io.appfactory.debtthaw.ui.theme.TabularCaptionStyle
 import io.appfactory.debtthaw.ui.theme.TabularMetricStyle
@@ -143,16 +146,14 @@ private fun ProUpgradeBanner(onOpenSubscription: () -> Unit) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "DebtThaw Pro Accelerator",
+                text = stringResource(R.string.sim_pro_banner_title),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text =
-                "Unlock Extra-Payment Slider, Lump-Sum Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, " +
-                    "PDF/CSV Export & AI Debt Strategist.",
+                text = stringResource(R.string.sim_pro_banner_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
@@ -162,7 +163,11 @@ private fun ProUpgradeBanner(onOpenSubscription: () -> Unit) {
             ) {
                 Icon(Icons.Rounded.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Compare Plans & Unlock", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    stringResource(R.string.action_compare_plans_unlock),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -207,9 +212,12 @@ private fun ExtraPaymentSliderCard(
                 onOpenSubscription = onOpenSubscription,
             )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SimMetric("Debt-Free", debtFreeDateLabel)
-                SimMetric("Shaved", CurrencyFormat.formatMonthsDuration(monthsShaved))
-                SimMetric("Saved", CurrencyFormat.formatCompactCents(interestSavedCents))
+                SimMetric(stringResource(R.string.metric_debt_free), debtFreeDateLabel)
+                SimMetric(stringResource(R.string.sim_metric_shaved), localizedMonthsDuration(monthsShaved))
+                SimMetric(
+                    stringResource(R.string.sim_metric_saved),
+                    CurrencyFormat.formatCompactCents(interestSavedCents),
+                )
             }
         }
     }
@@ -223,7 +231,7 @@ private fun ExtraSliderHeader(extraMonthlyCents: Long) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Extra Monthly Payment",
+            text = stringResource(R.string.sim_extra_monthly_title),
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -231,7 +239,7 @@ private fun ExtraSliderHeader(extraMonthlyCents: Long) {
         )
         AnimatedContent(targetState = extraMonthlyCents, label = "extra_payment_roll") { cents ->
             Text(
-                text = "+${CurrencyFormat.formatCents(cents, false)}/mo",
+                text = stringResource(R.string.sim_extra_monthly_value, CurrencyFormat.formatCents(cents, false)),
                 style = TabularMetricStyle,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.testTag("txt_extra_monthly_value"),
@@ -300,13 +308,13 @@ private fun BiweeklyAcceleratorCard(isPro: Boolean, enabled: Boolean, onToggle: 
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Bi-Weekly Mortgage & Auto Accelerator",
+                    text = stringResource(R.string.sim_biweekly_title),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Simulates 26 half-payments/year (+1 full extra payment annually).",
+                    text = stringResource(R.string.sim_biweekly_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -329,7 +337,7 @@ private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Uni
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Lump-Sum Windfalls ($count)",
+            text = stringResource(R.string.sim_windfalls_header, count),
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -337,7 +345,11 @@ private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Uni
         FilledTonalButton(onClick = onAddClick, modifier = Modifier.testTag("btn_add_windfall")) {
             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (isPro) "Add Windfall" else "Unlock", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = stringResource(if (isPro) R.string.action_add_windfall else R.string.action_unlock),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -363,7 +375,12 @@ private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Month ${windfall.monthOffset}  •  ${CurrencyFormat.formatCents(windfall.amountCents)}",
+                    text =
+                    stringResource(
+                        R.string.sim_windfall_row_subtitle,
+                        windfall.monthOffset,
+                        CurrencyFormat.formatCents(windfall.amountCents),
+                    ),
                     style = TabularCaptionStyle,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -371,7 +388,7 @@ private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
                 )
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Remove windfall")
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.cd_remove_windfall))
             }
         }
     }
@@ -396,7 +413,7 @@ private fun AiStrategistCard(
                 Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "AI Debt-Freedom Strategist",
+                        text = stringResource(R.string.sim_ai_title),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -423,7 +440,7 @@ private fun AiStrategistCard(
                     )
                 } else {
                     Text(
-                        text = if (isPro) "Generate Strategy Plan" else "Unlock AI Strategist (Pro)",
+                        text = stringResource(if (isPro) R.string.sim_ai_generate else R.string.sim_ai_unlock),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -452,7 +469,7 @@ private fun AiStrategistCard(
                 }
                 Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = MaterialTheme.shapes.small) {
                     Text(
-                        text = "Next Step: ${plan.nextAction}",
+                        text = stringResource(R.string.sim_ai_next_step, plan.nextAction),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(10.dp),
@@ -492,7 +509,7 @@ private fun RefinanceBreakevenCard(
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Refinance & Balance-Transfer Breakeven",
+                text = stringResource(R.string.sim_refinance_title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -523,14 +540,22 @@ private fun RefinanceBreakevenCard(
             )
             if (!isPro) {
                 FilledTonalButton(onClick = onOpenSubscription, modifier = Modifier.fillMaxWidth()) {
-                    Text("Unlock Pro to Customize", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.sim_refinance_unlock), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            val breakevenLabel = analysis.breakevenMonths?.let { "$it mo" } ?: "No breakeven"
+            val breakevenLabel =
+                analysis.breakevenMonths?.let { stringResource(R.string.sim_breakeven_months, it) }
+                    ?: stringResource(R.string.sim_no_breakeven)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SimMetric("Monthly Delta", CurrencyFormat.formatCents(analysis.monthlySavingsCents, false))
-                SimMetric("Breakeven", breakevenLabel)
-                SimMetric("Net Lifetime", CurrencyFormat.formatCompactCents(analysis.lifetimeNetSavingsCents))
+                SimMetric(
+                    stringResource(R.string.sim_metric_monthly_delta),
+                    CurrencyFormat.formatCents(analysis.monthlySavingsCents, false),
+                )
+                SimMetric(stringResource(R.string.sim_metric_breakeven), breakevenLabel)
+                SimMetric(
+                    stringResource(R.string.sim_metric_net_lifetime),
+                    CurrencyFormat.formatCompactCents(analysis.lifetimeNetSavingsCents),
+                )
             }
         }
     }
@@ -553,7 +578,7 @@ private fun RefinanceInputsRow(
         OutlinedTextField(
             value = balanceText,
             onValueChange = onBalanceChange,
-            label = { Text("Balance ($)", maxLines = 1) },
+            label = { Text(stringResource(R.string.label_balance_dollars), maxLines = 1) },
             isError = isPro && balanceError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
@@ -563,7 +588,7 @@ private fun RefinanceInputsRow(
         OutlinedTextField(
             value = newAprText,
             onValueChange = onAprChange,
-            label = { Text("New APR %", maxLines = 1) },
+            label = { Text(stringResource(R.string.label_new_apr_percent), maxLines = 1) },
             isError = isPro && aprError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
@@ -573,7 +598,7 @@ private fun RefinanceInputsRow(
         OutlinedTextField(
             value = closingText,
             onValueChange = onClosingChange,
-            label = { Text("Fees ($)", maxLines = 1) },
+            label = { Text(stringResource(R.string.label_fees_dollars), maxLines = 1) },
             isError = isPro && closingError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,

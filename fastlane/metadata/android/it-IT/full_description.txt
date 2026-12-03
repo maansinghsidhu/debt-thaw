@@ -1,0 +1,20 @@
+Prendi il pieno controllo della tua libertà finanziaria con DebtThaw, il pianificatore offline di estinzione debiti. Dì addio a tracker cloud e credenziali bancarie obbligatorie: DebtThaw funziona al 100% in locale sul tuo dispositivo, senza pubblicità e nella massima privacy.
+
+Che tu stia gestendo carte di credito, prestiti studenteschi, auto o mutui, DebtThaw offre strumenti precisi per accelerare il percorso verso zero debiti.
+
+### Funzionalità principali (Gratis - 100% offline e senza pubblicità)
+- **Zero login bancari**: Inserisci i debiti manualmente e mantieni i dati finanziari privati sul tuo telefono.
+- **Strategie Palla di Neve e Valanga**: Confronta fianco a fianco se estinguere prima il saldo minore (palla di neve) o il tasso più alto (valanga) fa risparmiare più denaro e tempo.
+- **Grafico orizzonte a doppia curva**: Visualizza la curva minima rispetto al piano accelerato con tabelle di ammortamento mese per mese.
+- **Registro pagamenti e anelli di progresso**: Traccia ogni versamento extra, festeggia i traguardi e guarda il capitale ridursi in tempo reale.
+- **Widget Glance nella schermata Home**: Tieni sempre sott'occhio la data senza debiti e la percentuale estinta.
+
+### Funzionalità DebtThaw Pro
+- **Simulatore pagamenti extra e una tantum**: Testa scenari con budget mensile extra o entrate straordinarie.
+- **Analizzatore di surroga e rifinanziamento**: Confronta costi e commissioni rispetto al risparmio sul TAEG.
+- **Ordine personalizzato e acceleratore bisettimanale**: Personalizza la priorità dei debiti o simula rate bisettimanali.
+- **Backup cifrati AES-256-GCM**: Proteggi i dati con password ed esporta piani in CSV o PDF.
+- **Stratega IA**: Ricevi consigli intelligenti di allocazione.
+
+### Garanzia di privacy e Open Source
+DebtThaw nasce per la massima trasparenza: nessun SDK di tracciamento, nessuna sincronizzazione forzata e 100% open source con licenza Apache 2.0.

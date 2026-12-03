@@ -27,6 +27,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.debtthaw.MainActivity
+import io.appfactory.debtthaw.R
 
 data class WidgetSnapshot(
     val debtFreeDateLabel: String = "Add a debt",
@@ -54,12 +55,15 @@ object WidgetSnapshotStore {
     }
 
     fun load(context: Context): WidgetSnapshot {
+        val localized = AppLocaleManager.wrapContext(context)
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val defaultDate = localized.getString(R.string.widget_add_a_debt)
+        val defaultStrategy = localized.getString(R.string.strategy_avalanche)
         return WidgetSnapshot(
-            debtFreeDateLabel = prefs.getString(KEY_DATE, "Add a debt") ?: "Add a debt",
+            debtFreeDateLabel = prefs.getString(KEY_DATE, defaultDate) ?: defaultDate,
             thawedPercent = prefs.getInt(KEY_PCT, 0),
             remainingBalanceLabel = prefs.getString(KEY_BALANCE, "$0.00") ?: "$0.00",
-            strategyLabel = prefs.getString(KEY_STRATEGY, "Avalanche") ?: "Avalanche",
+            strategyLabel = prefs.getString(KEY_STRATEGY, defaultStrategy) ?: defaultStrategy,
         )
     }
 
@@ -70,15 +74,34 @@ object WidgetSnapshotStore {
 
 class DebtThawWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val snapshot = WidgetSnapshotStore.load(context)
+        val localized = AppLocaleManager.wrapContext(context)
+        val snapshot = WidgetSnapshotStore.load(localized)
+        val headerText = localized.getString(R.string.widget_brand_header)
+        val debtFreeLine = localized.getString(R.string.widget_debt_free_line, snapshot.debtFreeDateLabel)
+        val thawedLine =
+            localized.getString(
+                R.string.widget_thawed_line,
+                snapshot.thawedPercent,
+                snapshot.remainingBalanceLabel,
+            )
         provideContent {
-            DebtThawWidgetContent(snapshot)
+            DebtThawWidgetContent(
+                headerText = headerText,
+                strategyLabel = snapshot.strategyLabel,
+                debtFreeLine = debtFreeLine,
+                thawedLine = thawedLine,
+            )
         }
     }
 }
 
 @Composable
-private fun DebtThawWidgetContent(snapshot: WidgetSnapshot) {
+private fun DebtThawWidgetContent(
+    headerText: String,
+    strategyLabel: String,
+    debtFreeLine: String,
+    thawedLine: String,
+) {
     val bgColor = ColorProvider(Color(0xFF0D1520))
     val tealColor = ColorProvider(Color(0xFF2DD4BF))
     val amberColor = ColorProvider(Color(0xFFF59E0B))
@@ -99,23 +122,23 @@ private fun DebtThawWidgetContent(snapshot: WidgetSnapshot) {
             verticalAlignment = Alignment.Vertical.CenterVertically,
         ) {
             Text(
-                text = "DEBTTHAW",
+                text = headerText,
                 style = TextStyle(color = tealColor, fontSize = 11.sp, fontWeight = FontWeight.Bold),
             )
             Spacer(modifier = GlanceModifier.defaultWeight())
             Text(
-                text = snapshot.strategyLabel,
+                text = strategyLabel,
                 style = TextStyle(color = amberColor, fontSize = 11.sp, fontWeight = FontWeight.Medium),
             )
         }
         Spacer(modifier = GlanceModifier.height(6.dp))
         Text(
-            text = "Debt-Free: ${snapshot.debtFreeDateLabel}",
+            text = debtFreeLine,
             style = TextStyle(color = inkColor, fontSize = 16.sp, fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = GlanceModifier.height(4.dp))
         Text(
-            text = "${snapshot.thawedPercent}% Principal Thawed  |  ${snapshot.remainingBalanceLabel}",
+            text = thawedLine,
             style = TextStyle(color = mutedColor, fontSize = 12.sp),
         )
     }

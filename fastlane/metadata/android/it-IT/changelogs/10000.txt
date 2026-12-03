@@ -1,0 +1,1 @@
+Versione iniziale v1.0.0: calcolatore offline palla di neve/valanga, grafico a doppia curva, registro pagamenti e widget Glance.

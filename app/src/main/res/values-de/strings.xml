@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DebtThaw</string>
+    <string name="widget_name">DebtThaw Tilgungshorizont</string>
+    <string name="widget_description">Verfolge offline dein schuldenfreies Datum und getilgte Beträge.</string>
+    <string name="shortcut_log_payment_short">Zahlung erfassen</string>
+    <string name="shortcut_log_payment_long">Schuldenzahlung erfassen</string>
+    <string name="shortcut_sim_short">Sondertilgung</string>
+    <string name="shortcut_sim_long">Sondertilgungs-Simulator öffnen</string>
+    <string name="shortcut_compare_short">Schnee vs Law.</string>
+    <string name="shortcut_compare_long">Schneeball vs. Lawine vergleichen</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">Konten</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_simulator">Simulieren</string>
+    <string name="nav_settings">Einstell.</string>
+    <string name="cd_add_debt">Schuld hinzufügen</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_active">AKTIV</string>
+    <string name="badge_free_plan">GRATIS-PLAN</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="action_restore">Wiederherst.</string>
+    <string name="action_unlock">Freischalten</string>
+    <string name="action_offline">Offline</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">Hypothek</string>
+    <string name="category_auto_loan">Autokredit</string>
+    <string name="category_student_loan">Studienkredit</string>
+    <string name="category_credit_card">Kreditkarte</string>
+    <string name="category_personal_loan">Privatkredit</string>
+    <string name="category_medical">Arztkosten</string>
+    <string name="category_other">Sonstiges</string>
+
+    <string name="strategy_snowball">Schneeball</string>
+    <string name="strategy_snowball_desc">Kleinster Saldo zuerst für schnellen Schwung</string>
+    <string name="strategy_avalanche">Lawine</string>
+    <string name="strategy_avalanche_desc">Höchster Zinssatz zuerst für minimale Zinsen</string>
+    <string name="strategy_custom">Eigene Reihenfolge</string>
+    <string name="strategy_custom_desc">Deine persönlich sortierte Prioritätenliste</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Frost Hell</string>
+    <string name="theme_dark">Fjord Dunkel</string>
+
+    <string name="plan_monthly_title">Monatlich</string>
+    <string name="plan_monthly_cycle">pro Monat</string>
+    <string name="plan_yearly_title">Jährlich</string>
+    <string name="plan_yearly_cycle">pro Jahr ($2.08/Mo)</string>
+    <string name="plan_yearly_badge" formatted="false">48% SPAREN</string>
+    <string name="plan_lifetime_title">Lebenslang</string>
+    <string name="plan_lifetime_cycle">einmalige Freischaltung</string>
+    <string name="plan_lifetime_badge">BESTER WERT</string>
+
+    <string name="duration_debt_free">Schuldenfrei</string>
+    <string name="duration_years_months">%1$dJ %2$dM</string>
+    <string name="duration_years">%1$dJ</string>
+    <string name="duration_months">%1$dM</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">Erstes Tauwetter</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% getilgt</string>
+    <string name="milestone_quarter_thaw_title">Viertel-Gipfel</string>
+    <string name="milestone_first_cleared_title">Erstes Konto auf Null</string>
+    <string name="milestone_halfway_title">Halbzeit-Horizont</string>
+    <string name="milestone_debt_free_title">Gletscher frei</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">Illustration des Gletscher-Horizonts</string>
+    <string name="cd_payoff_horizon_chart">Tilgungsdiagramm: Basis %1$d Monate gegen %2$s %3$d Monate</string>
+    <string name="chart_mo_date">Mo %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">Plan: %1$s vs Basis: %2$s</string>
+    <string name="chart_start_balance">Start: %1$s</string>
+    <string name="chart_drag_to_scrub">Ziehen zum Prüfen</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">Nur Min. (%1$s)</string>
+    <string name="chart_legend_shaved">Gespart</string>
+    <string name="cd_thaw_progress_ring">%1$s Tilgungsanteil</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">%1$s entfernen?</string>
+    <string name="dialog_remove_debt_body">Entfernt das Schuldenkonto samt Zahlungshistorie aus deinem lokalen Buch.</string>
+    <string name="ledger_accounts_header">Schuldenkonten (%1$d)</string>
+    <string name="ledger_min_per_month">Min/Mo %1$s</string>
+    <string name="onboarding_title" formatted="false">Kein Bank-Login. 100% Offline.</string>
+    <string name="onboarding_body">Deine Salden bleiben auf diesem Gerät. Vergleiche Schneeball vs. Lawine und spare Jahre.</string>
+    <string name="action_add_debt">Schuld hinzufügen</string>
+    <string name="action_try_sample">Beispiel testen</string>
+    <string name="ledger_remaining_principal">RESTSCHULD</string>
+    <string name="ledger_no_debts_yet">Noch keine Schulden</string>
+    <string name="ledger_debt_free_bang">Schuldenfrei!</string>
+    <string name="metric_debt_free">Schuldenfrei</string>
+    <string name="metric_interest_saved">Zinsen gespart</string>
+    <string name="cd_unlocked">Freigeschaltet</string>
+    <string name="cd_empty_ledger_horizon">Leerer Schuldenhorizont</string>
+    <string name="empty_ledger_title">Starte dein Offline-Schuldenbuch</string>
+    <string name="empty_ledger_body">Füge Kreditkarten, Auto-, Studien- oder Immobilienkredite hinzu — ganz ohne Bankzugang.</string>
+    <string name="action_add_first_debt">Erste Schuld anlegen</string>
+    <string name="action_load_sample">Beispiel laden</string>
+    <string name="ledger_category_apr">%1$s  •  Eff. Zins %2$s</string>
+    <string name="ledger_min_payment_short">Min %1$s/Mo</string>
+    <string name="status_paid_off">Abbezahlt</string>
+    <string name="action_log_payment">Zahlung erfassen</string>
+    <string name="cd_move_priority_up">Priorität hoch</string>
+    <string name="cd_move_priority_down">Priorität runter</string>
+    <string name="cd_edit_debt">%1$s bearbeiten</string>
+    <string name="cd_delete_debt">%1$s löschen</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">Tilgungsplan</string>
+    <string name="plan_total_months">%1$d Monate gesamt</string>
+    <string name="plan_empty_schedule_hint">Füge im Konten-Tab eine Schuld hinzu, um deinen genauen Tilgungsplan zu erstellen.</string>
+    <string name="plan_schedule_truncated">Zeige erste %1$d von %2$d Monaten. Exportiere PDF oder CSV für den vollen Plan.</string>
+    <string name="plan_comparison_title">Schneeball vs. Lawine</string>
+    <string name="plan_snowball_subtitle">Kleinster Saldo</string>
+    <string name="plan_avalanche_subtitle">Höchster Zins</string>
+    <string name="plan_avalanche_saves_more">Lawine spart %1$s mehr Zinsen als Schneeball.</string>
+    <string name="plan_snowball_saves_more">Schneeball spart %1$s mehr Zinsen in diesem Portfolio.</string>
+    <string name="plan_strategies_identical">Beide Strategien führen aktuell zu exakt denselben Gesamtzinsen.</string>
+    <string name="plan_interest_amount">Zinsen %1$s</string>
+    <string name="action_export_pdf">PDF-Plan</string>
+    <string name="action_export_csv">CSV-Export</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">Rest %1$s</string>
+    <string name="plan_row_principal">Tilgung %1$s</string>
+    <string name="plan_row_interest">Zinsen %1$s</string>
+    <string name="plan_row_paid_off">Getilgt: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro Beschleuniger</string>
+    <string name="sim_pro_banner_body">Schalte Sondertilgungs-Regler, Einmalzahlungen, 14-Tage-Turbo, Umschuldung, PDF/CSV &amp; KI-Strategen frei.</string>
+    <string name="action_compare_plans_unlock">Pläne vergleichen</string>
+    <string name="sim_extra_monthly_title">Monatliche Sondertilgung</string>
+    <string name="sim_extra_monthly_value">+%1$s/Mo</string>
+    <string name="sim_metric_shaved">Verkürzt</string>
+    <string name="sim_metric_saved">Gespart</string>
+    <string name="sim_biweekly_title">14-Tage-Hypothek- &amp; Auto-Turbo</string>
+    <string name="sim_biweekly_subtitle">Simuliert 26 halbe Raten/Jahr (+1 volle Extrarate jährlich).</string>
+    <string name="sim_windfalls_header">Sonderzahlungen (%1$d)</string>
+    <string name="action_add_windfall">Zahlung planen</string>
+    <string name="sim_windfall_row_subtitle">Monat %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">Sonderzahlung entfernen</string>
+    <string name="sim_ai_title">KI-Schuldenfrei-Stratege</string>
+    <string name="sim_ai_generate">Strategieplan erstellen</string>
+    <string name="sim_ai_unlock">KI-Strategen freischalten (Pro)</string>
+    <string name="sim_ai_next_step">Nächster Schritt: %1$s</string>
+    <string name="sim_refinance_title">Umschuldungs-Breakeven</string>
+    <string name="sim_refinance_unlock">Pro zum Anpassen freischalten</string>
+    <string name="sim_breakeven_months">%1$d Mo</string>
+    <string name="sim_no_breakeven">Kein Breakeven</string>
+    <string name="sim_metric_monthly_delta">Monatsdifferenz</string>
+    <string name="sim_metric_breakeven">Breakeven</string>
+    <string name="sim_metric_net_lifetime">Netto-Ersparnis</string>
+    <string name="label_balance_dollars">Saldo ($)</string>
+    <string name="label_new_apr_percent" formatted="false">Neuer Zins %</string>
+    <string name="label_fees_dollars">Gebühren ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">Konto erstellen</string>
+    <string name="auth_title_sign_in">Anmelden</string>
+    <string name="auth_error_forgot_email_required">Gib oben zuerst deine E-Mail-Adresse ein, um das Passwort zurückzusetzen.</string>
+    <string name="action_continue_without_account">Ohne Konto fortfahren (Offline)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw Cloud-Synchronisierung</string>
+    <string name="auth_hero_title">Optionale verschlüsselte Cloud-Sync</string>
+    <string name="auth_hero_body" formatted="false">Sichere deinen Schuldenplan geräteübergreifend. DebtThaw arbeitet immer 100% offline ohne Bank-Logins.</string>
+    <string name="action_continue_with_google">Mit Google fortfahren</string>
+    <string name="auth_divider_or_email">ODER MIT E-MAIL</string>
+    <string name="label_name_optional">Name (optional)</string>
+    <string name="label_email_address">E-Mail-Adresse</string>
+    <string name="label_password_min6">Passwort (mind. 6 Zeichen)</string>
+    <string name="label_password">Passwort</string>
+    <string name="cd_hide_password">Passwort verbergen</string>
+    <string name="cd_show_password">Passwort anzeigen</string>
+    <string name="action_create_cloud_account">Cloud-Konto erstellen</string>
+    <string name="action_sign_in_email">Mit E-Mail anmelden</string>
+    <string name="action_forgot_password">Passwort vergessen?</string>
+    <string name="auth_foss_title" formatted="false">100% Offline-Edition</string>
+    <string name="auth_foss_body">Dieser Open-Source-Build speichert alles nur auf deinem Gerät. Nutze AES-256-GCM Backups in den Einstellungen.</string>
+    <string name="action_return_offline_ledger">Zurück zum Offline-Buch</string>
+    <string name="auth_err_invalid_email">Gültige E-Mail-Adresse eingeben.</string>
+    <string name="auth_err_empty_password">Passwort eingeben.</string>
+    <string name="auth_err_short_password">Passwort muss mindestens 6 Zeichen haben.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw Plan</string>
+    <string name="cta_pro_active">Pro aktiv — %1$s gewählt</string>
+    <string name="cta_upgrade_live">Auf Pro upgraden (%1$s)</string>
+    <string name="cta_unlock_pro">DebtThaw Pro freischalten (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro Horizont</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw Gratis</string>
+    <string name="plan_hero_pro_body">Alle Simulatoren, Sonderzahlungen, Umschuldungsrechner, verschlüsselte Backups und PDF/CSV-Exporte sind aktiv (%1$s).</string>
+    <string name="plan_hero_free_body">Schneeball- und Lawinen-Tracking bleiben für immer kostenlos. Upgrade für Sondertilgungs-Simulatoren und verschlüsselte Exporte.</string>
+    <string name="subscription_choose_plan">Plan wählen</string>
+    <string name="subscription_free_vs_pro">Gratis vs. Pro</string>
+    <string name="label_free">Gratis</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">In Gratis enthalten</string>
+    <string name="cd_not_in_free">Nicht in Gratis</string>
+    <string name="cd_included_pro">In Pro enthalten</string>
+    <string name="sub_feat_unlimited_debts">Unbegrenzte Schuldenkonten (ohne Bank-Login)</string>
+    <string name="sub_feat_snowball_avalanche">Schneeball vs. Lawine &amp; Tilgungsdiagramm</string>
+    <string name="sub_feat_payment_logs">Zahlungsprotokoll, Meilensteine &amp; Glance-Widget</string>
+    <string name="sub_feat_extra_slider">Sondertilgungs-Regler &amp; Einmalzahlungen</string>
+    <string name="sub_feat_biweekly">14-Tage-Hypothek- &amp; Auto-Turbo</string>
+    <string name="sub_feat_refinance">Umschuldungs- &amp; Saldotransfer-Breakeven</string>
+    <string name="sub_feat_custom_exports">Eigene Sortierung, PDF- &amp; CSV-Export</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM Tresor &amp; KI-Schuldenstratege</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="action_manage_in_play">Bei Play verwalten</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">Sprache</string>
+    <string name="settings_language_change">Ändern</string>
+    <string name="settings_language_dialog_title">App-Sprache wählen</string>
+    <string name="language_system_default">Systemstandard</string>
+    <string name="settings_signed_in_account_fallback">angemeldetes Konto</string>
+    <string name="dialog_clear_cache_title">Export-Cache leeren?</string>
+    <string name="dialog_clear_cache_body">Entfernt temporäre PDF-, CSV- und Tresor-Dateien aus dem Cache. Dein Schuldenbuch bleibt unberührt.</string>
+    <string name="action_clear_cache">Cache leeren</string>
+    <string name="dialog_clear_local_title">Alle lokalen Schulden löschen?</string>
+    <string name="dialog_clear_local_body">Löscht dauerhaft alle Schulden, Zahlungen und Sonderzahlungen auf diesem Gerät.</string>
+    <string name="action_erase_local_data">Lokale Daten löschen</string>
+    <string name="settings_data_privacy_title">Daten &amp; Datenschutz</string>
+    <string name="settings_vault_subtitle">AES-256-GCM verschlüsseltes lokales Backup (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">Tresor-Passphrase (mind. 6 Zeichen)</string>
+    <string name="label_paste_backup_envelope">DT1:... Backup-Umschlag zum Wiederherstellen einfügen</string>
+    <string name="action_encrypt_export">Verschlüsseln &amp; Exportieren</string>
+    <string name="action_unlock_pro">Pro freischalten</string>
+    <string name="action_erase_local">Lokal löschen</string>
+    <string name="settings_err_no_store">Kein App-Store auf diesem Gerät verfügbar.</string>
+    <string name="settings_share_text">Plane deine Schuldenfreiheit privat mit DebtThaw — Offline Schneeball- &amp; Lawinenrechner ohne Bank-Login: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — Offline-Schuldenplaner</string>
+    <string name="settings_share_chooser">DebtThaw teilen</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) Feedback</string>
+    <string name="settings_err_no_email">Keine E-Mail-App gefunden. Melde dich über GitHub Issues.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% Offline-Datenspeicher</string>
+    <string name="settings_foss_offline_body">Diese Open-Source-Edition läuft komplett offline ohne Netzwerkberechtigung. Nutze den verschlüsselten lokalen Tresor unten für Übertragungen.</string>
+    <string name="settings_account_cloud_title">Konto &amp; Cloud-Sync</string>
+    <string name="settings_account_cloud_body" formatted="false">Optionales verschlüsseltes Cloud-Backup synchronisiert deine Schulden geräteübergreifend. Dein Buch läuft immer 100% offline.</string>
+    <string name="action_sign_in_create">Anmelden / Konto erstellen</string>
+    <string name="action_sync_now">Jetzt sync.</string>
+    <string name="action_log_out">Abmelden</string>
+    <string name="action_delete_account">Konto löschen</string>
+    <string name="sync_status_syncing">Synchronisiere…</string>
+    <string name="sync_status_last_synced">Zuletzt synchronisiert %1$s (%2$d Schulden)</string>
+    <string name="sync_status_ready">Bereit für isolierten Cloud-Tresor</string>
+    <string name="settings_free_plan_title">DebtThaw Gratis-Plan</string>
+    <string name="settings_pro_plan_desc">Alle Simulatoren, Umschuldung, PDF/CSV &amp; verschlüsselter Tresor aktiv.</string>
+    <string name="settings_free_plan_desc">Upgrade für Sondertilgungs-Simulator, Sonderzahlungen &amp; verschlüsselte Exporte.</string>
+    <string name="action_manage_plan_features">Plan &amp; Funktionen verwalten</string>
+    <string name="settings_preferences_title">App-Einstellungen</string>
+    <string name="settings_theme_label">Design</string>
+    <string name="settings_default_strategy_label">Standard-Strategie</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_subtitle">Standardmäßig aus, um die Nordic-Ledger-Palette zu bewahren.</string>
+    <string name="settings_haptics_title">Haptisches Diagramm-Feedback</string>
+    <string name="settings_haptics_subtitle">Dezente haptische Impulse beim Ziehen auf der Tilgungskurve.</string>
+    <string name="settings_about_title">Über &amp; Community</string>
+    <string name="action_rate">Bewerten</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_send_feedback">Feedback senden</string>
+    <string name="action_licenses">Lizenzen</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">Keine Bank-Logins, keine Werbung, keine Telemetrie. Open Source unter Apache-2.0.</string>
+    <string name="settings_dev_preview_title">Entwickler- &amp; Tarifvorschau</string>
+    <string name="cd_collapse">Einklappen</string>
+    <string name="cd_expand">Ausklappen</string>
+    <string name="settings_pro_preview_active">Pro-Vorschau aktiv</string>
+    <string name="settings_free_tier_active">Gratis-Tarif aktiv</string>
+    <string name="settings_dev_preview_subtitle">Lokal zwischen Gratis und Pro wechseln für QA-Tests.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">Schuld hinzufügen</string>
+    <string name="sheet_edit_debt_title">Schuld bearbeiten</string>
+    <string name="action_save_debt">Schuld speichern</string>
+    <string name="label_account_name_hint">Kontoname (z. B. Visa Platin)</string>
+    <string name="label_current_balance_dollars">Aktueller Saldo ($)</string>
+    <string name="label_apr_percent" formatted="false">Zins p. a. (%)</string>
+    <string name="label_min_payment_dollars">Min. Rate ($)</string>
+    <string name="err_debt_name">Kontonamen eingeben.</string>
+    <string name="err_debt_balance">Gültigen positiven Saldo eingeben.</string>
+    <string name="err_debt_apr" formatted="false">Zinssatz zwischen 0% und 100% eingeben.</string>
+    <string name="err_debt_min_payment">Gültige monatliche Mindestrate eingeben.</string>
+    <string name="sheet_log_payment_title">Zahlung erfassen — %1$s</string>
+    <string name="sheet_current_balance_value">Aktueller Saldo: %1$s</string>
+    <string name="label_payment_amount_dollars">Zahlungsbetrag ($)</string>
+    <string name="label_mark_extra_principal">Als Sondertilgung markieren</string>
+    <string name="label_note_optional">Notiz (optional)</string>
+    <string name="err_payment_amount">Gültigen positiven Betrag eingeben.</string>
+    <string name="default_windfall_label">Steuererstattung</string>
+    <string name="err_windfall_label">Bezeichnung für Sonderzahlung eingeben.</string>
+    <string name="err_windfall_amount">Gültigen positiven Betrag eingeben.</string>
+    <string name="err_windfall_month">Zielmonat zwischen 1 und 360 eingeben.</string>
+    <string name="sheet_add_windfall_title">Sonderzahlung planen</string>
+    <string name="label_windfall_hint">Bezeichnung (z. B. Bonus, Erstattung)</string>
+    <string name="label_amount_dollars">Betrag ($)</string>
+    <string name="label_in_month_num">In Monat #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Aus Cloud-Sync abmelden?</string>
+    <string name="dialog_logout_body">Deine Schulden, Zahlungen und lokalen Backups bleiben sicher auf diesem Gerät. Die Cloud-Sync pausiert bis zur erneuten Anmeldung.</string>
+    <string name="dialog_delete_step1_title">Cloud-Konto löschen?</string>
+    <string name="dialog_delete_step1_body">Löscht dauerhaft dein DebtThaw Cloud-Konto (%1$s) samt aller synchronisierten Backups aus unserer isolierten Datenbank.</string>
+    <string name="dialog_delete_step1_local_note">Dein lokales Buch bleibt erhalten, sofern du lokale Daten nicht separat löschst.</string>
+    <string name="action_keep_account">Konto behalten</string>
+    <string name="dialog_delete_step2_title">Endgültige Löschung bestätigen</string>
+    <string name="dialog_delete_step2_body">Nicht rückgängig machbar. Tippe DELETE unten ein, um dein Cloud-Konto zu löschen.</string>
+    <string name="label_type_delete">DELETE eingeben</string>
+    <string name="action_deleting">Lösche…</string>
+    <string name="action_delete_forever">Endgültig löschen</string>
+    <string name="dialog_reauth_title">Anmeldung bestätigen</string>
+    <string name="label_current_password">Aktuelles Passwort</string>
+    <string name="action_verifying">Prüfe…</string>
+    <string name="action_verify_google">Mit Google bestätigen</string>
+    <string name="action_verify_delete">Prüfen &amp; Löschen</string>
+    <string name="legal_privacy_policy">Datenschutz</string>
+    <string name="legal_terms_of_service">Nutzungsbedingungen</string>
+    <string name="legal_open_source_licenses">Open-Source-Lizenzen</string>
+
+    <string name="privacy_h1">1. Offline-First &amp; keine Bank-Logins</string>
+    <string name="privacy_b1">DebtThaw fragt niemals nach Bankzugangsdaten oder Kontonummern. Alle Schulden, Zahlungen und Sonderzahlungen liegen lokal in einer SQLite-Datenbank.</string>
+    <string name="privacy_h2">2. Keine Werbung &amp; keine Tracker</string>
+    <string name="privacy_b2">DebtThaw enthält keine Werbe-SDKs, keine Analysen und keine Telemetrie. Der FOSS-Build hat keine Netzwerkberechtigungen.</string>
+    <string name="privacy_h3">3. Optionale Cloud-Sync (nur Google Play)</string>
+    <string name="privacy_b3">Wenn du dich in der Google-Play-Version mit Google oder E-Mail anmeldest, ist dein Konto isoliert und verschlüsselte Snapshots liegen nur unter deiner ID in Firestore.</string>
+    <string name="privacy_h4">4. Konto- &amp; Datenlöschung</string>
+    <string name="privacy_b4">Du kannst dich jederzeit abmelden (lokale Daten bleiben) oder dein Cloud-Konto unter Einstell. -&gt; Konto -&gt; Konto löschen entfernen.</string>
+
+    <string name="terms_h1">1. Bildungs- &amp; Planungszweck</string>
+    <string name="terms_b1">DebtThaw liefert mathematische Tilgungspläne, Schneeball/Lawinen-Vergleiche und Umschuldungsschätzungen zur persönlichen Planung — keine Finanz-, Steuer- oder Rechtsberatung.</string>
+    <string name="terms_h2">2. Eigenverantwortung</string>
+    <string name="terms_b2">Prüfe Ablösebeträge, Zinssätze und Sondertilgungskonditionen immer direkt bei deinen Kreditgebern.</string>
+    <string name="terms_h3">3. Abonnements &amp; Abrechnung</string>
+    <string name="terms_b3">Optionale DebtThaw-Pro-Funktionen gibt es monatlich, jährlich oder lebenslang über Google Play. Verwaltung jederzeit in den Google-Play-Abos.</string>
+    <string name="terms_h4">4. Open-Source-Lizenz</string>
+    <string name="terms_b4">DebtThaw ist Open-Source-Software unter der Apache License, Version 2.0.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (lokal gebündelt)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">Schuld anlegen</string>
+    <string name="widget_debt_free_line">Schuldenfrei: %1$s</string>
+    <string name="widget_thawed_line">%1$d%% getilgt  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — Tilgungsplan</string>
+    <string name="pdf_summary">Strategie: %1$s  |  Schuldenfrei: %2$s  |  Zinsen gesamt: %3$s</string>
+    <string name="pdf_col_mo">Mo</string>
+    <string name="pdf_col_date">Datum</string>
+    <string name="pdf_col_payment">Rate</string>
+    <string name="pdf_col_principal">Tilgung</string>
+    <string name="pdf_col_interest">Zinsen</string>
+    <string name="pdf_col_remaining">Rest</string>
+    <string name="pdf_footer">Seite %1$d von %2$d — Offline Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s gespeichert</string>
+    <string name="msg_debt_removed">Schuld entfernt</string>
+    <string name="msg_logged_payment">Zahlung über %1$s erfasst</string>
+    <string name="msg_loaded_sample">3 Beispielschulden offline geladen</string>
+    <string name="msg_added_windfall">Sonderzahlung %1$s hinzugefügt</string>
+    <string name="msg_export_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="msg_signed_out">Abgemeldet. Lokale Schulden bleiben sicher auf dem Gerät.</string>
+    <string name="msg_backup_ready">AES-256-GCM Backup bereit</string>
+    <string name="msg_backup_failed">Backup-Verschlüsselung fehlgeschlagen</string>
+    <string name="msg_restored_debts">%1$d Konto/Konten wiederhergestellt</string>
+    <string name="msg_restore_failed">Wiederherstellung fehlgeschlagen: falsches Passwort oder ungültiger Tresor</string>
+    <string name="msg_pro_activated">DebtThaw Pro aktiviert</string>
+    <string name="msg_switched_free">Zum Gratis-Plan gewechselt</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) freigeschaltet</string>
+    <string name="msg_checkout_failed">Checkout konnte nicht gestartet werden</string>
+    <string name="msg_pro_restored">Pro-Berechtigung wiederhergestellt</string>
+    <string name="msg_no_pro_purchase">Kein aktiver Pro-Kauf gefunden</string>
+    <string name="msg_cleared_cache">Temporärer Export-Cache geleert</string>
+    <string name="msg_clear_cache_failed">Cache konnte nicht geleert werden</string>
+    <string name="msg_cleared_local_data">Alle lokalen Schuldenkonten gelöscht</string>
+    <string name="msg_signed_in_as">Angemeldet als %1$s</string>
+    <string name="msg_sign_in_failed">Anmeldung derzeit nicht möglich.</string>
+    <string name="msg_reset_sent">Falls ein Konto für %1$s existiert, wurde ein Link gesendet.</string>
+    <string name="msg_reset_failed">E-Mail zum Zurücksetzen konnte nicht gesendet werden.</string>
+    <string name="msg_sign_in_to_sync">Melde dich an, um dein Buch verschlüsselt in der Cloud zu sichern.</string>
+    <string name="msg_synced_to_cloud">%1$d Schuld(en) in Cloud synchronisiert</string>
+    <string name="msg_cloud_sync_failed">Cloud-Sync fehlgeschlagen</string>
+    <string name="msg_no_cloud_backup">Noch kein Cloud-Backup für dieses Konto gefunden.</string>
+    <string name="msg_restored_from_cloud">%1$d Schuld(en) aus Cloud wiederhergestellt</string>
+    <string name="msg_cloud_restore_failed">Cloud-Backup konnte nicht wiederhergestellt werden</string>
+    <string name="msg_cloud_account_deleted">Cloud-Konto &amp; Daten gelöscht. Lokale Daten behalten.</string>
+    <string name="msg_verification_failed">Bestätigung fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="msg_unlock_pro_ai">Schalte DebtThaw Pro für den KI-Strategen frei</string>
+    <string name="msg_generate_plan_failed">Plan konnte nicht erstellt werden</string>
+    <string name="share_pdf_title">Tilgungsplan-PDF teilen</string>
+    <string name="share_csv_title">Tilgungsplan-CSV teilen</string>
+    <string name="share_vault_title">Verschlüsselten Tresor speichern</string>
+    <string name="msg_exported_pdf">Druckbares PDF exportiert</string>
+    <string name="msg_exported_csv">CSV-Tabelle exportiert</string>
+</resources>

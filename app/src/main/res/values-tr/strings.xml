@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DebtThaw</string>
+    <string name="widget_name">DebtThaw Borçsuz Tarih Ufku</string>
+    <string name="widget_description">Borçsuz kalacağınız tarihi ve ödenen anaparayı çevrimdışı takip edin.</string>
+    <string name="shortcut_log_payment_short">Ödeme Ekle</string>
+    <string name="shortcut_log_payment_long">Borç Ödemesi Kaydet</string>
+    <string name="shortcut_sim_short">Ek Ödeme Sim.</string>
+    <string name="shortcut_sim_long">Ek Ödeme Simülatörünü Aç</string>
+    <string name="shortcut_compare_short">Kartopu vs Çığ</string>
+    <string name="shortcut_compare_long">Kartopu ve Çığ Stratejilerini Karşılaştır</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">Defter</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_simulator">Simülasyon</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="cd_add_debt">Borç Ekle</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">ÇEVRİMDIŞI</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="badge_active">AKTİF</string>
+    <string name="badge_free_plan">ÜCRETSİZ PLAN</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_restore">Geri Yükle</string>
+    <string name="action_unlock">Kilidi Aç</string>
+    <string name="action_offline">Çevrimdışı</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">Konut Kredisi</string>
+    <string name="category_auto_loan">Taşıt Kredisi</string>
+    <string name="category_student_loan">Öğrenim Kredisi</string>
+    <string name="category_credit_card">Kredi Kartı</string>
+    <string name="category_personal_loan">İhtiyaç Kredisi</string>
+    <string name="category_medical">Sağlık</string>
+    <string name="category_other">Diğer</string>
+
+    <string name="strategy_snowball">Kartopu</string>
+    <string name="strategy_snowball_desc">Hızlı motivasyon için önce en küçük bakiye</string>
+    <string name="strategy_avalanche">Çığ</string>
+    <string name="strategy_avalanche_desc">Toplam faizi azaltmak için önce en yüksek faiz</string>
+    <string name="strategy_custom">Özel Sıra</string>
+    <string name="strategy_custom_desc">Kişisel öncelik sıranıza göre ödeme</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Buz Açık</string>
+    <string name="theme_dark">Fiyort Koyu</string>
+
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_cycle">aylık</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_cycle">yıllık ($2.08/ay)</string>
+    <string name="plan_yearly_badge" formatted="false">%48 TASARRUF</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_cycle">tek seferlik ödeme</string>
+    <string name="plan_lifetime_badge">EN İYİ DEĞER</string>
+
+    <string name="duration_debt_free">Borçsuz</string>
+    <string name="duration_years_months">%1$dy %2$da</string>
+    <string name="duration_years">%1$dy</string>
+    <string name="duration_months">%1$da</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">İlk Erime</string>
+    <string name="milestone_ten_percent_title" formatted="false">%10 Eridi</string>
+    <string name="milestone_quarter_thaw_title">Çeyrek Zirve</string>
+    <string name="milestone_first_cleared_title">İlk Hesap Sıfırlandı</string>
+    <string name="milestone_halfway_title">Yarı Yol Ufku</string>
+    <string name="milestone_debt_free_title">Buzul Temizlendi</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">Buzul erime ufku illüstrasyonu</string>
+    <string name="cd_payoff_horizon_chart">Temel %1$d ay ile %2$s %3$d ayı karşılaştıran ödeme grafiği</string>
+    <string name="chart_mo_date">Ay %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">Plan: %1$s vs Temel: %2$s</string>
+    <string name="chart_start_balance">Başlangıç: %1$s</string>
+    <string name="chart_drag_to_scrub">İncelemek için sürükle</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">Sadece Min. (%1$s)</string>
+    <string name="chart_legend_shaved">Kısalan</string>
+    <string name="cd_thaw_progress_ring">%1$s anapara ödendi</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">%1$s kaldırılsın mı?</string>
+    <string name="dialog_remove_debt_body">Bu işlem borç hesabını ve ödeme geçmişini yerel defterinizden siler.</string>
+    <string name="ledger_accounts_header">Borç Hesapları (%1$d)</string>
+    <string name="ledger_min_per_month">Min/ay %1$s</string>
+    <string name="onboarding_title" formatted="false">Banka Girişi Yok. %100 Çevrimdışı.</string>
+    <string name="onboarding_body">Bakiyeleriniz bu cihazda kalır. Kartopu ve Çığ stratejilerini karşılaştırıp yıllar kazanın.</string>
+    <string name="action_add_debt">Borç Ekle</string>
+    <string name="action_try_sample">Örnek Dene</string>
+    <string name="ledger_remaining_principal">KALAN ANAPARA</string>
+    <string name="ledger_no_debts_yet">Henüz borç yok</string>
+    <string name="ledger_debt_free_bang">Borçsuz!</string>
+    <string name="metric_debt_free">Borçsuz Tarih</string>
+    <string name="metric_interest_saved">Faiz Tasarrufu</string>
+    <string name="cd_unlocked">Açıldı</string>
+    <string name="cd_empty_ledger_horizon">Boş borç defteri ufku</string>
+    <string name="empty_ledger_title">Çevrimdışı Borç Defterinizi Başlatın</string>
+    <string name="empty_ledger_body">Kredi kartı, taşıt, öğrenim veya konut kredisi ekleyin — banka bağlantısı gerekmez.</string>
+    <string name="action_add_first_debt">İlk Borcu Ekle</string>
+    <string name="action_load_sample">Örnek Yükle</string>
+    <string name="ledger_category_apr">%1$s  •  Faiz %2$s</string>
+    <string name="ledger_min_payment_short">Min %1$s/ay</string>
+    <string name="status_paid_off">Ödendi</string>
+    <string name="action_log_payment">Ödeme Kaydet</string>
+    <string name="cd_move_priority_up">Önceliği yükselt</string>
+    <string name="cd_move_priority_down">Önceliği düşür</string>
+    <string name="cd_edit_debt">%1$s düzenle</string>
+    <string name="cd_delete_debt">%1$s sil</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">Ödeme Tablosu</string>
+    <string name="plan_total_months">Toplam %1$d ay</string>
+    <string name="plan_empty_schedule_hint">Kuruş hassasiyetinde ödeme planı için Defter sekmesinden bir borç ekleyin.</string>
+    <string name="plan_schedule_truncated">Toplam %2$d ayın ilk %1$d ayı gösteriliyor. Tamamı için PDF veya CSV dışa aktarın.</string>
+    <string name="plan_comparison_title">Kartopu vs. Çığ</string>
+    <string name="plan_snowball_subtitle">En küçük bakiye</string>
+    <string name="plan_avalanche_subtitle">En yüksek faiz</string>
+    <string name="plan_avalanche_saves_more">Çığ stratejisi, Kartopu\'na göre %1$s daha fazla faiz tasarrufu sağlar.</string>
+    <string name="plan_snowball_saves_more">Bu portföyde Kartopu, Çığ\'a göre %1$s daha fazla faiz tasarrufu sağlar.</string>
+    <string name="plan_strategies_identical">Mevcut borçlarınızda her iki strateji de aynı toplam faizi üretir.</string>
+    <string name="plan_interest_amount">Faiz %1$s</string>
+    <string name="action_export_pdf">PDF Tablo</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">Bakiye %1$s</string>
+    <string name="plan_row_principal">Anapara %1$s</string>
+    <string name="plan_row_interest">Faiz %1$s</string>
+    <string name="plan_row_paid_off">Kapandı: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro Hızlandırıcı</string>
+    <string name="sim_pro_banner_body">Ek Ödeme Kaydırıcısı, Toplu Ara Ödemeler, İki Haftalık Hızlandırıcı, Yapılandırma Başabaş Analizi, PDF/CSV ve Yapay Zeka Stratejisti\'nin kilidini açın.</string>
+    <string name="action_compare_plans_unlock">Planları Karşılaştır</string>
+    <string name="sim_extra_monthly_title">Aylık Ek Ödeme</string>
+    <string name="sim_extra_monthly_value">+%1$s/ay</string>
+    <string name="sim_metric_shaved">Kısalan</string>
+    <string name="sim_metric_saved">Tasarruf</string>
+    <string name="sim_biweekly_title">İki Haftalık Konut ve Taşıt Hızlandırıcısı</string>
+    <string name="sim_biweekly_subtitle">Yılda 26 yarım taksit simüle eder (yıllık +1 tam ek taksit).</string>
+    <string name="sim_windfalls_header">Toplu Ara Ödemeler (%1$d)</string>
+    <string name="action_add_windfall">Ara Ödeme Ekle</string>
+    <string name="sim_windfall_row_subtitle">Ay %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">Ara ödemeyi kaldır</string>
+    <string name="sim_ai_title">AI Borç Özgürlüğü Stratejisti</string>
+    <string name="sim_ai_generate">Strateji Planı Oluştur</string>
+    <string name="sim_ai_unlock">AI Stratejistini Aç (Pro)</string>
+    <string name="sim_ai_next_step">Sonraki Adım: %1$s</string>
+    <string name="sim_refinance_title">Yapılandırma ve Borç Transferi Başabaş Noktası</string>
+    <string name="sim_refinance_unlock">Özelleştirmek için Pro\'yu Aç</string>
+    <string name="sim_breakeven_months">%1$d ay</string>
+    <string name="sim_no_breakeven">Başabaş yok</string>
+    <string name="sim_metric_monthly_delta">Aylık Fark</string>
+    <string name="sim_metric_breakeven">Başabaş</string>
+    <string name="sim_metric_net_lifetime">Net Tasarruf</string>
+    <string name="label_balance_dollars">Bakiye ($)</string>
+    <string name="label_new_apr_percent" formatted="false">Yeni Faiz %</string>
+    <string name="label_fees_dollars">Masraf ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">Hesap Oluştur</string>
+    <string name="auth_title_sign_in">Giriş Yap</string>
+    <string name="auth_error_forgot_email_required">Şifrenizi sıfırlamak için önce yukarıya e-posta adresinizi girin.</string>
+    <string name="action_continue_without_account">Hesapsız Devam Et (Çevrimdışı)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw Bulut Eşitleme</string>
+    <string name="auth_hero_title">İsteğe Bağlı Şifreli Bulut Eşitleme</string>
+    <string name="auth_hero_body" formatted="false">Borç defterinizi cihazlar arasında yedekleyin. DebtThaw banka girişi olmadan her zaman %100 çevrimdışı çalışır.</string>
+    <string name="action_continue_with_google">Google ile Devam Et</string>
+    <string name="auth_divider_or_email">VEYA E-POSTA İLE</string>
+    <string name="label_name_optional">Ad (isteğe bağlı)</string>
+    <string name="label_email_address">E-posta Adresi</string>
+    <string name="label_password_min6">Şifre (en az 6 karakter)</string>
+    <string name="label_password">Şifre</string>
+    <string name="cd_hide_password">Şifreyi gizle</string>
+    <string name="cd_show_password">Şifreyi göster</string>
+    <string name="action_create_cloud_account">Bulut Hesabı Oluştur</string>
+    <string name="action_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="action_forgot_password">Şifremi Unuttum?</string>
+    <string name="auth_foss_title" formatted="false">%100 Çevrimdışı Sürüm</string>
+    <string name="auth_foss_body">Bu açık kaynaklı sürüm her şeyi yalnızca cihazınızda saklar. Defterinizi güvenle taşımak için Ayarlar\'daki AES-256-GCM Şifreli Yerel Yedeklemeleri kullanın.</string>
+    <string name="action_return_offline_ledger">Çevrimdışı Deftere Dön</string>
+    <string name="auth_err_invalid_email">Geçerli bir e-posta adresi girin.</string>
+    <string name="auth_err_empty_password">Şifrenizi girin.</string>
+    <string name="auth_err_short_password">Şifre en az 6 karakter olmalıdır.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw Planı</string>
+    <string name="cta_pro_active">Pro Aktif — %1$s Seçili</string>
+    <string name="cta_upgrade_live">Pro\'ya Yükselt (%1$s)</string>
+    <string name="cta_unlock_pro">DebtThaw Pro\'yu Aç (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro Ufku</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw Ücretsiz</string>
+    <string name="plan_hero_pro_body">Tüm hızlandırma simülatörleri, ara ödemeler, yapılandırma analizi, şifreli yedekler ve PDF/CSV dışa aktarma açık (%1$s).</string>
+    <string name="plan_hero_free_body">Temel Kartopu ve Çığ takibi sonsuza dek ücretsizdir. Ek ödeme simülasyonu ve şifreli dışa aktarma için yükseltin.</string>
+    <string name="subscription_choose_plan">Planınızı Seçin</string>
+    <string name="subscription_free_vs_pro">Ücretsiz vs. Pro</string>
+    <string name="label_free">Ücretsiz</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">Ücretsiz planda var</string>
+    <string name="cd_not_in_free">Ücretsiz planda yok</string>
+    <string name="cd_included_pro">Pro planda var</string>
+    <string name="sub_feat_unlimited_debts">Sınırsız Borç Hesabı (Banka Girişi Yok)</string>
+    <string name="sub_feat_snowball_avalanche">Kartopu vs. Çığ ve Ödeme Grafiği</string>
+    <string name="sub_feat_payment_logs">Ödeme Kayıtları, Hedefler ve Glance Widget</string>
+    <string name="sub_feat_extra_slider">Ek Ödeme Kaydırıcısı ve Ara Ödemeler</string>
+    <string name="sub_feat_biweekly">İki Haftalık Konut ve Taşıt Hızlandırıcısı</string>
+    <string name="sub_feat_refinance">Yapılandırma ve Transfer Başabaş Analizi</string>
+    <string name="sub_feat_custom_exports">Özel Sıralama, PDF ve CSV Dışa Aktarma</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM Kasa ve AI Borç Stratejisti</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="action_manage_in_play">Play\'de Yönet</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Uygulama Dilini Seçin</string>
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_signed_in_account_fallback">oturum açık hesap</string>
+    <string name="dialog_clear_cache_title">Dışa Aktarma Önbelleği Temizlensin mi?</string>
+    <string name="dialog_clear_cache_body">Uygulama önbelleğindeki geçici PDF, CSV ve kasa dosyalarını siler. Borç defteriniz korunur.</string>
+    <string name="action_clear_cache">Önbelleği Temizle</string>
+    <string name="dialog_clear_local_title">Tüm Yerel Borçlar Silinsin mi?</string>
+    <string name="dialog_clear_local_body">Bu cihazda depolanan tüm borçları, ödeme kayıtlarını ve ara ödemeleri kalıcı olarak siler.</string>
+    <string name="action_erase_local_data">Yerel Verileri Sil</string>
+    <string name="settings_data_privacy_title">Veri ve Gizlilik</string>
+    <string name="settings_vault_subtitle">AES-256-GCM Şifreli Yerel Yedek (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">Kasa Parolası (en az 6 karakter)</string>
+    <string name="label_paste_backup_envelope">Geri yüklemek için DT1:... yedeğini yapıştırın</string>
+    <string name="action_encrypt_export">Şifrele ve Aktar</string>
+    <string name="action_unlock_pro">Pro\'yu Aç</string>
+    <string name="action_erase_local">Yereli Sil</string>
+    <string name="settings_err_no_store">Bu cihazda mağaza uygulaması yok.</string>
+    <string name="settings_share_text">Banka girişi olmayan çevrimdışı Kartopu ve Çığ hesaplayıcı DebtThaw ile borçsuz tarihinizi gizlilik içinde planlayın: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — Çevrimdışı Borç Ödeme Planlayıcı</string>
+    <string name="settings_share_chooser">DebtThaw\'ı Paylaş</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) Geri Bildirim</string>
+    <string name="settings_err_no_email">E-posta uygulaması bulunamadı. GitHub Issues üzerinden ulaşın.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">%100 Çevrimdışı Yerel Depolama</string>
+    <string name="settings_foss_offline_body">Bu açık kaynaklı sürüm ağ izni olmadan tamamen çevrimdışı çalışır. Verilerinizi cihazlar arasında taşımak için aşağıdaki şifreli kasayı kullanın.</string>
+    <string name="settings_account_cloud_title">Hesap ve Bulut Eşitleme</string>
+    <string name="settings_account_cloud_body" formatted="false">İsteğe bağlı şifreli bulut yedekleme, borçlarınızı cihazlar arasında eşitler. Defteriniz her zaman %100 çevrimdışı çalışır.</string>
+    <string name="action_sign_in_create">Giriş Yap / Hesap Oluştur</string>
+    <string name="action_sync_now">Şimdi Eşitle</string>
+    <string name="action_log_out">Çıkış Yap</string>
+    <string name="action_delete_account">Hesabı Sil</string>
+    <string name="sync_status_syncing">Defter eşitleniyor…</string>
+    <string name="sync_status_last_synced">Son eşitleme %1$s (%2$d borç)</string>
+    <string name="sync_status_ready">Yalıtılmış bulut kasasına eşitlemeye hazır</string>
+    <string name="settings_free_plan_title">DebtThaw Ücretsiz Plan</string>
+    <string name="settings_pro_plan_desc">Tüm simülatörler, yapılandırma hesabı, PDF/CSV ve şifreli kasa aktif.</string>
+    <string name="settings_free_plan_desc">Ek ödeme simülatörü, ara ödemeler ve şifreli aktarım için yükseltin.</string>
+    <string name="action_manage_plan_features">Planı ve Özellikleri Yönet</string>
+    <string name="settings_preferences_title">Uygulama Tercihleri</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_strategy_label">Varsayılan Ödeme Stratejisi</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">Nordic Ledger paletini korumak için varsayılan olarak kapalı.</string>
+    <string name="settings_haptics_title">Dokunsal Grafik Titreşimi</string>
+    <string name="settings_haptics_subtitle">Ödeme ufku grafiğinde gezinirken hafif dokunsal geri bildirim.</string>
+    <string name="settings_about_title">Hakkında ve Büyüme</string>
+    <string name="action_rate">Puan Ver</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_send_feedback">Görüş Bildir</string>
+    <string name="action_licenses">Lisanslar</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">Banka girişi yok, reklam yok, telemetri yok. Apache-2.0 ile açık kaynak.</string>
+    <string name="settings_dev_preview_title">Geliştirici ve Plan Önizlemesi</string>
+    <string name="cd_collapse">Daralt</string>
+    <string name="cd_expand">Genişlet</string>
+    <string name="settings_pro_preview_active">Pro Önizleme Aktif</string>
+    <string name="settings_free_tier_active">Ücretsiz Plan Aktif</string>
+    <string name="settings_dev_preview_subtitle">QA doğrulaması için yerel olarak Ücretsiz ve Pro katmanları arasında geçin.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">Borç Hesabı Ekle</string>
+    <string name="sheet_edit_debt_title">Borç Hesabını Düzenle</string>
+    <string name="action_save_debt">Borcu Kaydet</string>
+    <string name="label_account_name_hint">Hesap Adı (örn. Visa Platinum)</string>
+    <string name="label_current_balance_dollars">Güncel Bakiye ($)</string>
+    <string name="label_apr_percent" formatted="false">Yıllık Faiz (%)</string>
+    <string name="label_min_payment_dollars">Asgari Ödeme ($)</string>
+    <string name="err_debt_name">Bir hesap adı girin.</string>
+    <string name="err_debt_balance">Geçerli bir pozitif bakiye girin.</string>
+    <string name="err_debt_apr" formatted="false">%0 ile %100 arasında bir faiz oranı girin.</string>
+    <string name="err_debt_min_payment">Geçerli bir aylık asgari ödeme girin.</string>
+    <string name="sheet_log_payment_title">Ödeme Kaydet — %1$s</string>
+    <string name="sheet_current_balance_value">Güncel Bakiye: %1$s</string>
+    <string name="label_payment_amount_dollars">Ödeme Tutarı ($)</string>
+    <string name="label_mark_extra_principal">Ek Anapara Ödemesi Olarak İşaretle</string>
+    <string name="label_note_optional">Not (isteğe bağlı)</string>
+    <string name="err_payment_amount">Geçerli bir pozitif ödeme tutarı girin.</string>
+    <string name="default_windfall_label">Vergi İadesi</string>
+    <string name="err_windfall_label">Bu ara ödeme için bir etiket girin.</string>
+    <string name="err_windfall_amount">Geçerli bir pozitif tutar girin.</string>
+    <string name="err_windfall_month">1 ile 360 arasında bir hedef ay girin.</string>
+    <string name="sheet_add_windfall_title">Toplu Ara Ödeme Planla</string>
+    <string name="label_windfall_hint">Etiket (örn. Prim, İade)</string>
+    <string name="label_amount_dollars">Tutar ($)</string>
+    <string name="label_in_month_num">Hedef Ay #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Bulut Eşitlemeden Çıkış Yapılsın mı?</string>
+    <string name="dialog_logout_body">Borçlarınız, ödeme geçmişiniz ve yerel yedekleriniz bu cihazda güvende kalır. Tekrar giriş yapana kadar eşitleme duraklatılır.</string>
+    <string name="dialog_delete_step1_title">Bulut Hesabı Silinsin mi?</string>
+    <string name="dialog_delete_step1_body">Bu işlem DebtThaw bulut hesabınızı (%1$s) kalıcı olarak siler ve yalıtılmış veritabanımızdaki tüm eşitlenmiş yedekleri kaldırır.</string>
+    <string name="dialog_delete_step1_local_note">Yerel verileri ayrıca silmediğiniz sürece cihazınızdaki defteriniz korunur.</string>
+    <string name="action_keep_account">Hesabı Koru</string>
+    <string name="dialog_delete_step2_title">Kalıcı Silmeyi Onayla</string>
+    <string name="dialog_delete_step2_body">Bu işlem geri alınamaz. Bulut hesabınızı kalıcı olarak silmek için aşağıya DELETE yazın.</string>
+    <string name="label_type_delete">DELETE yazın</string>
+    <string name="action_deleting">Siliniyor…</string>
+    <string name="action_delete_forever">Kalıcı Olarak Sil</string>
+    <string name="dialog_reauth_title">Girişinizi Doğrulayın</string>
+    <string name="label_current_password">Mevcut Şifre</string>
+    <string name="action_verifying">Doğrulanıyor…</string>
+    <string name="action_verify_google">Google ile Doğrula</string>
+    <string name="action_verify_delete">Doğrula ve Sil</string>
+    <string name="legal_privacy_policy">Gizlilik Politikası</string>
+    <string name="legal_terms_of_service">Hizmet Koşulları</string>
+    <string name="legal_open_source_licenses">Açık Kaynak Lisansları</string>
+
+    <string name="privacy_h1">1. Önce Çevrimdışı ve Sıfır Banka Girişi</string>
+    <string name="privacy_b1">DebtThaw asla banka şifreleri, hesap numaraları veya üçüncü taraf aracı girişleri istemez. Tüm borçlar, ödemeler ve ara ödemeler cihazınızda yerel SQLite veritabanında tutulur.</string>
+    <string name="privacy_h2">2. Sıfır Reklam ve Sıfır İzleyici</string>
+    <string name="privacy_b2">DebtThaw hiçbir reklam SDK\'sı, davranış analitiği veya telemetri içermez. FOSS sürümünde ağ izni yoktur.</string>
+    <string name="privacy_h3">3. İsteğe Bağlı Bulut Eşitleme (Yalnızca Google Play)</string>
+    <string name="privacy_b3">Google Play sürümünde Google veya E-posta ile giriş yaparsanız hesabınız DebtThaw\'a özel kimlik doğrulama alanına izole edilir ve şifreli anlık görüntüler Firestore\'da yalnızca sizin kullanıcı kimliğiniz altında saklanır.</string>
+    <string name="privacy_h4">4. Hesap ve Veri Silme</string>
+    <string name="privacy_b4">İstediğiniz zaman çıkış yapabilir (yerel verileri koruyarak) veya Ayarlar -&gt; Hesap -&gt; Hesabı Sil üzerinden bulut hesabınızı ve tüm eşitlenen kayıtları kalıcı olarak silebilirsiniz.</string>
+
+    <string name="terms_h1">1. Eğitim ve Planlama Amacı</string>
+    <string name="terms_b1">DebtThaw yalnızca kişisel planlama için matematiksel ödeme tabloları, kartopu/çığ karşılaştırmaları ve yapılandırma tahminleri sunar. Finansal, vergi veya hukuki tavsiye değildir.</string>
+    <string name="terms_h2">2. Kullanıcı Sorumluluğu</string>
+    <string name="terms_b2">Toplu ödeme veya yapılandırma yapmadan önce kesin kapama tutarlarını, faiz oranlarını ve erken ödeme koşullarını doğrudan alacaklılarınızla doğrulayın.</string>
+    <string name="terms_h3">3. Abonelikler ve Faturalandırma</string>
+    <string name="terms_b3">İsteğe bağlı DebtThaw Pro özellikleri Google Play üzerinden aylık, yıllık veya ömür boyu planlarla sunulur. Google Play Abonelikler bölümünden istediğiniz zaman geri yükleyebilir veya iptal edebilirsiniz.</string>
+    <string name="terms_h4">4. Açık Kaynak Lisansı</string>
+    <string name="terms_b4">DebtThaw, Apache License Version 2.0 altında lisanslanmış açık kaynaklı bir yazılımdır.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore ve Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin ve kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans ve JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (yerel olarak paketlenmiştir)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">Borç ekle</string>
+    <string name="widget_debt_free_line">Borçsuz: %1$s</string>
+    <string name="widget_thawed_line">%%%1$d Anapara Ödendi  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — Ödeme Tablosu</string>
+    <string name="pdf_summary">Strateji: %1$s  |  Borçsuz: %2$s  |  Toplam Faiz: %3$s</string>
+    <string name="pdf_col_mo">Ay</string>
+    <string name="pdf_col_date">Tarih</string>
+    <string name="pdf_col_payment">Ödeme</string>
+    <string name="pdf_col_principal">Anapara</string>
+    <string name="pdf_col_interest">Faiz</string>
+    <string name="pdf_col_remaining">Kalan</string>
+    <string name="pdf_footer">Sayfa %1$d / %2$d — Çevrimdışı Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s kaydedildi</string>
+    <string name="msg_debt_removed">Borç kaldırıldı</string>
+    <string name="msg_logged_payment">%1$s ödeme kaydedildi</string>
+    <string name="msg_loaded_sample">3 örnek borç çevrimdışı yüklendi</string>
+    <string name="msg_added_windfall">%1$s ara ödemesi eklendi</string>
+    <string name="msg_export_failed">Dışa aktarma başarısız: %1$s</string>
+    <string name="msg_signed_out">Çıkış yapıldı. Yerel borçlar bu cihazda güvende kalır.</string>
+    <string name="msg_backup_ready">AES-256-GCM şifreli yedek hazır</string>
+    <string name="msg_backup_failed">Yedek şifreleme başarısız</string>
+    <string name="msg_restored_debts">%1$d borç hesabı geri yüklendi</string>
+    <string name="msg_restore_failed">Geri yükleme başarısız: yanlış parola veya geçersiz kasa</string>
+    <string name="msg_pro_activated">DebtThaw Pro etkinleştirildi</string>
+    <string name="msg_switched_free">Ücretsiz plana geçildi</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) açıldı</string>
+    <string name="msg_checkout_failed">Ödeme başlatılamadı</string>
+    <string name="msg_pro_restored">Pro yetkisi geri yüklendi</string>
+    <string name="msg_no_pro_purchase">Aktif Pro satın alımı bulunamadı</string>
+    <string name="msg_cleared_cache">Geçici dışa aktarma önbelleği temizlendi</string>
+    <string name="msg_clear_cache_failed">Dışa aktarma önbelleği temizlenemedi</string>
+    <string name="msg_cleared_local_data">Tüm yerel borç hesapları silindi</string>
+    <string name="msg_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="msg_sign_in_failed">Şu anda giriş yapılamıyor.</string>
+    <string name="msg_reset_sent">%1$s için bir hesap varsa sıfırlama bağlantısı gönderildi.</string>
+    <string name="msg_reset_failed">Şifre sıfırlama e-postası gönderilemedi.</string>
+    <string name="msg_sign_in_to_sync">Şifreli defterinizi buluta eşitlemek için giriş yapın.</string>
+    <string name="msg_synced_to_cloud">%1$d borç buluta eşitlendi</string>
+    <string name="msg_cloud_sync_failed">Bulut eşitleme başarısız</string>
+    <string name="msg_no_cloud_backup">Bu hesap için henüz bulut yedeği bulunamadı.</string>
+    <string name="msg_restored_from_cloud">Buluttan %1$d borç geri yüklendi</string>
+    <string name="msg_cloud_restore_failed">Bulut yedeği geri yüklenemedi</string>
+    <string name="msg_cloud_account_deleted">Bulut hesabı ve eşitlenen veriler silindi. Yerel veriler korundu.</string>
+    <string name="msg_verification_failed">Doğrulama başarısız. Lütfen tekrar deneyin.</string>
+    <string name="msg_unlock_pro_ai">AI Stratejistini çalıştırmak için DebtThaw Pro\'yu açın</string>
+    <string name="msg_generate_plan_failed">Plan oluşturulamadı</string>
+    <string name="share_pdf_title">Ödeme Tablosu PDF Paylaş</string>
+    <string name="share_csv_title">Ödeme Tablosu CSV Paylaş</string>
+    <string name="share_vault_title">Şifreli Kasayı Kaydet</string>
+    <string name="msg_exported_pdf">Yazdırılabilir PDF dışa aktarıldı</string>
+    <string name="msg_exported_csv">CSV Tablosu dışa aktarıldı</string>
+</resources>

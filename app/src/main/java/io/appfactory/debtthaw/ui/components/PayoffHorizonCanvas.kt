@@ -36,11 +36,15 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.PayoffSchedule
 import io.appfactory.debtthaw.ui.theme.TabularCaptionStyle
@@ -88,6 +92,15 @@ fun PayoffHorizonCanvas(
             gridColor = gridColor,
         )
 
+    val acceleratedStrategyLabel = stringResource(accelerated.strategy.labelRes)
+    val chartContentDesc =
+        stringResource(
+            R.string.cd_payoff_horizon_chart,
+            baseline.monthsToPayoff,
+            acceleratedStrategyLabel,
+            accelerated.monthsToPayoff,
+        )
+
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         shape = MaterialTheme.shapes.medium,
@@ -95,16 +108,12 @@ fun PayoffHorizonCanvas(
         modifier
             .fillMaxWidth()
             .testTag("payoff_horizon_chart")
-            .semantics {
-                contentDescription =
-                    "Payoff Horizon Chart comparing baseline ${baseline.monthsToPayoff} months " +
-                    "versus ${accelerated.strategy.displayName} ${accelerated.monthsToPayoff} months"
-            },
+            .semantics { contentDescription = chartContentDesc },
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             ChartLegendRow(
                 baselineMonths = baseline.monthsToPayoff,
-                acceleratedName = accelerated.strategy.displayName,
+                acceleratedName = acceleratedStrategyLabel,
                 acceleratedMonths = accelerated.monthsToPayoff,
                 baselineColor = baselineColor,
                 tealColor = tealColor,
@@ -130,6 +139,7 @@ private fun DualCurvePlot(spec: ChartRenderSpec, hapticsEnabled: Boolean, onScru
     val latestScrub by rememberUpdatedState(spec.scrubMonth)
     val latestOnScrub by rememberUpdatedState(onScrubChange)
     val latestHapticsEnabled by rememberUpdatedState(hapticsEnabled)
+    val isRtl by rememberUpdatedState(LocalLayoutDirection.current == LayoutDirection.Rtl)
     val haptics = LocalHapticFeedback.current
 
     Canvas(
@@ -139,7 +149,8 @@ private fun DualCurvePlot(spec: ChartRenderSpec, hapticsEnabled: Boolean, onScru
             .height(180.dp)
             .pointerInput(Unit) {
                 detectTapGestures { offset ->
-                    val ratio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val rawRatio = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val ratio = if (isRtl) 1f - rawRatio else rawRatio
                     val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
                     latestOnScrub(month)
                     if (latestHapticsEnabled) {
@@ -148,7 +159,8 @@ private fun DualCurvePlot(spec: ChartRenderSpec, hapticsEnabled: Boolean, onScru
                 }
             }.pointerInput(Unit) {
                 detectHorizontalDragGestures { change, _ ->
-                    val ratio = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val rawRatio = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
+                    val ratio = if (isRtl) 1f - rawRatio else rawRatio
                     val month = (ratio * latestMaxMonths).roundToInt().coerceIn(1, latestMaxMonths)
                     if (month != latestScrub) {
                         latestOnScrub(month)
@@ -168,13 +180,17 @@ private fun DrawScope.drawPayoffCurves(spec: ChartRenderSpec) {
     val padY = 10.dp.toPx()
     val chartW = (size.width - padX * 2f).coerceAtLeast(1f)
     val chartH = (size.height - padY * 2f).coerceAtLeast(1f)
+    val isRtl = layoutDirection == LayoutDirection.Rtl
 
     for (step in 0..4) {
         val y = padY + (chartH * step / 4f)
         drawLine(spec.gridColor, Offset(padX, y), Offset(padX + chartW, y), strokeWidth = 1.dp.toPx())
     }
 
-    val xFor: (Int) -> Float = { m -> padX + (m.toFloat() / spec.maxMonths.toFloat()) * chartW }
+    val xFor: (Int) -> Float = { m ->
+        val progress = m.toFloat() / spec.maxMonths.toFloat()
+        if (isRtl) padX + (1f - progress) * chartW else padX + progress * chartW
+    }
     val yFor: (Long) -> Float = { cents ->
         val frac = (cents.toDouble() / spec.maxBalance.toDouble()).toFloat().coerceIn(0f, 1f)
         padY + chartH * (1f - frac)
@@ -223,7 +239,12 @@ private fun DrawScope.drawCurvePaths(basePts: List<Offset>, accelPts: List<Offse
             accelPts.reversed().forEach { lineTo(it.x, it.y) }
             close()
         }
-    val gradient = listOf(spec.tealColor.copy(alpha = 0.20f), spec.amberColor.copy(alpha = 0.28f))
+    val gradient =
+        if (layoutDirection == LayoutDirection.Rtl) {
+            listOf(spec.amberColor.copy(alpha = 0.28f), spec.tealColor.copy(alpha = 0.20f))
+        } else {
+            listOf(spec.tealColor.copy(alpha = 0.20f), spec.amberColor.copy(alpha = 0.28f))
+        }
     drawPath(path = fillPath, brush = Brush.horizontalGradient(gradient))
 
     val basePath =
@@ -260,7 +281,7 @@ private fun ChartFooterReadout(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Mo $scrubMonth (${CurrencyFormat.formatYearMonth(date)})",
+                text = stringResource(R.string.chart_mo_date, scrubMonth, CurrencyFormat.formatYearMonth(date)),
                 style = TabularCaptionStyle,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -268,8 +289,11 @@ private fun ChartFooterReadout(
             )
             Text(
                 text =
-                "Plan: ${CurrencyFormat.formatCompactCents(accelRow?.remainingBalanceCents ?: 0L)} vs " +
-                    "Base: ${CurrencyFormat.formatCompactCents(baseRow?.remainingBalanceCents ?: 0L)}",
+                stringResource(
+                    R.string.chart_plan_vs_base,
+                    CurrencyFormat.formatCompactCents(accelRow?.remainingBalanceCents ?: 0L),
+                    CurrencyFormat.formatCompactCents(baseRow?.remainingBalanceCents ?: 0L),
+                ),
                 style = TabularCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
@@ -282,14 +306,14 @@ private fun ChartFooterReadout(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Start: ${CurrencyFormat.formatCompactCents(maxBalance)}",
+                text = stringResource(R.string.chart_start_balance, CurrencyFormat.formatCompactCents(maxBalance)),
                 style = TabularCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Drag to scrub horizon",
+                text = stringResource(R.string.chart_drag_to_scrub),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -321,9 +345,31 @@ private fun ChartLegendRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        LegendDotLabel(tealColor, "$acceleratedName (${CurrencyFormat.formatMonthsDuration(acceleratedMonths)})")
-        LegendDotLabel(baselineColor, "Min-Only (${CurrencyFormat.formatMonthsDuration(baselineMonths)})")
-        LegendDotLabel(amberColor, "Shaved")
+        LegendDotLabel(
+            tealColor,
+            stringResource(
+                R.string.chart_legend_accelerated,
+                acceleratedName,
+                localizedMonthsDuration(acceleratedMonths),
+            ),
+        )
+        LegendDotLabel(
+            baselineColor,
+            stringResource(R.string.chart_legend_baseline, localizedMonthsDuration(baselineMonths)),
+        )
+        LegendDotLabel(amberColor, stringResource(R.string.chart_legend_shaved))
+    }
+}
+
+@Composable
+fun localizedMonthsDuration(months: Int): String {
+    if (months <= 0) return stringResource(R.string.duration_debt_free)
+    val years = months / 12
+    val remMonths = months % 12
+    return when {
+        years > 0 && remMonths > 0 -> stringResource(R.string.duration_years_months, years, remMonths)
+        years > 0 -> stringResource(R.string.duration_years, years)
+        else -> stringResource(R.string.duration_months, remMonths)
     }
 }
 
@@ -357,11 +403,12 @@ fun ThawProgressRing(
     val activeColor = MaterialTheme.colorScheme.primary
     val accentColor = MaterialTheme.colorScheme.secondary
 
+    val ringDesc = stringResource(R.string.cd_thaw_progress_ring, label)
     Box(
         modifier =
         modifier
             .size(sizeDp.dp)
-            .semantics { contentDescription = "$label principal thawed" },
+            .semantics { contentDescription = ringDesc },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.size(sizeDp.dp)) {

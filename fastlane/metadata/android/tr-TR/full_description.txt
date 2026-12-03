@@ -1,0 +1,20 @@
+Çevrimdışı borç ödeme planlayıcısı DebtThaw ile finansal özgürlüğünüzün kontrolünü elinize alın. Bulut izleyicilere ve zorunlu banka girişlerine veda edin — DebtThaw tamamen cihazınızda, sıfır reklam ve tam gizlilikle çalışır.
+
+Kredi kartları, öğrenim, taşıt veya konut kredilerini yönetirken DebtThaw borçsuz yaşama giden yolunuzu hızlandırmak için hassas araçlar sunar.
+
+### Temel Özellikler (Ücretsiz Plan - %100 Çevrimdışı & Reklamsız)
+- **Banka Girişi Gerekmez**: Borçlarınızı manuel girin ve finansal verilerinizi yalnızca telefonunuzda tutun.
+- **Kartopu ve Çığ Stratejileri**: Önce en küçük bakiyeyi (kartopu) veya en yüksek faiz oranını (çığ) kapatmanın size ne kadar para ve zaman kazandırdığını yan yana karşılaştırın.
+- **Çift Eğrili Ödeme Ufku Grafiği**: Etkileşimli grafikler ve ay ay ödeme tablolarıyla temel planı ve hızlandırılmış planı karşılaştırın.
+- **Ödeme Kayıtları ve İlerleme Halkaları**: Her ek ödemeyi kaydedin, hedefleri tamamlayın ve borcunuzun gerçek zamanlı erimesini izleyin.
+- **Glance Ana Ekran Widget'ı**: Borçsuz kalacağınız hedef tarihi ve ödenen anapara yüzdesini ana ekranda görün.
+
+### DebtThaw Pro Özellikleri
+- **Ek Ödeme ve Toplu Ara Ödeme Simülatörü**: Aylık ek bütçe veya ikramiye gibi toplu ödemelerle senaryoları test edin.
+- **Yapılandırma ve Borç Transferi Analizcisi**: Dosya masraflarını faiz tasarrufuyla kıyaslayın.
+- **Özel Borç Sırası ve İki Haftalık Hızlandırıcı**: Ödeme önceliğinizi özelleştirin veya iki haftada bir taksit simülasyonu yapın.
+- **AES-256-GCM Şifreli Yedekler**: Verilerinizi parolayla koruyun, CSV veya PDF tabloları dışa aktarın.
+- **Yapay Zeka Borç Stratejisti**: Akıllı ödeme dağılımı önerileri alın.
+
+### Gizlilik ve Açık Kaynak Garantisi
+DebtThaw maksimum şeffaflık için üretildi: izleme SDK'sı yok, zorunlu bulut yok ve Apache 2.0 lisansı ile %100 açık kaynak.

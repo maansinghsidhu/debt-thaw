@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DebtThaw</string>
+    <string name="widget_name">DebtThaw Horizon Pelunasan</string>
+    <string name="widget_description">Pantau tanggal bebas utang dan pokok terlunasi secara offline.</string>
+    <string name="shortcut_log_payment_short">Catat Bayar</string>
+    <string name="shortcut_log_payment_long">Catat Pembayaran Utang</string>
+    <string name="shortcut_sim_short">Sim. Bayar Ekstra</string>
+    <string name="shortcut_sim_long">Buka Simulator Pembayaran Ekstra</string>
+    <string name="shortcut_compare_short">Bola vs Longsor</string>
+    <string name="shortcut_compare_long">Bandingkan Snowball vs Avalanche</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">Catatan</string>
+    <string name="nav_plan">Rencana</string>
+    <string name="nav_simulator">Simulasi</string>
+    <string name="nav_settings">Setelan</string>
+    <string name="cd_add_debt">Tambah Utang</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_active">AKTIF</string>
+    <string name="badge_free_plan">PAKET GRATIS</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_remove">Hapus</string>
+    <string name="action_restore">Pulihkan</string>
+    <string name="action_unlock">Buka Kunci</string>
+    <string name="action_offline">Offline</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">KPR</string>
+    <string name="category_auto_loan">Kredit Kendaraan</string>
+    <string name="category_student_loan">Pinjaman Pendidikan</string>
+    <string name="category_credit_card">Kartu Kredit</string>
+    <string name="category_personal_loan">Pinjaman Pribadi</string>
+    <string name="category_medical">Medis</string>
+    <string name="category_other">Lainnya</string>
+
+    <string name="strategy_snowball">Snowball</string>
+    <string name="strategy_snowball_desc">Saldo terkecil dulu untuk momentum cepat</string>
+    <string name="strategy_avalanche">Avalanche</string>
+    <string name="strategy_avalanche_desc">Bunga tertinggi dulu untuk hemat total bunga</string>
+    <string name="strategy_custom">Urutan Kustom</string>
+    <string name="strategy_custom_desc">Daftar prioritas yang Anda atur sendiri</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Frost Terang</string>
+    <string name="theme_dark">Fjord Gelap</string>
+
+    <string name="plan_monthly_title">Bulanan</string>
+    <string name="plan_monthly_cycle">per bulan</string>
+    <string name="plan_yearly_title">Tahunan</string>
+    <string name="plan_yearly_cycle">per tahun ($2.08/bln)</string>
+    <string name="plan_yearly_badge" formatted="false">HEMAT 48%</string>
+    <string name="plan_lifetime_title">Seumur Hidup</string>
+    <string name="plan_lifetime_cycle">bayar sekali</string>
+    <string name="plan_lifetime_badge">NILAI TERBAIK</string>
+
+    <string name="duration_debt_free">Bebas Utang</string>
+    <string name="duration_years_months">%1$dt %2$db</string>
+    <string name="duration_years">%1$dt</string>
+    <string name="duration_months">%1$db</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">Pencairan Pertama</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% Lunas</string>
+    <string name="milestone_quarter_thaw_title">Puncak 25%</string>
+    <string name="milestone_first_cleared_title">Akun Pertama Lunas</string>
+    <string name="milestone_halfway_title">Setengah Jalan</string>
+    <string name="milestone_debt_free_title">Bebas Sepenuhnya</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">Ilustrasi horizon pencairan utang</string>
+    <string name="cd_payoff_horizon_chart">Grafik perbandingan dasar %1$d bulan vs %2$s %3$d bulan</string>
+    <string name="chart_mo_date">Bln %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">Rencana: %1$s vs Dasar: %2$s</string>
+    <string name="chart_start_balance">Awal: %1$s</string>
+    <string name="chart_drag_to_scrub">Geser untuk telusuri</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">Min. saja (%1$s)</string>
+    <string name="chart_legend_shaved">Terpangkas</string>
+    <string name="cd_thaw_progress_ring">%1$s pokok terlunasi</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">Hapus %1$s?</string>
+    <string name="dialog_remove_debt_body">Ini menghapus akun utang beserta riwayat pembayarannya dari catatan lokal Anda.</string>
+    <string name="ledger_accounts_header">Akun Utang (%1$d)</string>
+    <string name="ledger_min_per_month">Min/bln %1$s</string>
+    <string name="onboarding_title" formatted="false">Tanpa Login Bank. 100% Offline.</string>
+    <string name="onboarding_body">Saldo Anda tetap di perangkat ini. Bandingkan Snowball vs. Avalanche dan hemat bertahun-tahun.</string>
+    <string name="action_add_debt">Tambah Utang</string>
+    <string name="action_try_sample">Coba Contoh</string>
+    <string name="ledger_remaining_principal">SISA POKOK</string>
+    <string name="ledger_no_debts_yet">Belum ada utang</string>
+    <string name="ledger_debt_free_bang">Bebas Utang!</string>
+    <string name="metric_debt_free">Bebas Utang</string>
+    <string name="metric_interest_saved">Bunga Dihemat</string>
+    <string name="cd_unlocked">Terbuka</string>
+    <string name="cd_empty_ledger_horizon">Horizon catatan kosong</string>
+    <string name="empty_ledger_title">Mulai Catatan Utang Offline Anda</string>
+    <string name="empty_ledger_body">Tambahkan kartu kredit, kredit kendaraan, pendidikan, atau KPR — tanpa menautkan bank.</string>
+    <string name="action_add_first_debt">Tambah Utang Pertama</string>
+    <string name="action_load_sample">Muat Contoh</string>
+    <string name="ledger_category_apr">%1$s  •  Bunga %2$s</string>
+    <string name="ledger_min_payment_short">Min %1$s/bln</string>
+    <string name="status_paid_off">Lunas</string>
+    <string name="action_log_payment">Catat Bayar</string>
+    <string name="cd_move_priority_up">Naikkan prioritas</string>
+    <string name="cd_move_priority_down">Turunkan prioritas</string>
+    <string name="cd_edit_debt">Ubah %1$s</string>
+    <string name="cd_delete_debt">Hapus %1$s</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">Jadwal Amortisasi</string>
+    <string name="plan_total_months">Total %1$d bulan</string>
+    <string name="plan_empty_schedule_hint">Tambahkan utang di tab Catatan untuk membuat jadwal pelunasan presisi.</string>
+    <string name="plan_schedule_truncated">Menampilkan %1$d dari %2$d bulan pertama. Ekspor PDF atau CSV untuk jadwal lengkap.</string>
+    <string name="plan_comparison_title">Snowball vs. Avalanche</string>
+    <string name="plan_snowball_subtitle">Saldo terkecil</string>
+    <string name="plan_avalanche_subtitle">Bunga tertinggi</string>
+    <string name="plan_avalanche_saves_more">Avalanche menghemat bunga %1$s lebih banyak daripada Snowball.</string>
+    <string name="plan_snowball_saves_more">Snowball menghemat bunga %1$s lebih banyak pada portofolio ini.</string>
+    <string name="plan_strategies_identical">Kedua strategi menghasilkan total bunga yang sama pada utang Anda saat ini.</string>
+    <string name="plan_interest_amount">Bunga %1$s</string>
+    <string name="action_export_pdf">Jadwal PDF</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">Saldo %1$s</string>
+    <string name="plan_row_principal">Pokok %1$s</string>
+    <string name="plan_row_interest">Bunga %1$s</string>
+    <string name="plan_row_paid_off">Lunas: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">Akselerator DebtThaw Pro</string>
+    <string name="sim_pro_banner_body">Buka Penggeser Bayar Ekstra, Dana Sekaligus, Akselerator Dwi-Mingguan, Titik Impas Refinancing, Ekspor PDF/CSV &amp; Ahli Strategi AI.</string>
+    <string name="action_compare_plans_unlock">Bandingkan Paket</string>
+    <string name="sim_extra_monthly_title">Pembayaran Ekstra Bulanan</string>
+    <string name="sim_extra_monthly_value">+%1$s/bln</string>
+    <string name="sim_metric_shaved">Terpangkas</string>
+    <string name="sim_metric_saved">Dihemat</string>
+    <string name="sim_biweekly_title">Akselerator KPR &amp; Kredit Dwi-Mingguan</string>
+    <string name="sim_biweekly_subtitle">Simulasi 26 setengah cicilan/tahun (+1 cicilan penuh ekstra per tahun).</string>
+    <string name="sim_windfalls_header">Dana Tambahan Sekaligus (%1$d)</string>
+    <string name="action_add_windfall">Tambah Dana</string>
+    <string name="sim_windfall_row_subtitle">Bulan %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">Hapus dana tambahan</string>
+    <string name="sim_ai_title">Ahli Strategi Bebas Utang AI</string>
+    <string name="sim_ai_generate">Buat Rencana Strategi</string>
+    <string name="sim_ai_unlock">Buka Ahli Strategi AI (Pro)</string>
+    <string name="sim_ai_next_step">Langkah Berikutnya: %1$s</string>
+    <string name="sim_refinance_title">Titik Impas Refinancing &amp; Alih Saldo</string>
+    <string name="sim_refinance_unlock">Buka Pro untuk Ubah</string>
+    <string name="sim_breakeven_months">%1$d bln</string>
+    <string name="sim_no_breakeven">Tidak ada titik impas</string>
+    <string name="sim_metric_monthly_delta">Selisih Bulanan</string>
+    <string name="sim_metric_breakeven">Titik Impas</string>
+    <string name="sim_metric_net_lifetime">Hemat Bersih</string>
+    <string name="label_balance_dollars">Saldo ($)</string>
+    <string name="label_new_apr_percent" formatted="false">Bunga Baru %</string>
+    <string name="label_fees_dollars">Biaya ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">Buat Akun</string>
+    <string name="auth_title_sign_in">Masuk</string>
+    <string name="auth_error_forgot_email_required">Masukkan alamat email Anda di atas terlebih dahulu untuk mereset kata sandi.</string>
+    <string name="action_continue_without_account">Lanjutkan Tanpa Akun (Mode Offline)</string>
+    <string name="cd_glacier_sync_hero">Sinkronisasi Cloud DebtThaw</string>
+    <string name="auth_hero_title">Sinkronisasi Cloud Terenkripsi Opsional</string>
+    <string name="auth_hero_body" formatted="false">Cadangkan catatan utang Anda antar perangkat. DebtThaw selalu berjalan 100% offline tanpa login bank.</string>
+    <string name="action_continue_with_google">Lanjutkan dengan Google</string>
+    <string name="auth_divider_or_email">ATAU DENGAN EMAIL</string>
+    <string name="label_name_optional">Nama (opsional)</string>
+    <string name="label_email_address">Alamat Email</string>
+    <string name="label_password_min6">Kata Sandi (min 6 karakter)</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="cd_hide_password">Sembunyikan sandi</string>
+    <string name="cd_show_password">Tampilkan sandi</string>
+    <string name="action_create_cloud_account">Buat Akun Cloud</string>
+    <string name="action_sign_in_email">Masuk dengan Email</string>
+    <string name="action_forgot_password">Lupa Kata Sandi?</string>
+    <string name="auth_foss_title" formatted="false">Edisi 100% Offline</string>
+    <string name="auth_foss_body">Versi open-source ini menyimpan semuanya di perangkat Anda. Gunakan Cadangan Lokal Terenkripsi AES-256-GCM di Setelan untuk memindahkan data.</string>
+    <string name="action_return_offline_ledger">Kembali ke Catatan Offline</string>
+    <string name="auth_err_invalid_email">Masukkan alamat email yang valid.</string>
+    <string name="auth_err_empty_password">Masukkan kata sandi Anda.</string>
+    <string name="auth_err_short_password">Kata sandi harus minimal 6 karakter.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">Paket DebtThaw</string>
+    <string name="cta_pro_active">Pro Aktif — %1$s Dipilih</string>
+    <string name="cta_upgrade_live">Tingkatkan ke Pro (%1$s)</string>
+    <string name="cta_unlock_pro">Buka DebtThaw Pro (%1$s)</string>
+    <string name="cd_pro_horizon">Horizon DebtThaw Pro</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw Gratis</string>
+    <string name="plan_hero_pro_body">Semua simulator akselerasi, dana tambahan, analisis refinancing, cadangan terenkripsi, dan ekspor PDF/CSV terbuka (%1$s).</string>
+    <string name="plan_hero_free_body">Pelacakan Snowball &amp; Avalanche gratis selamanya. Tingkatkan untuk simulasi bayar ekstra dan ekspor terenkripsi.</string>
+    <string name="subscription_choose_plan">Pilih Paket Anda</string>
+    <string name="subscription_free_vs_pro">Gratis vs. Pro</string>
+    <string name="label_free">Gratis</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">Termasuk di Gratis</string>
+    <string name="cd_not_in_free">Tidak di Gratis</string>
+    <string name="cd_included_pro">Termasuk di Pro</string>
+    <string name="sub_feat_unlimited_debts">Akun Utang Tak Terbatas (Tanpa Login Bank)</string>
+    <string name="sub_feat_snowball_avalanche">Snowball vs. Avalanche &amp; Grafik Horizon</string>
+    <string name="sub_feat_payment_logs">Catatan Bayar, Pencapaian &amp; Widget Glance</string>
+    <string name="sub_feat_extra_slider">Penggeser Bayar Ekstra &amp; Dana Sekaligus</string>
+    <string name="sub_feat_biweekly">Akselerator KPR &amp; Kredit Dwi-Mingguan</string>
+    <string name="sub_feat_refinance">Titik Impas Refinancing &amp; Alih Saldo</string>
+    <string name="sub_feat_custom_exports">Urutan Kustom, Ekspor PDF &amp; CSV</string>
+    <string name="sub_feat_vault_ai">Brankas AES-256-GCM &amp; Ahli Strategi AI</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="action_manage_in_play">Kelola di Play</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa Aplikasi</string>
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_signed_in_account_fallback">akun masuk</string>
+    <string name="dialog_clear_cache_title">Hapus Cache Ekspor?</string>
+    <string name="dialog_clear_cache_body">Menghapus file PDF, CSV, dan brankas sementara dari cache aplikasi. Catatan utang Anda tetap aman.</string>
+    <string name="action_clear_cache">Hapus Cache</string>
+    <string name="dialog_clear_local_title">Hapus Semua Utang Lokal?</string>
+    <string name="dialog_clear_local_body">Menghapus permanen semua utang, riwayat pembayaran, dan dana tambahan di perangkat ini.</string>
+    <string name="action_erase_local_data">Hapus Data Lokal</string>
+    <string name="settings_data_privacy_title">Data &amp; Privasi</string>
+    <string name="settings_vault_subtitle">Cadangan Lokal Terenkripsi AES-256-GCM (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">Frasa Sandi Brankas (min 6 karakter)</string>
+    <string name="label_paste_backup_envelope">Tempel amplop DT1:... untuk memulihkan</string>
+    <string name="action_encrypt_export">Enkripsi &amp; Ekspor</string>
+    <string name="action_unlock_pro">Buka Pro</string>
+    <string name="action_erase_local">Hapus Lokal</string>
+    <string name="settings_err_no_store">Tidak ada aplikasi toko di perangkat ini.</string>
+    <string name="settings_share_text">Rencanakan tanggal bebas utang Anda secara privat dengan DebtThaw — kalkulator pelunasan Snowball &amp; Avalanche offline tanpa login bank: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — Perencana Pelunasan Utang Offline</string>
+    <string name="settings_share_chooser">Bagikan DebtThaw</string>
+    <string name="settings_email_subject">Umpan Balik DebtThaw v%1$s (%2$s)</string>
+    <string name="settings_err_no_email">Aplikasi email tidak ditemukan. Hubungi melalui GitHub Issues.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">Penyimpanan Lokal 100% Offline</string>
+    <string name="settings_foss_offline_body">Edisi open-source ini berjalan sepenuhnya offline tanpa izin jaringan. Gunakan brankas lokal terenkripsi di bawah untuk memindahkan data.</string>
+    <string name="settings_account_cloud_title">Akun &amp; Sinkronisasi Cloud</string>
+    <string name="settings_account_cloud_body" formatted="false">Cadangan cloud terenkripsi opsional menyinkronkan utang Anda antar perangkat. Catatan Anda selalu berjalan 100% offline.</string>
+    <string name="action_sign_in_create">Masuk / Buat Akun</string>
+    <string name="action_sync_now">Sinkronkan</string>
+    <string name="action_log_out">Keluar</string>
+    <string name="action_delete_account">Hapus Akun</string>
+    <string name="sync_status_syncing">Menyinkronkan…</string>
+    <string name="sync_status_last_synced">Terakhir sinkron %1$s (%2$d utang)</string>
+    <string name="sync_status_ready">Siap disinkronkan ke brankas cloud terisolasi</string>
+    <string name="settings_free_plan_title">Paket Gratis DebtThaw</string>
+    <string name="settings_pro_plan_desc">Semua simulator, hitungan refinancing, PDF/CSV &amp; brankas terenkripsi aktif.</string>
+    <string name="settings_free_plan_desc">Tingkatkan untuk simulator bayar ekstra, dana tambahan, dan ekspor terenkripsi.</string>
+    <string name="action_manage_plan_features">Kelola Paket &amp; Fitur</string>
+    <string name="settings_preferences_title">Preferensi Aplikasi</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_strategy_label">Strategi Default</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Nonaktif secara default untuk menjaga palet Nordic Ledger.</string>
+    <string name="settings_haptics_title">Haptik Geser Grafik</string>
+    <string name="settings_haptics_subtitle">Getaran halus saat menggeser grafik horizon pelunasan.</string>
+    <string name="settings_about_title">Tentang &amp; Komunitas</string>
+    <string name="action_rate">Beri Nilai</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_send_feedback">Kirim Masukan</string>
+    <string name="action_licenses">Lisensi</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">Tanpa login bank, tanpa iklan, tanpa telemetri. Open-source di bawah Apache-2.0.</string>
+    <string name="settings_dev_preview_title">Pratinjau Pengembang &amp; Tingkat</string>
+    <string name="cd_collapse">Ciutkan</string>
+    <string name="cd_expand">Luaskan</string>
+    <string name="settings_pro_preview_active">Pratinjau Pro Aktif</string>
+    <string name="settings_free_tier_active">Paket Gratis Aktif</string>
+    <string name="settings_dev_preview_subtitle">Ubah paket Gratis dan Pro secara lokal untuk verifikasi QA.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">Tambah Akun Utang</string>
+    <string name="sheet_edit_debt_title">Ubah Akun Utang</string>
+    <string name="action_save_debt">Simpan Utang</string>
+    <string name="label_account_name_hint">Nama Akun (mis. Visa Platinum)</string>
+    <string name="label_current_balance_dollars">Saldo Saat Ini ($)</string>
+    <string name="label_apr_percent" formatted="false">APR (%)</string>
+    <string name="label_min_payment_dollars">Cicilan Min. ($)</string>
+    <string name="err_debt_name">Masukkan nama akun.</string>
+    <string name="err_debt_balance">Masukkan saldo positif yang valid.</string>
+    <string name="err_debt_apr" formatted="false">Masukkan APR antara 0% dan 100%.</string>
+    <string name="err_debt_min_payment">Masukkan cicilan bulanan minimum yang valid.</string>
+    <string name="sheet_log_payment_title">Catat Pembayaran — %1$s</string>
+    <string name="sheet_current_balance_value">Saldo Saat Ini: %1$s</string>
+    <string name="label_payment_amount_dollars">Jumlah Bayar ($)</string>
+    <string name="label_mark_extra_principal">Tandai sebagai Pembayaran Pokok Ekstra</string>
+    <string name="label_note_optional">Catatan (opsional)</string>
+    <string name="err_payment_amount">Masukkan jumlah pembayaran positif yang valid.</string>
+    <string name="default_windfall_label">Restitusi Pajak</string>
+    <string name="err_windfall_label">Masukkan label untuk dana tambahan ini.</string>
+    <string name="err_windfall_amount">Masukkan jumlah positif yang valid.</string>
+    <string name="err_windfall_month">Masukkan bulan target antara 1 dan 360.</string>
+    <string name="sheet_add_windfall_title">Jadwalkan Dana Sekaligus</string>
+    <string name="label_windfall_hint">Label (mis. Bonus, THR)</string>
+    <string name="label_amount_dollars">Jumlah ($)</string>
+    <string name="label_in_month_num">Di Bulan #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Keluar dari Sinkronisasi Cloud?</string>
+    <string name="dialog_logout_body">Utang, riwayat pembayaran, dan cadangan lokal Anda tetap aman di perangkat ini. Sinkronisasi cloud dijeda hingga Anda masuk lagi.</string>
+    <string name="dialog_delete_step1_title">Hapus Akun Cloud?</string>
+    <string name="dialog_delete_step1_body">Ini menghapus permanen akun cloud DebtThaw Anda (%1$s) dan seluruh cadangan tersinkron dari database terisolasi kami.</string>
+    <string name="dialog_delete_step1_local_note">Catatan lokal Anda tetap utuh kecuali Anda menghapus data lokal secara terpisah.</string>
+    <string name="action_keep_account">Pertahankan Akun</string>
+    <string name="dialog_delete_step2_title">Konfirmasi Penghapusan Permanen</string>
+    <string name="dialog_delete_step2_body">Tindakan ini tidak dapat dibatalkan. Ketik DELETE di bawah untuk menghapus permanen akun cloud Anda.</string>
+    <string name="label_type_delete">Ketik DELETE</string>
+    <string name="action_deleting">Menghapus…</string>
+    <string name="action_delete_forever">Hapus Selamanya</string>
+    <string name="dialog_reauth_title">Verifikasi Masuk Anda</string>
+    <string name="label_current_password">Kata Sandi Saat Ini</string>
+    <string name="action_verifying">Memverifikasi…</string>
+    <string name="action_verify_google">Verifikasi dengan Google</string>
+    <string name="action_verify_delete">Verifikasi &amp; Hapus</string>
+    <string name="legal_privacy_policy">Kebijakan Privasi</string>
+    <string name="legal_terms_of_service">Ketentuan Layanan</string>
+    <string name="legal_open_source_licenses">Lisensi Open-Source</string>
+
+    <string name="privacy_h1">1. Offline-First &amp; Tanpa Login Bank</string>
+    <string name="privacy_b1">DebtThaw tidak pernah meminta kredensial bank, nomor rekening, atau agregator pihak ketiga. Semua utang, pembayaran, dan dana tambahan tersimpan lokal di SQLite.</string>
+    <string name="privacy_h2">2. Bebas Iklan &amp; Bebas Pelacak</string>
+    <string name="privacy_b2">DebtThaw tidak memiliki SDK iklan, analitik perilaku, maupun telemetri. Build FOSS tidak memiliki izin jaringan.</string>
+    <string name="privacy_h3">3. Sinkronisasi Cloud Opsional (Hanya Google Play)</string>
+    <string name="privacy_b3">Jika Anda masuk dengan Google atau Email di edisi Google Play, akun Anda terisolasi di tenant autentikasi DebtThaw dan snapshot terenkripsi hanya disimpan di bawah ID Anda di Firestore.</string>
+    <string name="privacy_h4">4. Penghapusan Akun &amp; Data</string>
+    <string name="privacy_b4">Anda dapat keluar kapan saja (data lokal tetap ada) atau menghapus permanen akun dan data cloud dari Setelan -&gt; Akun -&gt; Hapus Akun.</string>
+
+    <string name="terms_h1">1. Tujuan Edukasi &amp; Perencanaan</string>
+    <string name="terms_b1">DebtThaw menyediakan jadwal amortisasi matematis, perbandingan snowball/avalanche, dan estimasi refinancing untuk perencanaan pribadi saja — bukan nasihat keuangan, pajak, atau hukum.</string>
+    <string name="terms_h2">2. Tanggung Jawab Pengguna</string>
+    <string name="terms_b2">Selalu verifikasi jumlah pelunasan, suku bunga, dan ketentuan pelunasan dipercepat langsung ke pemberi pinjaman Anda.</string>
+    <string name="terms_h3">3. Langganan &amp; Penagihan</string>
+    <string name="terms_b3">Fitur DebtThaw Pro opsional ditawarkan melalui paket bulanan, tahunan, atau seumur hidup di Google Play. Anda dapat memulihkan atau membatalkan kapan saja di Langganan Google Play.</string>
+    <string name="terms_h4">4. Lisensi Open-Source</string>
+    <string name="terms_b4">DebtThaw adalah perangkat lunak open-source berlisensi Apache License, Versi 2.0.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) Kontributor App Factory</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (disertakan secara lokal)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">Tambah utang</string>
+    <string name="widget_debt_free_line">Bebas Utang: %1$s</string>
+    <string name="widget_thawed_line">%1$d%% Pokok Lunas  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — Jadwal Amortisasi</string>
+    <string name="pdf_summary">Strategi: %1$s  |  Bebas Utang: %2$s  |  Total Bunga: %3$s</string>
+    <string name="pdf_col_mo">Bln</string>
+    <string name="pdf_col_date">Tanggal</string>
+    <string name="pdf_col_payment">Bayar</string>
+    <string name="pdf_col_principal">Pokok</string>
+    <string name="pdf_col_interest">Bunga</string>
+    <string name="pdf_col_remaining">Sisa</string>
+    <string name="pdf_footer">Halaman %1$d dari %2$d — Catatan Nordik Offline</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s disimpan</string>
+    <string name="msg_debt_removed">Utang dihapus</string>
+    <string name="msg_logged_payment">Pembayaran %1$s dicatat</string>
+    <string name="msg_loaded_sample">3 contoh utang dimuat offline</string>
+    <string name="msg_added_windfall">Dana %1$s ditambahkan</string>
+    <string name="msg_export_failed">Ekspor gagal: %1$s</string>
+    <string name="msg_signed_out">Keluar berhasil. Utang lokal tetap aman di perangkat ini.</string>
+    <string name="msg_backup_ready">Cadangan terenkripsi AES-256-GCM siap</string>
+    <string name="msg_backup_failed">Enkripsi cadangan gagal</string>
+    <string name="msg_restored_debts">%1$d akun utang dipulihkan</string>
+    <string name="msg_restore_failed">Gagal memulihkan: kata sandi salah atau brankas tidak valid</string>
+    <string name="msg_pro_activated">DebtThaw Pro diaktifkan</string>
+    <string name="msg_switched_free">Beralih ke paket Gratis</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) terbuka</string>
+    <string name="msg_checkout_failed">Tidak dapat memulai pembayaran</string>
+    <string name="msg_pro_restored">Hak akses Pro dipulihkan</string>
+    <string name="msg_no_pro_purchase">Tidak ada pembelian Pro aktif ditemukan</string>
+    <string name="msg_cleared_cache">Cache ekspor sementara dibersihkan</string>
+    <string name="msg_clear_cache_failed">Tidak dapat membersihkan cache</string>
+    <string name="msg_cleared_local_data">Semua akun utang lokal dihapus</string>
+    <string name="msg_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="msg_sign_in_failed">Tidak dapat masuk saat ini.</string>
+    <string name="msg_reset_sent">Jika akun ada untuk %1$s, tautan reset telah dikirim.</string>
+    <string name="msg_reset_failed">Tidak dapat mengirim email reset kata sandi.</string>
+    <string name="msg_sign_in_to_sync">Masuk untuk menyinkronkan catatan terenkripsi Anda ke cloud.</string>
+    <string name="msg_synced_to_cloud">%1$d utang disinkronkan ke cloud</string>
+    <string name="msg_cloud_sync_failed">Sinkronisasi cloud gagal</string>
+    <string name="msg_no_cloud_backup">Belum ada cadangan cloud untuk akun ini.</string>
+    <string name="msg_restored_from_cloud">%1$d utang dipulihkan dari cloud</string>
+    <string name="msg_cloud_restore_failed">Tidak dapat memulihkan cadangan cloud</string>
+    <string name="msg_cloud_account_deleted">Akun &amp; data cloud dihapus. Data lokal tetap aman.</string>
+    <string name="msg_verification_failed">Verifikasi gagal. Silakan coba lagi.</string>
+    <string name="msg_unlock_pro_ai">Buka DebtThaw Pro untuk menjalankan Ahli Strategi AI</string>
+    <string name="msg_generate_plan_failed">Tidak dapat membuat rencana</string>
+    <string name="share_pdf_title">Bagikan Amortisasi PDF</string>
+    <string name="share_csv_title">Bagikan Amortisasi CSV</string>
+    <string name="share_vault_title">Simpan Brankas Terenkripsi</string>
+    <string name="msg_exported_pdf">PDF siap cetak diekspor</string>
+    <string name="msg_exported_csv">Jadwal CSV diekspor</string>
+</resources>

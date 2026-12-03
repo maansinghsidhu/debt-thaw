@@ -1,0 +1,20 @@
+Kendalikan sepenuhnya kebebasan finansial Anda dengan DebtThaw, perencana pelunasan utang offline terbaik. Ucapkan selamat tinggal pada pelacak cloud dan login bank wajib — DebtThaw bekerja 100% secara lokal di perangkat Anda tanpa iklan dan dengan privasi penuh.
+
+Baik untuk melunasi kartu kredit, pinjaman pendidikan, kredit kendaraan, maupun KPR, DebtThaw menyediakan alat yang akurat untuk mempercepat langkah Anda menuju bebas utang.
+
+### Fitur Utama (Paket Gratis - 100% Offline & Bebas Iklan)
+- **Tanpa Login Bank**: Masukkan utang Anda secara manual dan jaga data finansial tetap privat di ponsel Anda.
+- **Strategi Snowball & Avalanche**: Bandingkan langsung apakah melunasi saldo terkecil dulu (snowball) atau bunga tertinggi dulu (avalanche) lebih menghemat uang dan waktu Anda.
+- **Grafik Horizon Kurva Ganda**: Visualisasikan jadwal minimum vs. rencana dipercepat dengan grafik interaktif dan jadwal amortisasi per bulan.
+- **Catatan Pembayaran & Cincin Progres**: Catat setiap pembayaran ekstra, rayakan pencapaian, dan lihat pokok utang menyusut secara langsung.
+- **Widget Glance Layar Utama**: Pantau target tanggal bebas utang dan persentase pelunasan langsung dari layar utama.
+
+### Fitur DebtThaw Pro
+- **Simulator Bayar Ekstra & Dana Sekaligus**: Uji berbagai skenario dengan anggaran bulanan tambahan atau bonus/THR.
+- **Penganalisis Refinancing & Alih Saldo**: Bandingkan biaya admin dengan penghematan bunga tahunan.
+- **Urutan Prioritas Kustom & Akselerator Dwi-Mingguan**: Atur urutan prioritas Anda sendiri atau simulasi cicilan dua mingguan.
+- **Cadangan Terenkripsi AES-256-GCM**: Amankan data dengan kata sandi dan ekspor jadwal CSV atau PDF.
+- **Ahli Strategi Utang AI**: Dapatkan rekomendasi alokasi pelunasan yang cerdas.
+
+### Jaminan Privasi & Open Source
+DebtThaw dibangun untuk transparansi maksimal: tanpa SDK pelacak, tanpa sinkronisasi cloud wajib, dan 100% open source berlisensi Apache 2.0.

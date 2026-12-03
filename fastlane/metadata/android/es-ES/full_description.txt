@@ -1,0 +1,20 @@
+Toma el control total de tu libertad financiera con DebtThaw, el planificador de pago de deudas sin conexión. Olvídate de rastreadores en la nube y accesos bancarios obligatorios: DebtThaw funciona 100 % localmente en tu dispositivo, sin anuncios y con privacidad absoluta.
+
+Ya sea que gestiones tarjetas de crédito, préstamos estudiantiles, préstamos de auto o hipotecas, DebtThaw ofrece herramientas precisas para acelerar tu camino hacia una vida sin deudas.
+
+### Funciones clave (Nivel Gratis - 100 % sin conexión y sin anuncios)
+- **Sin acceso bancario**: Registra tus deudas manualmente y mantén tus datos financieros estrictamente privados en tu teléfono.
+- **Estrategias Bola de Nieve y Avalancha**: Compara lado a lado si pagar primero el saldo menor (bola de nieve) o la TAE más alta (avalancha) te ahorra más dinero y tiempo.
+- **Gráfico dual de horizonte**: Visualiza tu línea base frente al plan acelerado con gráficos interactivos y tablas de amortización mes a mes.
+- **Registro de pagos y anillos de progreso**: Registra cada abono extra, celebra hitos y observa cómo disminuye tu capital en tiempo real.
+- **Widget Glance en pantalla de inicio**: Mantén tu fecha libre de deudas y porcentaje amortizado siempre a la vista.
+
+### Funciones DebtThaw Pro
+- **Simulador de pago extra y abonos**: Prueba escenarios con presupuestos mensuales adicionales o ingresos extraordinarios.
+- **Analizador de refinanciación**: Compara comisiones y costes de cierre frente al ahorro en TAE.
+- **Orden personalizado y acelerador quincenal**: Personaliza tu prioridad de pago o simula pagos quincenales.
+- **Copias cifradas AES-256-GCM**: Protege tus datos con contraseña y exporta tablas en CSV o PDF.
+- **Estratega IA de libertad financiera**: Obtén recomendaciones inteligentes de asignación.
+
+### Garantía de privacidad y código abierto
+DebtThaw está diseñado para ofrecer máxima transparencia y privacidad. Sin SDKs de rastreo, sin sincronización obligatoria y 100 % código abierto bajo licencia Apache 2.0.

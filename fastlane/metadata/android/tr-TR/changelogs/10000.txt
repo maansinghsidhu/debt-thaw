@@ -1,0 +1,1 @@
+v1.0.0 ilk sürüm: çevrimdışı kartopu/çığ hesaplayıcı, çift eğrili grafik, ödeme kaydı ve Glance widget.

@@ -29,9 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.BuildConfig
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.platform.AuthProviderKind
 import io.appfactory.debtthaw.platform.DistributionInfo
 import io.appfactory.debtthaw.ui.state.ReauthPromptState
@@ -40,24 +42,19 @@ import io.appfactory.debtthaw.ui.state.ReauthPromptState
 fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Out of Cloud Sync?") },
-        text = {
-            Text(
-                "Your debts, payment history, and local backups stay safely on this device. " +
-                    "Cloud sync will pause until you sign in again.",
-            )
-        },
+        title = { Text(stringResource(R.string.dialog_logout_title)) },
+        text = { Text(stringResource(R.string.dialog_logout_body)) },
         confirmButton = {
             Button(
                 onClick = onConfirmLogout,
                 modifier = Modifier.testTag("btn_confirm_logout"),
             ) {
-                Text("Log Out")
+                Text(stringResource(R.string.action_log_out))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )
@@ -67,15 +64,12 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
 fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onProceedToFinalStep: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete Cloud Account?") },
+        title = { Text(stringResource(R.string.dialog_delete_step1_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.dialog_delete_step1_body, email))
                 Text(
-                    "This permanently deletes your DebtThaw cloud account ($email) and removes " +
-                        "all synced cloud backups and preferences from our isolated database.",
-                )
-                Text(
-                    "Your local on-device ledger remains intact unless you clear local data separately.",
+                    stringResource(R.string.dialog_delete_step1_local_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -91,11 +85,11 @@ fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onProceedTo
                 ),
                 modifier = Modifier.testTag("btn_delete_account_step1"),
             ) {
-                Text("Continue")
+                Text(stringResource(R.string.action_continue))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Keep Account") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_keep_account)) }
         },
     )
 }
@@ -107,16 +101,14 @@ fun DeleteAccountStepTwoDialog(isBusy: Boolean, onDismiss: () -> Unit, onConfirm
 
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
-        title = { Text("Confirm Permanent Deletion") },
+        title = { Text(stringResource(R.string.dialog_delete_step2_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    "This action cannot be undone. Type DELETE below to permanently erase your cloud account.",
-                )
+                Text(stringResource(R.string.dialog_delete_step2_body))
                 OutlinedTextField(
                     value = confirmText,
                     onValueChange = { confirmText = it },
-                    label = { Text("Type DELETE") },
+                    label = { Text(stringResource(R.string.label_type_delete)) },
                     singleLine = true,
                     enabled = !isBusy,
                     modifier = Modifier.fillMaxWidth().testTag("input_delete_confirm"),
@@ -134,11 +126,11 @@ fun DeleteAccountStepTwoDialog(isBusy: Boolean, onDismiss: () -> Unit, onConfirm
                 ),
                 modifier = Modifier.testTag("btn_confirm_delete_account"),
             ) {
-                Text(if (isBusy) "Deleting..." else "Delete Forever")
+                Text(stringResource(if (isBusy) R.string.action_deleting else R.string.action_delete_forever))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isBusy) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isBusy) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -156,7 +148,7 @@ fun ReauthenticateForDeletionDialog(
 
     AlertDialog(
         onDismissRequest = { if (!isBusy) onDismiss() },
-        title = { Text("Verify Your Sign-In") },
+        title = { Text(stringResource(R.string.dialog_reauth_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(prompt.message)
@@ -164,7 +156,7 @@ fun ReauthenticateForDeletionDialog(
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text("Current Password") },
+                        label = { Text(stringResource(R.string.label_current_password)) },
                         visualTransformation = PasswordVisualTransformation(),
                         singleLine = true,
                         enabled = !isBusy,
@@ -192,17 +184,17 @@ fun ReauthenticateForDeletionDialog(
                 enabled = !isBusy && (prompt.providerKind != AuthProviderKind.EMAIL || password.isNotBlank()),
                 modifier = Modifier.testTag("btn_confirm_reauth_delete"),
             ) {
-                val label =
+                val labelRes =
                     when {
-                        isBusy -> "Verifying..."
-                        prompt.providerKind == AuthProviderKind.GOOGLE -> "Verify with Google"
-                        else -> "Verify & Delete"
+                        isBusy -> R.string.action_verifying
+                        prompt.providerKind == AuthProviderKind.GOOGLE -> R.string.action_verify_google
+                        else -> R.string.action_verify_delete
                     }
-                Text(label)
+                Text(stringResource(labelRes))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isBusy) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isBusy) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -232,7 +224,7 @@ fun ConfirmDestructiveActionDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -249,9 +241,9 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val title =
         when (type) {
-            LegalSheetType.PRIVACY_POLICY -> "Privacy Policy"
-            LegalSheetType.TERMS_OF_SERVICE -> "Terms of Service"
-            LegalSheetType.OPEN_SOURCE_LICENSES -> "Open-Source Licenses"
+            LegalSheetType.PRIVACY_POLICY -> stringResource(R.string.legal_privacy_policy)
+            LegalSheetType.TERMS_OF_SERVICE -> stringResource(R.string.legal_terms_of_service)
+            LegalSheetType.OPEN_SOURCE_LICENSES -> stringResource(R.string.legal_open_source_licenses)
         }
     val sections =
         when (type) {
@@ -273,7 +265,12 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
         ) {
             Text(text = title, style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = "DebtThaw v${BuildConfig.VERSION_NAME} • ${DistributionInfo.CHANNEL}",
+                text =
+                stringResource(
+                    R.string.about_version_channel,
+                    BuildConfig.VERSION_NAME,
+                    DistributionInfo.CHANNEL,
+                ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -289,7 +286,7 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
             }
             Row(modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                    Text("Close")
+                    Text(stringResource(R.string.action_close))
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -297,40 +294,26 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
     }
 }
 
+@Composable
 private fun privacyPolicySections(): List<Pair<String, String>> = listOf(
-    "1. Offline-First & Zero Bank Logins" to
-        "DebtThaw never asks for bank credentials, account numbers, or third-party aggregator logins. " +
-        "All debt entries, payment logs, and windfalls are stored locally on your device in an SQLite database.",
-    "2. Zero Ads & Zero Analytics Trackers" to
-        "DebtThaw contains no advertising SDKs, no behavioral analytics, and no telemetry. " +
-        "The FOSS build has zero network permissions.",
-    "3. Optional Cloud Sync (Google Play Build Only)" to
-        "If you choose to sign in with Google or Email in the Google Play edition, your account is isolated " +
-        "to DebtThaw's dedicated authentication tenant and encrypted ledger snapshots are stored only under " +
-        "your user ID in DebtThaw's dedicated Firestore database.",
-    "4. Account & Data Deletion" to
-        "You can log out at any time (preserving local data) or permanently delete your cloud account and " +
-        "all synced cloud records directly from Settings -> Account -> Delete Account.",
+    stringResource(R.string.privacy_h1) to stringResource(R.string.privacy_b1),
+    stringResource(R.string.privacy_h2) to stringResource(R.string.privacy_b2),
+    stringResource(R.string.privacy_h3) to stringResource(R.string.privacy_b3),
+    stringResource(R.string.privacy_h4) to stringResource(R.string.privacy_b4),
 )
 
+@Composable
 private fun termsOfServiceSections(): List<Pair<String, String>> = listOf(
-    "1. Educational & Planning Purpose" to
-        "DebtThaw provides mathematical amortization schedules, snowball/avalanche comparisons, and " +
-        "refinance breakeven estimates for personal planning only. " +
-        "It does not constitute financial, tax, or legal advice.",
-    "2. User Responsibility" to
-        "Always verify payoff amounts, APRs, and prepayment terms directly with your lenders before " +
-        "making lump-sum payments or refinancing.",
-    "3. Subscriptions & Billing" to
-        "Optional DebtThaw Pro features are offered via monthly, annual, or lifetime plans managed through " +
-        "Google Play. You may restore or cancel subscriptions anytime in Google Play Account Subscriptions.",
-    "4. Open-Source License" to
-        "DebtThaw is open-source software licensed under the Apache License, Version 2.0.",
+    stringResource(R.string.terms_h1) to stringResource(R.string.terms_b1),
+    stringResource(R.string.terms_h2) to stringResource(R.string.terms_b2),
+    stringResource(R.string.terms_h3) to stringResource(R.string.terms_b3),
+    stringResource(R.string.terms_h4) to stringResource(R.string.terms_b4),
 )
 
+@Composable
 private fun openSourceLicenseSections(): List<Pair<String, String>> = listOf(
-    "DebtThaw" to "Apache License 2.0 — Copyright (c) App Factory Contributors",
-    "Jetpack Compose, Room, DataStore & Glance" to "Apache License 2.0 — The Android Open Source Project",
-    "Kotlin & kotlinx.coroutines / kotlinx.serialization" to "Apache License 2.0 — JetBrains s.r.o.",
-    "Plus Jakarta Sans & JetBrains Mono" to "SIL Open Font License 1.1 (bundled locally)",
+    stringResource(R.string.app_name) to stringResource(R.string.license_debtthaw_body),
+    stringResource(R.string.license_jetpack_title) to stringResource(R.string.license_jetpack_body),
+    stringResource(R.string.license_kotlin_title) to stringResource(R.string.license_kotlin_body),
+    stringResource(R.string.license_fonts_title) to stringResource(R.string.license_fonts_body),
 )

@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ديت ثو</string>
+    <string name="widget_name">أفق سداد DebtThaw</string>
+    <string name="widget_description">تتبّع تاريخ التحرر من الديون وإجمالي أصل الدين المسدد دون إنترنت.</string>
+    <string name="shortcut_log_payment_short">تسجيل دفعة</string>
+    <string name="shortcut_log_payment_long">تسجيل دفعة لسداد دين</string>
+    <string name="shortcut_sim_short">محاكاة إضافية</string>
+    <string name="shortcut_sim_long">فتح محاكي الدفعات الإضافية</string>
+    <string name="shortcut_compare_short">الثلج والانهيار</string>
+    <string name="shortcut_compare_long">مقارنة كرة الثلج مقابل الانهيار الجليدي</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">السجل</string>
+    <string name="nav_plan">الخطة</string>
+    <string name="nav_simulator">المحاكاة</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="cd_add_debt">إضافة دين</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">دون اتصال</string>
+    <string name="badge_free">مجاني</string>
+    <string name="badge_active">نشط</string>
+    <string name="badge_free_plan">الخطة المجانية</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_restore">استعادة</string>
+    <string name="action_unlock">فتح القفل</string>
+    <string name="action_offline">دون اتصال</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">رهن عقاري</string>
+    <string name="category_auto_loan">قرض سيارة</string>
+    <string name="category_student_loan">قرض دراسي</string>
+    <string name="category_credit_card">بطاقة ائتمان</string>
+    <string name="category_personal_loan">قرض شخصي</string>
+    <string name="category_medical">طبي</string>
+    <string name="category_other">أخرى</string>
+
+    <string name="strategy_snowball">كرة الثلج</string>
+    <string name="strategy_snowball_desc">أصغر رصيد أولاً لزخم سريع</string>
+    <string name="strategy_avalanche">الانهيار الجليدي</string>
+    <string name="strategy_avalanche_desc">أعلى فائدة أولاً لتقليل إجمالي الفوائد</string>
+    <string name="strategy_custom">ترتيب مخصص</string>
+    <string name="strategy_custom_desc">قائمة أولوياتك المرتبة يدوياً</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">صقيع فاتح</string>
+    <string name="theme_dark">فيورد داكن</string>
+
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_cycle">شهرياً</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_cycle">سنوياً ($2.08/شهر)</string>
+    <string name="plan_yearly_badge" formatted="false">وفر 48%</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_cycle">فتح لمرة واحدة</string>
+    <string name="plan_lifetime_badge">أفضل قيمة</string>
+
+    <string name="duration_debt_free">خالي من الديون</string>
+    <string name="duration_years_months">%1$dس %2$dش</string>
+    <string name="duration_years">%1$dس</string>
+    <string name="duration_months">%1$dش</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">الذوبان الأول</string>
+    <string name="milestone_ten_percent_title" formatted="false">ذوبان 10%</string>
+    <string name="milestone_quarter_thaw_title">قمة الربع</string>
+    <string name="milestone_first_cleared_title">تصفير أول حساب</string>
+    <string name="milestone_halfway_title">منتصف الطريق</string>
+    <string name="milestone_debt_free_title">صفاء الجليد</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">رسم توضيحي لأفق ذوبان الديون</string>
+    <string name="cd_payoff_horizon_chart">مخطط السداد يقارن الأساس %1$d شهراً مع %2$s %3$d شهراً</string>
+    <string name="chart_mo_date">ش %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">الخطة: %1$s مقابل الأساس: %2$s</string>
+    <string name="chart_start_balance">البداية: %1$s</string>
+    <string name="chart_drag_to_scrub">اسحب للاستعراض</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">الحد الأدنى (%1$s)</string>
+    <string name="chart_legend_shaved">المُختصر</string>
+    <string name="cd_thaw_progress_ring">تم سداد %1$s من الأصل</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">إزالة %1$s؟</string>
+    <string name="dialog_remove_debt_body">سيؤدي هذا إلى إزالة حساب الدين وسجل دفعاته من سجلك المحلي.</string>
+    <string name="ledger_accounts_header">حسابات الديون (%1$d)</string>
+    <string name="ledger_min_per_month">الأدنى/شهر %1$s</string>
+    <string name="onboarding_title" formatted="false">دون تسجيل دخول بنكي. 100% دون إنترنت.</string>
+    <string name="onboarding_body">تبقى أرصدتك على هذا الجهاز. قارن كرة الثلج مقابل الانهيار ووفّر سنوات من السداد.</string>
+    <string name="action_add_debt">إضافة دين</string>
+    <string name="action_try_sample">تجربة نموذج</string>
+    <string name="ledger_remaining_principal">أصل الدين المتبقي</string>
+    <string name="ledger_no_debts_yet">لا ديون بعد</string>
+    <string name="ledger_debt_free_bang">خالي من الديون!</string>
+    <string name="metric_debt_free">التحرر من الدين</string>
+    <string name="metric_interest_saved">الفائدة الموفرة</string>
+    <string name="cd_unlocked">مفتوح</string>
+    <string name="cd_empty_ledger_horizon">أفق سجل ديون فارغ</string>
+    <string name="empty_ledger_title">ابدأ سجل ديونك دون إنترنت</string>
+    <string name="empty_ledger_body">أضف بطاقات الائتمان أو قروض السيارات أو الدراسة أو الرهن العقاري دون ربط بنكي.</string>
+    <string name="action_add_first_debt">أضف أول دين</string>
+    <string name="action_load_sample">تحميل نموذج</string>
+    <string name="ledger_category_apr">%1$s  •  الفائدة %2$s</string>
+    <string name="ledger_min_payment_short">الأدنى %1$s/شهر</string>
+    <string name="status_paid_off">مُسدّد</string>
+    <string name="action_log_payment">تسجيل دفعة</string>
+    <string name="cd_move_priority_up">رفع الأولوية</string>
+    <string name="cd_move_priority_down">خفض الأولوية</string>
+    <string name="cd_edit_debt">تعديل %1$s</string>
+    <string name="cd_delete_debt">حذف %1$s</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">جدول الاستهلاك</string>
+    <string name="plan_total_months">إجمالي %1$d شهراً</string>
+    <string name="plan_empty_schedule_hint">أضف ديناً في تبويب السجل لإنشاء جدول السداد الدقيق.</string>
+    <string name="plan_schedule_truncated">يتم عرض أول %1$d من أصل %2$d شهراً. صدّر PDF أو CSV للجدول الكامل.</string>
+    <string name="plan_comparison_title">كرة الثلج مقابل الانهيار الجليدي</string>
+    <string name="plan_snowball_subtitle">أصغر رصيد</string>
+    <string name="plan_avalanche_subtitle">أعلى فائدة</string>
+    <string name="plan_avalanche_saves_more">الانهيار الجليدي يوفر فائدة أكثر بمقدار %1$s مقارنة بكرة الثلج.</string>
+    <string name="plan_snowball_saves_more">كرة الثلج توفر فائدة أكثر بمقدار %1$s في هذه المحفظة.</string>
+    <string name="plan_strategies_identical">كلتا الاستراتيجيتين تنتجان نفس إجمالي الفائدة على ديونك الحالية.</string>
+    <string name="plan_interest_amount">الفائدة %1$s</string>
+    <string name="action_export_pdf">جدول PDF</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">الرصيد %1$s</string>
+    <string name="plan_row_principal">الأصل %1$s</string>
+    <string name="plan_row_interest">الفائدة %1$s</string>
+    <string name="plan_row_paid_off">تم سداده: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">مسرّع DebtThaw Pro</string>
+    <string name="sim_pro_banner_body">افتح شريط الدفعة الإضافية، الدفعات المقطوعة، مسرّع كل أسبوعين، تحليل إعادة التمويل، تصدير PDF/CSV والمخطط الذكي.</string>
+    <string name="action_compare_plans_unlock">مقارنة الخطط والفتح</string>
+    <string name="sim_extra_monthly_title">دفعة شهرية إضافية</string>
+    <string name="sim_extra_monthly_value">+%1$s/شهر</string>
+    <string name="sim_metric_shaved">المدة الموفرة</string>
+    <string name="sim_metric_saved">المُوفّر</string>
+    <string name="sim_biweekly_title">مسرّع الرهن والسيارة كل أسبوعين</string>
+    <string name="sim_biweekly_subtitle">يحاكي 26 نصف دفعة سنوياً (+دفعة إضافية كاملة كل سنة).</string>
+    <string name="sim_windfalls_header">الدفعات المقطوعة (%1$d)</string>
+    <string name="action_add_windfall">إضافة دفعة</string>
+    <string name="sim_windfall_row_subtitle">الشهر %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">إزالة الدفعة</string>
+    <string name="sim_ai_title">مخطط التحرر من الديون بالذكاء الاصطناعي</string>
+    <string name="sim_ai_generate">توليد خطة استراتيجية</string>
+    <string name="sim_ai_unlock">فتح المخطط الذكي (Pro)</string>
+    <string name="sim_ai_next_step">الخطوة التالية: %1$s</string>
+    <string name="sim_refinance_title">نقطة تعادل إعادة التمويل ونقل الرصيد</string>
+    <string name="sim_refinance_unlock">افتح Pro للتخصيص</string>
+    <string name="sim_breakeven_months">%1$d ش</string>
+    <string name="sim_no_breakeven">لا توجد نقطة تعادل</string>
+    <string name="sim_metric_monthly_delta">الفرق الشهري</string>
+    <string name="sim_metric_breakeven">نقطة التعادل</string>
+    <string name="sim_metric_net_lifetime">صافي التوفير</string>
+    <string name="label_balance_dollars">الرصيد ($)</string>
+    <string name="label_new_apr_percent" formatted="false">الفائدة الجديدة %</string>
+    <string name="label_fees_dollars">الرسوم ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">إنشاء حساب</string>
+    <string name="auth_title_sign_in">تسجيل الدخول</string>
+    <string name="auth_error_forgot_email_required">أدخل بريدك الإلكتروني أعلاه أولاً لإعادة تعيين كلمة المرور.</string>
+    <string name="action_continue_without_account">المتابعة دون حساب (دون اتصال)</string>
+    <string name="cd_glacier_sync_hero">المزامنة السحابية DebtThaw</string>
+    <string name="auth_hero_title">مزامنة سحابية مشفرة اختيارية</string>
+    <string name="auth_hero_body" formatted="false">انسخ سجل ديونك احتياطياً بين الأجهزة. يعمل DebtThaw دائماً 100% دون إنترنت ودون تسجيل دخول بنكي.</string>
+    <string name="action_continue_with_google">المتابعة باستخدام Google</string>
+    <string name="auth_divider_or_email">أو بالبريد الإلكتروني</string>
+    <string name="label_name_optional">الاسم (اختياري)</string>
+    <string name="label_email_address">البريد الإلكتروني</string>
+    <string name="label_password_min6">كلمة المرور (6 أحرف على الأقل)</string>
+    <string name="label_password">كلمة المرور</string>
+    <string name="cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="cd_show_password">إظهار كلمة المرور</string>
+    <string name="action_create_cloud_account">إنشاء حساب سحابي</string>
+    <string name="action_sign_in_email">الدخول بالبريد الإلكتروني</string>
+    <string name="action_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_foss_title" formatted="false">إصدار 100% دون اتصال</string>
+    <string name="auth_foss_body">يحفظ هذا الإصدار مفتوح المصدر كل شيء على جهازك فقط. استخدم النسخ الاحتياطي المشفر AES-256-GCM في الإعدادات لنقل سجلك بأمان.</string>
+    <string name="action_return_offline_ledger">العودة إلى السجل المحلي</string>
+    <string name="auth_err_invalid_email">أدخل بريدًا إلكترونيًا صالحًا.</string>
+    <string name="auth_err_empty_password">أدخل كلمة المرور.</string>
+    <string name="auth_err_short_password">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">خطة DebtThaw</string>
+    <string name="cta_pro_active">Pro نشط — المحدد %1$s</string>
+    <string name="cta_upgrade_live">الترقية إلى Pro (%1$s)</string>
+    <string name="cta_unlock_pro">فتح DebtThaw Pro (%1$s)</string>
+    <string name="cd_pro_horizon">أفق DebtThaw Pro</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw المجاني</string>
+    <string name="plan_hero_pro_body">جميع محاكيات التسريع والدفعات المقطوعة وتحليل إعادة التمويل والنسخ المشفرة وتصدير PDF/CSV مفعّلة (%1$s).</string>
+    <string name="plan_hero_free_body">تتبع كرة الثلج والانهيار الجليدي مجاني للأبد. قم بالترقية لمحاكاة الدفعات الإضافية والتصدير المشفر.</string>
+    <string name="subscription_choose_plan">اختر خطتك</string>
+    <string name="subscription_free_vs_pro">المجاني مقابل Pro</string>
+    <string name="label_free">مجاني</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">مشمول في المجاني</string>
+    <string name="cd_not_in_free">غير مشمول في المجاني</string>
+    <string name="cd_included_pro">مشمول في Pro</string>
+    <string name="sub_feat_unlimited_debts">حسابات ديون غير محدودة (دون دخول بنكي)</string>
+    <string name="sub_feat_snowball_avalanche">كرة الثلج مقابل الانهيار ومخطط الأفق</string>
+    <string name="sub_feat_payment_logs">سجلات الدفع والإنجازات وأداة Glance</string>
+    <string name="sub_feat_extra_slider">شريط الدفعة الإضافية والدفعات المقطوعة</string>
+    <string name="sub_feat_biweekly">مسرّع الرهن والسيارة كل أسبوعين</string>
+    <string name="sub_feat_refinance">نقطة تعادل إعادة التمويل ونقل الرصيد</string>
+    <string name="sub_feat_custom_exports">ترتيب مخصص وتصدير PDF و CSV</string>
+    <string name="sub_feat_vault_ai">خزنة AES-256-GCM ومخطط الديون الذكي</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_manage_in_play">الإدارة في Play</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر لغة التطبيق</string>
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_signed_in_account_fallback">حساب مسجّل</string>
+    <string name="dialog_clear_cache_title">مسح ذاكرة التصدير المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يزيل ملفات PDF و CSV والنسخ المؤقتة من ذاكرة التطبيق. يظل سجل ديونك كما هو.</string>
+    <string name="action_clear_cache">مسح الذاكرة</string>
+    <string name="dialog_clear_local_title">مسح جميع الديون المحلية؟</string>
+    <string name="dialog_clear_local_body">يمحو نهائياً جميع الديون وسجلات الدفع والدفعات المقطوعة المخزنة على هذا الجهاز.</string>
+    <string name="action_erase_local_data">مسح البيانات المحلية</string>
+    <string name="settings_data_privacy_title">البيانات والخصوصية</string>
+    <string name="settings_vault_subtitle">نسخ احتياطي محلي مشفر AES-256-GCM (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">عبارة مرور الخزنة (6 أحرف على الأقل)</string>
+    <string name="label_paste_backup_envelope">الصق حزمة DT1:... للاستعادة</string>
+    <string name="action_encrypt_export">تشفير وتصدير</string>
+    <string name="action_unlock_pro">فتح Pro</string>
+    <string name="action_erase_local">مسح المحلي</string>
+    <string name="settings_err_no_store">لا يتوفر تطبيق متجر على هذا الجهاز.</string>
+    <string name="settings_share_text">خطط لتاريخ تحررك من الديون بخصوصية مع DebtThaw — حاسبة كرة الثلج والانهيار دون إنترنت ودون دخول بنكي: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — مخطط سداد الديون دون إنترنت</string>
+    <string name="settings_share_chooser">مشاركة DebtThaw</string>
+    <string name="settings_email_subject">ملاحظات DebtThaw v%1$s (%2$s)</string>
+    <string name="settings_err_no_email">لم يتم العثور على تطبيق بريد إلكتروني. تواصل عبر GitHub Issues.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">تخزين محلي 100% دون اتصال</string>
+    <string name="settings_foss_offline_body">يعمل هذا الإصدار مفتوح المصدر دون اتصال بالكامل وبلا أذونات شبكة. استخدم الخزنة المشفرة أدناه لنقل بياناتك بين الأجهزة.</string>
+    <string name="settings_account_cloud_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_cloud_body" formatted="false">النسخ الاحتياطي السحابي المشفر الاختياري يزامن ديونك وخطتك بين الأجهزة. يعمل سجلك دائماً 100% دون إنترنت.</string>
+    <string name="action_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="action_log_out">تسجيل الخروج</string>
+    <string name="action_delete_account">حذف الحساب</string>
+    <string name="sync_status_syncing">جاري مزامنة السجل…</string>
+    <string name="sync_status_last_synced">آخر مزامنة %1$s (%2$d ديون)</string>
+    <string name="sync_status_ready">جاهز للمزامنة مع الخزنة السحابية المعزولة</string>
+    <string name="settings_free_plan_title">خطة DebtThaw المجانية</string>
+    <string name="settings_pro_plan_desc">جميع المحاكيات وحسابات إعادة التمويل و PDF/CSV والخزنة المشفرة نشطة.</string>
+    <string name="settings_free_plan_desc">قم بالترقية لمحاكي الدفعة الإضافية والدفعات المقطوعة والتصدير المشفر.</string>
+    <string name="action_manage_plan_features">إدارة الخطة والميزات</string>
+    <string name="settings_preferences_title">تفضيلات التطبيق</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_default_strategy_label">الاستراتيجية الافتراضية</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_subtitle">معطلة افتراضياً للحفاظ على لوحة ألوان Nordic Ledger.</string>
+    <string name="settings_haptics_title">الاهتزاز اللمسي للمخطط</string>
+    <string name="settings_haptics_subtitle">نبضات لمسية خفيفة أثناء السحب على مخطط أفق السداد.</string>
+    <string name="settings_about_title">حول التطبيق والنمو</string>
+    <string name="action_rate">تقييم</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_send_feedback">إرسال ملاحظات</string>
+    <string name="action_licenses">التراخيص</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">لا دخول بنكي، لا إعلانات، لا تتبع. مفتوح المصدر بموجب Apache-2.0.</string>
+    <string name="settings_dev_preview_title">معاينة المطور والخطط</string>
+    <string name="cd_collapse">طي</string>
+    <string name="cd_expand">توسيع</string>
+    <string name="settings_pro_preview_active">معاينة Pro نشطة</string>
+    <string name="settings_free_tier_active">الخطة المجانية نشطة</string>
+    <string name="settings_dev_preview_subtitle">بدّل محلياً بين المجاني و Pro للتحقق من الجودة.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">إضافة حساب دين</string>
+    <string name="sheet_edit_debt_title">تعديل حساب الدين</string>
+    <string name="action_save_debt">حفظ الدين</string>
+    <string name="label_account_name_hint">اسم الحساب (مثلاً Visa Platinum)</string>
+    <string name="label_current_balance_dollars">الرصيد الحالي ($)</string>
+    <string name="label_apr_percent" formatted="false">معدل الفائدة (%)</string>
+    <string name="label_min_payment_dollars">الحد الأدنى ($)</string>
+    <string name="err_debt_name">أدخل اسم الحساب.</string>
+    <string name="err_debt_balance">أدخل رصيداً موجباً صالحاً.</string>
+    <string name="err_debt_apr" formatted="false">أدخل نسبة فائدة بين 0% و 100%.</string>
+    <string name="err_debt_min_payment">أدخل حداً أدنى شهرياً صالحاً.</string>
+    <string name="sheet_log_payment_title">تسجيل دفعة — %1$s</string>
+    <string name="sheet_current_balance_value">الرصيد الحالي: %1$s</string>
+    <string name="label_payment_amount_dollars">مبلغ الدفعة ($)</string>
+    <string name="label_mark_extra_principal">تعيين كدفعة أصل دين إضافية</string>
+    <string name="label_note_optional">ملاحظة (اختياري)</string>
+    <string name="err_payment_amount">أدخل مبلغ دفعة موجباً صالحاً.</string>
+    <string name="default_windfall_label">استرداد ضريبي</string>
+    <string name="err_windfall_label">أدخل تسمية لهذه الدفعة.</string>
+    <string name="err_windfall_amount">أدخل مبلغاً موجباً صالحاً.</string>
+    <string name="err_windfall_month">أدخل شهراً مستهدفاً بين 1 و 360.</string>
+    <string name="sheet_add_windfall_title">جدولة دفعة مقطوعة</string>
+    <string name="label_windfall_hint">التسمية (مثلاً مكافأة، استرداد)</string>
+    <string name="label_amount_dollars">المبلغ ($)</string>
+    <string name="label_in_month_num">في الشهر #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>
+    <string name="dialog_logout_body">تبقى ديونك وسجل دفعاتك ونسخك المحلية بأمان على هذا الجهاز. ستتوقف المزامنة السحابية حتى تسجل الدخول مجدداً.</string>
+    <string name="dialog_delete_step1_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete_step1_body">يحذف هذا حساب DebtThaw السحابي (%1$s) نهائياً ويزيل جميع النسخ الاحتياطية والتفضيلات المتزامنة من قاعدة بياناتنا المعزولة.</string>
+    <string name="dialog_delete_step1_local_note">يظل سجلك المحلي على الجهاز سليماً ما لم تمسح البيانات المحلية بشكل منفصل.</string>
+    <string name="action_keep_account">إبقاء الحساب</string>
+    <string name="dialog_delete_step2_title">تأكيد الحذف النهائي</string>
+    <string name="dialog_delete_step2_body">لا يمكن التراجع عن هذا الإجراء. اكتب DELETE أدناه لمسح حسابك السحابي نهائياً.</string>
+    <string name="label_type_delete">اكتب DELETE</string>
+    <string name="action_deleting">جاري الحذف…</string>
+    <string name="action_delete_forever">حذف للأبد</string>
+    <string name="dialog_reauth_title">تحقق من تسجيل الدخول</string>
+    <string name="label_current_password">كلمة المرور الحالية</string>
+    <string name="action_verifying">جاري التحقق…</string>
+    <string name="action_verify_google">التحقق عبر Google</string>
+    <string name="action_verify_delete">تحقق واحذف</string>
+    <string name="legal_privacy_policy">سياسة الخصوصية</string>
+    <string name="legal_terms_of_service">شروط الخدمة</string>
+    <string name="legal_open_source_licenses">تراخيص المصدر المفتوح</string>
+
+    <string name="privacy_h1">1. دون اتصال أولاً ودون دخول بنكي</string>
+    <string name="privacy_b1">لا يطلب DebtThaw أبداً بيانات اعتماد بنكية أو أرقام حسابات أو وسطاء خارجيين. تُحفظ جميع الديون وسجلات الدفع والدفعات المقطوعة محلياً في قاعدة بيانات SQLite.</string>
+    <string name="privacy_h2">2. صفر إعلانات وصفر متتبعات</string>
+    <string name="privacy_b2">لا يحتوي DebtThaw على أي حزم إعلانات أو تحليلات سلوكية أو قياس عن بُعد. إصدار FOSS خالٍ من أذونات الشبكة.</string>
+    <string name="privacy_h3">3. المزامنة السحابية الاختيارية (Google Play فقط)</string>
+    <string name="privacy_b3">إذا اخترت تسجيل الدخول عبر Google أو البريد في إصدار Google Play، يُعزل حسابك في بيئة مصادقة مخصصة وتُخزن اللقطات المشفرة تحت معرفك فقط في Firestore.</string>
+    <string name="privacy_h4">4. حذف الحساب والبيانات</string>
+    <string name="privacy_b4">يمكنك تسجيل الخروج في أي وقت (مع بقاء البيانات المحلية) أو حذف حسابك السحابي وبياناته نهائياً من الإعدادات -&gt; الحساب -&gt; حذف الحساب.</string>
+
+    <string name="terms_h1">1. غرض تعليمي وتخطيطي</string>
+    <string name="terms_b1">يقدم DebtThaw جداول استهلاك رياضية ومقارنات كرة الثلج والانهيار وتقديرات إعادة التمويل للتخطيط الشخصي فقط، ولا يمثل استشارة مالية أو ضريبية أو قانونية.</string>
+    <string name="terms_h2">2. مسؤولية المستخدم</string>
+    <string name="terms_b2">تحقق دائماً من مبالغ السداد الدقيقة ونسب الفائدة وشروط السداد المبكر مباشرة مع جهات الإقراض.</string>
+    <string name="terms_h3">3. الاشتراكات والفوترة</string>
+    <string name="terms_b3">تتوفر ميزات DebtThaw Pro الاختيارية عبر خطط شهرية أو سنوية أو مدى الحياة تُدار عبر Google Play. يمكنك الاستعادة أو الإلغاء في أي وقت من اشتراكات Google Play.</string>
+    <string name="terms_h4">4. ترخيص المصدر المفتوح</string>
+    <string name="terms_b4">DebtThaw برنامج مفتوح المصدر مرخص بموجب رخصة Apache، الإصدار 2.0.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — حقوق النشر لمساهمي App Factory</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (مضمنة محلياً)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">أضف ديناً</string>
+    <string name="widget_debt_free_line">التحرر: %1$s</string>
+    <string name="widget_thawed_line">تم سداد %1$d%% من الأصل  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — جدول الاستهلاك</string>
+    <string name="pdf_summary">الاستراتيجية: %1$s  |  التحرر: %2$s  |  إجمالي الفائدة: %3$s</string>
+    <string name="pdf_col_mo">ش</string>
+    <string name="pdf_col_date">التاريخ</string>
+    <string name="pdf_col_payment">الدفعة</string>
+    <string name="pdf_col_principal">الأصل</string>
+    <string name="pdf_col_interest">الفائدة</string>
+    <string name="pdf_col_remaining">المتبقي</string>
+    <string name="pdf_footer">صفحة %1$d من %2$d — السجل النوردي دون اتصال</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">تم حفظ %1$s</string>
+    <string name="msg_debt_removed">تمت إزالة الدين</string>
+    <string name="msg_logged_payment">تم تسجيل دفعة %1$s</string>
+    <string name="msg_loaded_sample">تم تحميل 3 ديون نموذجية دون اتصال</string>
+    <string name="msg_added_windfall">تمت إضافة دفعة %1$s</string>
+    <string name="msg_export_failed">فشل التصدير: %1$s</string>
+    <string name="msg_signed_out">تم تسجيل الخروج. تبقى ديونك المحلية بأمان على هذا الجهاز.</string>
+    <string name="msg_backup_ready">النسخة المشفرة AES-256-GCM جاهزة</string>
+    <string name="msg_backup_failed">فشل تشفير النسخة الاحتياطية</string>
+    <string name="msg_restored_debts">تمت استعادة %1$d حساب دين</string>
+    <string name="msg_restore_failed">فشلت الاستعادة: عبارة المرور خاطئة أو الخزنة غير صالحة</string>
+    <string name="msg_pro_activated">تم تفعيل DebtThaw Pro</string>
+    <string name="msg_switched_free">تم التبديل إلى الخطة المجانية</string>
+    <string name="msg_pro_plan_unlocked">تم فتح DebtThaw Pro (%1$s)</string>
+    <string name="msg_checkout_failed">تعذر بدء عملية الشراء</string>
+    <string name="msg_pro_restored">تمت استعادة صلاحية Pro</string>
+    <string name="msg_no_pro_purchase">لم يتم العثور على شراء Pro نشط</string>
+    <string name="msg_cleared_cache">تم مسح ذاكرة التصدير المؤقتة</string>
+    <string name="msg_clear_cache_failed">تعذر مسح ذاكرة التصدير المؤقتة</string>
+    <string name="msg_cleared_local_data">تم مسح جميع حسابات الديون المحلية</string>
+    <string name="msg_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="msg_sign_in_failed">تعذر تسجيل الدخول حالياً.</string>
+    <string name="msg_reset_sent">إذا كان هناك حساب لـ %1$s، فقد تم إرسال رابط إعادة التعيين.</string>
+    <string name="msg_reset_failed">تعذر إرسال بريد إعادة تعيين كلمة المرور.</string>
+    <string name="msg_sign_in_to_sync">سجّل الدخول لمزامنة سجلك المشفر مع السحابة.</string>
+    <string name="msg_synced_to_cloud">تمت مزامنة %1$d دين إلى السحابة</string>
+    <string name="msg_cloud_sync_failed">فشلت المزامنة السحابية</string>
+    <string name="msg_no_cloud_backup">لا توجد نسخة سحابية لهذا الحساب بعد.</string>
+    <string name="msg_restored_from_cloud">تمت استعادة %1$d دين من السحابة</string>
+    <string name="msg_cloud_restore_failed">تعذر استعادة النسخة السحابية</string>
+    <string name="msg_cloud_account_deleted">تم حذف الحساب السحابي وبياناته. تم الاحتفاظ بالبيانات المحلية.</string>
+    <string name="msg_verification_failed">فشل التحقق. يرجى المحاولة مرة أخرى.</string>
+    <string name="msg_unlock_pro_ai">افتح DebtThaw Pro لتشغيل المخطط الذكي</string>
+    <string name="msg_generate_plan_failed">تعذر توليد الخطة</string>
+    <string name="share_pdf_title">مشاركة جدول الاستهلاك PDF</string>
+    <string name="share_csv_title">مشاركة جدول الاستهلاك CSV</string>
+    <string name="share_vault_title">حفظ الخزنة المشفرة</string>
+    <string name="msg_exported_pdf">تم تصدير PDF للطباعة</string>
+    <string name="msg_exported_csv">تم تصدير جدول CSV</string>
+</resources>

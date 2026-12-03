@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DebtThaw</string>
+    <string name="widget_name">DebtThaw Horizonte de Pago</string>
+    <string name="widget_description">Consulta sin conexión tu fecha libre de deudas y el capital amortizado.</string>
+    <string name="shortcut_log_payment_short">Registrar pago</string>
+    <string name="shortcut_log_payment_long">Registrar un pago de deuda</string>
+    <string name="shortcut_sim_short">Sim. pago extra</string>
+    <string name="shortcut_sim_long">Abrir simulador de pagos extra</string>
+    <string name="shortcut_compare_short">Bola vs. Aval.</string>
+    <string name="shortcut_compare_long">Comparar Bola de Nieve vs. Avalancha</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">Libro</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_simulator">Simular</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="cd_add_debt">Añadir deuda</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">SIN CONEXIÓN</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_active">ACTIVO</string>
+    <string name="badge_free_plan">PLAN GRATIS</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_remove">Eliminar</string>
+    <string name="action_restore">Restaurar</string>
+    <string name="action_unlock">Desbloquear</string>
+    <string name="action_offline">Sin conexión</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">Hipoteca</string>
+    <string name="category_auto_loan">Préstamo auto</string>
+    <string name="category_student_loan">Préstamo estudios</string>
+    <string name="category_credit_card">Tarjeta de crédito</string>
+    <string name="category_personal_loan">Préstamo personal</string>
+    <string name="category_medical">Médico</string>
+    <string name="category_other">Otro</string>
+
+    <string name="strategy_snowball">Bola de Nieve</string>
+    <string name="strategy_snowball_desc">Menor saldo primero para ganar impulso rápido</string>
+    <string name="strategy_avalanche">Avalancha</string>
+    <string name="strategy_avalanche_desc">Mayor TAE primero para minimizar intereses</string>
+    <string name="strategy_custom">Orden personalizado</string>
+    <string name="strategy_custom_desc">Tu lista de prioridades ordenada manualmente</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Escarcha Claro</string>
+    <string name="theme_dark">Fiordo Oscuro</string>
+
+    <string name="plan_monthly_title">Mensual</string>
+    <string name="plan_monthly_cycle">al mes</string>
+    <string name="plan_yearly_title">Anual</string>
+    <string name="plan_yearly_cycle">al año ($2.08/mes)</string>
+    <string name="plan_yearly_badge" formatted="false">AHORRA 48%</string>
+    <string name="plan_lifetime_title">Vitalicio</string>
+    <string name="plan_lifetime_cycle">pago único</string>
+    <string name="plan_lifetime_badge">MEJOR VALOR</string>
+
+    <string name="duration_debt_free">Sin deudas</string>
+    <string name="duration_years_months">%1$da %2$dm</string>
+    <string name="duration_years">%1$da</string>
+    <string name="duration_months">%1$dm</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">Primer deshielo</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% derretido</string>
+    <string name="milestone_quarter_thaw_title">Cumbre del 25%</string>
+    <string name="milestone_first_cleared_title">Primera cuenta saldada</string>
+    <string name="milestone_halfway_title">Mitad del camino</string>
+    <string name="milestone_debt_free_title">Glaciar despejado</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">Ilustración del horizonte de deshielo</string>
+    <string name="cd_payoff_horizon_chart">Gráfico de horizonte comparando base de %1$d meses frente a %2$s de %3$d meses</string>
+    <string name="chart_mo_date">Mes %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">Plan: %1$s vs Base: %2$s</string>
+    <string name="chart_start_balance">Inicio: %1$s</string>
+    <string name="chart_drag_to_scrub">Arrastra para explorar</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">Solo mín. (%1$s)</string>
+    <string name="chart_legend_shaved">Ahorrado</string>
+    <string name="cd_thaw_progress_ring">%1$s del capital amortizado</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">¿Eliminar %1$s?</string>
+    <string name="dialog_remove_debt_body">Esto elimina la deuda y su historial de pagos de tu libro local.</string>
+    <string name="ledger_accounts_header">Cuentas de deuda (%1$d)</string>
+    <string name="ledger_min_per_month">Mín/mes %1$s</string>
+    <string name="onboarding_title" formatted="false">Sin accesos bancarios. 100% sin conexión.</string>
+    <string name="onboarding_body">Tus saldos permanecen en este dispositivo. Compara Bola de Nieve vs. Avalancha y reduce años.</string>
+    <string name="action_add_debt">Añadir deuda</string>
+    <string name="action_try_sample">Probar ejemplo</string>
+    <string name="ledger_remaining_principal">CAPITAL RESTANTE</string>
+    <string name="ledger_no_debts_yet">Aún sin deudas</string>
+    <string name="ledger_debt_free_bang">¡Sin deudas!</string>
+    <string name="metric_debt_free">Libre de deudas</string>
+    <string name="metric_interest_saved">Interés ahorrado</string>
+    <string name="cd_unlocked">Desbloqueado</string>
+    <string name="cd_empty_ledger_horizon">Horizonte de libro de deudas vacío</string>
+    <string name="empty_ledger_title">Inicia tu libro sin conexión</string>
+    <string name="empty_ledger_body">Añade tarjetas, préstamos de auto, estudios o hipotecas sin vincular bancos.</string>
+    <string name="action_add_first_debt">Añadir primera deuda</string>
+    <string name="action_load_sample">Cargar ejemplo</string>
+    <string name="ledger_category_apr">%1$s  •  TAE %2$s</string>
+    <string name="ledger_min_payment_short">Mín %1$s/mes</string>
+    <string name="status_paid_off">Saldada</string>
+    <string name="action_log_payment">Registrar pago</string>
+    <string name="cd_move_priority_up">Subir prioridad</string>
+    <string name="cd_move_priority_down">Bajar prioridad</string>
+    <string name="cd_edit_debt">Editar %1$s</string>
+    <string name="cd_delete_debt">Eliminar %1$s</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">Tabla de amortización</string>
+    <string name="plan_total_months">%1$d meses en total</string>
+    <string name="plan_empty_schedule_hint">Añade una deuda en la pestaña Libro para generar tu tabla exacta al céntimo.</string>
+    <string name="plan_schedule_truncated">Mostrando primeros %1$d de %2$d meses. Exporta PDF o CSV para ver todo.</string>
+    <string name="plan_comparison_title">Bola de Nieve vs. Avalancha</string>
+    <string name="plan_snowball_subtitle">Menor saldo</string>
+    <string name="plan_avalanche_subtitle">Mayor TAE</string>
+    <string name="plan_avalanche_saves_more">Avalancha ahorra %1$s más en intereses que Bola de Nieve.</string>
+    <string name="plan_snowball_saves_more">Bola de Nieve ahorra %1$s más en intereses en esta cartera.</string>
+    <string name="plan_strategies_identical">Ambas estrategias generan exactamente el mismo interés total.</string>
+    <string name="plan_interest_amount">Interés %1$s</string>
+    <string name="action_export_pdf">Tabla PDF</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">Saldo %1$s</string>
+    <string name="plan_row_principal">Capital %1$s</string>
+    <string name="plan_row_interest">Interés %1$s</string>
+    <string name="plan_row_paid_off">Saldada: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">Acelerador DebtThaw Pro</string>
+    <string name="sim_pro_banner_body">Desbloquea deslizador de pago extra, abonos extraordinarios, acelerador quincenal, refinanciación, PDF/CSV y Estratega IA.</string>
+    <string name="action_compare_plans_unlock">Comparar planes y desbloquear</string>
+    <string name="sim_extra_monthly_title">Pago mensual adicional</string>
+    <string name="sim_extra_monthly_value">+%1$s/mes</string>
+    <string name="sim_metric_shaved">Ahorro tiempo</string>
+    <string name="sim_metric_saved">Ahorrado</string>
+    <string name="sim_biweekly_title">Acelerador quincenal hipoteca y auto</string>
+    <string name="sim_biweekly_subtitle">Simula 26 medios pagos/año (+1 pago completo extra anual).</string>
+    <string name="sim_windfalls_header">Abonos extraordinarios (%1$d)</string>
+    <string name="action_add_windfall">Añadir abono</string>
+    <string name="sim_windfall_row_subtitle">Mes %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">Eliminar abono</string>
+    <string name="sim_ai_title">Estratega IA de libertad financiera</string>
+    <string name="sim_ai_generate">Generar plan estratégico</string>
+    <string name="sim_ai_unlock">Desbloquear Estratega IA (Pro)</string>
+    <string name="sim_ai_next_step">Siguiente paso: %1$s</string>
+    <string name="sim_refinance_title">Equilibrio de refinanciación y transferencia</string>
+    <string name="sim_refinance_unlock">Desbloquear Pro para personalizar</string>
+    <string name="sim_breakeven_months">%1$d m</string>
+    <string name="sim_no_breakeven">Sin equilibrio</string>
+    <string name="sim_metric_monthly_delta">Diferencia mes</string>
+    <string name="sim_metric_breakeven">Equilibrio</string>
+    <string name="sim_metric_net_lifetime">Ahorro neto</string>
+    <string name="label_balance_dollars">Saldo ($)</string>
+    <string name="label_new_apr_percent" formatted="false">Nueva TAE %</string>
+    <string name="label_fees_dollars">Comisiones ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">Crear cuenta</string>
+    <string name="auth_title_sign_in">Iniciar sesión</string>
+    <string name="auth_error_forgot_email_required">Ingresa tu correo arriba primero para restablecer la contraseña.</string>
+    <string name="action_continue_without_account">Continuar sin cuenta (Modo sin conexión)</string>
+    <string name="cd_glacier_sync_hero">Sincronización en la nube DebtThaw</string>
+    <string name="auth_hero_title">Sincronización cifrada opcional</string>
+    <string name="auth_hero_body" formatted="false">Respalda tu libro de deudas entre dispositivos. DebtThaw siempre funciona 100% sin conexión y sin claves bancarias.</string>
+    <string name="action_continue_with_google">Continuar con Google</string>
+    <string name="auth_divider_or_email">O CON CORREO</string>
+    <string name="label_name_optional">Nombre (opcional)</string>
+    <string name="label_email_address">Correo electrónico</string>
+    <string name="label_password_min6">Contraseña (mín. 6 caracteres)</string>
+    <string name="label_password">Contraseña</string>
+    <string name="cd_hide_password">Ocultar contraseña</string>
+    <string name="cd_show_password">Mostrar contraseña</string>
+    <string name="action_create_cloud_account">Crear cuenta en la nube</string>
+    <string name="action_sign_in_email">Entrar con correo</string>
+    <string name="action_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="auth_foss_title" formatted="false">Edición 100% sin conexión</string>
+    <string name="auth_foss_body">Esta versión de código abierto guarda todo en tu dispositivo. Usa copias locales cifradas AES-256-GCM en Ajustes.</string>
+    <string name="action_return_offline_ledger">Volver al libro sin conexión</string>
+    <string name="auth_err_invalid_email">Ingresa un correo electrónico válido.</string>
+    <string name="auth_err_empty_password">Ingresa tu contraseña.</string>
+    <string name="auth_err_short_password">La contraseña debe tener al menos 6 caracteres.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">Plan DebtThaw</string>
+    <string name="cta_pro_active">Pro activo — %1$s seleccionado</string>
+    <string name="cta_upgrade_live">Actualizar a Pro (%1$s)</string>
+    <string name="cta_unlock_pro">Desbloquear DebtThaw Pro (%1$s)</string>
+    <string name="cd_pro_horizon">Horizonte DebtThaw Pro</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw Gratis</string>
+    <string name="plan_hero_pro_body">Todos los simuladores, abonos, cálculo de refinanciación, copias cifradas y exportaciones PDF/CSV están activos (%1$s).</string>
+    <string name="plan_hero_free_body">El seguimiento Bola de Nieve y Avalancha es gratis siempre. Actualiza para simulaciones extra, abonos y copias cifradas.</string>
+    <string name="subscription_choose_plan">Elige tu plan</string>
+    <string name="subscription_free_vs_pro">Gratis vs. Pro</string>
+    <string name="label_free">Gratis</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">Incluido en Gratis</string>
+    <string name="cd_not_in_free">No incluido en Gratis</string>
+    <string name="cd_included_pro">Incluido en Pro</string>
+    <string name="sub_feat_unlimited_debts">Deudas ilimitadas (sin acceso bancario)</string>
+    <string name="sub_feat_snowball_avalanche">Bola de Nieve vs. Avalancha y gráfico de horizonte</string>
+    <string name="sub_feat_payment_logs">Registro de pagos, hitos y widget Glance</string>
+    <string name="sub_feat_extra_slider">Deslizador de pago extra y abonos extraordinarios</string>
+    <string name="sub_feat_biweekly">Acelerador quincenal para hipoteca y auto</string>
+    <string name="sub_feat_refinance">Equilibrio de refinanciación y transferencia</string>
+    <string name="sub_feat_custom_exports">Orden personalizado y exportación PDF y CSV</string>
+    <string name="sub_feat_vault_ai">Bóveda AES-256-GCM y Estratega IA</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+    <string name="action_manage_in_play">Gestionar en Play</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_change">Cambiar</string>
+    <string name="settings_language_dialog_title">Elegir idioma</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="settings_signed_in_account_fallback">cuenta iniciada</string>
+    <string name="dialog_clear_cache_title">¿Limpiar caché de exportación?</string>
+    <string name="dialog_clear_cache_body">Elimina archivos PDF, CSV y copias temporales de la caché. Tu libro de deudas no cambia.</string>
+    <string name="action_clear_cache">Limpiar caché</string>
+    <string name="dialog_clear_local_title">¿Borrar todas las deudas locales?</string>
+    <string name="dialog_clear_local_body">Elimina permanentemente todas las deudas, pagos y abonos guardados en este dispositivo.</string>
+    <string name="action_erase_local_data">Borrar datos locales</string>
+    <string name="settings_data_privacy_title">Datos y privacidad</string>
+    <string name="settings_vault_subtitle">Copia local cifrada AES-256-GCM (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">Frase de bóveda (mín. 6 caracteres)</string>
+    <string name="label_paste_backup_envelope">Pega el sobre DT1:... para restaurar</string>
+    <string name="action_encrypt_export">Cifrar y exportar</string>
+    <string name="action_unlock_pro">Desbloquear Pro</string>
+    <string name="action_erase_local">Borrar local</string>
+    <string name="settings_err_no_store">No hay tienda de aplicaciones disponible.</string>
+    <string name="settings_share_text">Planifica tu libertad de deudas en privado con DebtThaw — calculadora sin conexión de Bola de Nieve y Avalancha: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — Planificador de deudas sin conexión</string>
+    <string name="settings_share_chooser">Compartir DebtThaw</string>
+    <string name="settings_email_subject">Comentarios DebtThaw v%1$s (%2$s)</string>
+    <string name="settings_err_no_email">No se encontró app de correo. Escríbenos en GitHub Issues.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">Almacenamiento local 100% sin conexión</string>
+    <string name="settings_foss_offline_body">Esta edición de código abierto funciona totalmente sin conexión y sin permisos de red. Usa la bóveda cifrada abajo para mover tus datos.</string>
+    <string name="settings_account_cloud_title">Cuenta y sincronización en la nube</string>
+    <string name="settings_account_cloud_body" formatted="false">La copia cifrada opcional mantiene tus deudas sincronizadas entre dispositivos. Tu libro funciona siempre 100% sin conexión.</string>
+    <string name="action_sign_in_create">Iniciar sesión / Crear cuenta</string>
+    <string name="action_sync_now">Sincronizar</string>
+    <string name="action_log_out">Cerrar sesión</string>
+    <string name="action_delete_account">Eliminar cuenta</string>
+    <string name="sync_status_syncing">Sincronizando libro…</string>
+    <string name="sync_status_last_synced">Última sincronización %1$s (%2$d deudas)</string>
+    <string name="sync_status_ready">Listo para sincronizar en bóveda aislada</string>
+    <string name="settings_free_plan_title">Plan DebtThaw Gratis</string>
+    <string name="settings_pro_plan_desc">Simuladores, refinanciación, PDF/CSV y bóveda cifrada activos.</string>
+    <string name="settings_free_plan_desc">Actualiza para simulador de pagos extra, abonos y exportación cifrada.</string>
+    <string name="action_manage_plan_features">Gestionar plan y funciones</string>
+    <string name="settings_preferences_title">Preferencias</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="settings_default_strategy_label">Estrategia predeterminada</string>
+    <string name="settings_dynamic_color_title">Color dinámico Material You</string>
+    <string name="settings_dynamic_color_subtitle">Desactivado por defecto para conservar la paleta Nordic Ledger.</string>
+    <string name="settings_haptics_title">Vibración táctil en gráfico</string>
+    <string name="settings_haptics_subtitle">Pulsos suaves al deslizar por el gráfico de horizonte.</string>
+    <string name="settings_about_title">Acerca de y comunidad</string>
+    <string name="action_rate">Valorar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_send_feedback">Enviar opinión</string>
+    <string name="action_licenses">Licencias</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">Cero claves bancarias, cero anuncios, cero telemetría. Código abierto Apache-2.0.</string>
+    <string name="settings_dev_preview_title">Vista previa de desarrollador y nivel</string>
+    <string name="cd_collapse">Contraer</string>
+    <string name="cd_expand">Expandir</string>
+    <string name="settings_pro_preview_active">Vista previa Pro activa</string>
+    <string name="settings_free_tier_active">Nivel Gratis activo</string>
+    <string name="settings_dev_preview_subtitle">Alterna entre Gratis y Pro localmente para pruebas de calidad.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">Añadir deuda</string>
+    <string name="sheet_edit_debt_title">Editar deuda</string>
+    <string name="action_save_debt">Guardar deuda</string>
+    <string name="label_account_name_hint">Nombre (ej. Visa Platino)</string>
+    <string name="label_current_balance_dollars">Saldo actual ($)</string>
+    <string name="label_apr_percent" formatted="false">TAE (%)</string>
+    <string name="label_min_payment_dollars">Pago mín. ($)</string>
+    <string name="err_debt_name">Ingresa un nombre de cuenta.</string>
+    <string name="err_debt_balance">Ingresa un saldo positivo válido.</string>
+    <string name="err_debt_apr" formatted="false">Ingresa una TAE entre 0% y 100%.</string>
+    <string name="err_debt_min_payment">Ingresa un pago mensual mínimo válido.</string>
+    <string name="sheet_log_payment_title">Registrar pago — %1$s</string>
+    <string name="sheet_current_balance_value">Saldo actual: %1$s</string>
+    <string name="label_payment_amount_dollars">Monto del pago ($)</string>
+    <string name="label_mark_extra_principal">Marcar como pago extra al capital</string>
+    <string name="label_note_optional">Nota (opcional)</string>
+    <string name="err_payment_amount">Ingresa un monto de pago positivo válido.</string>
+    <string name="default_windfall_label">Devolución fiscal</string>
+    <string name="err_windfall_label">Ingresa una etiqueta para este abono.</string>
+    <string name="err_windfall_amount">Ingresa un monto positivo válido.</string>
+    <string name="err_windfall_month">Ingresa un mes objetivo entre 1 y 360.</string>
+    <string name="sheet_add_windfall_title">Programar abono extraordinario</string>
+    <string name="label_windfall_hint">Etiqueta (ej. Bono, Devolución)</string>
+    <string name="label_amount_dollars">Monto ($)</string>
+    <string name="label_in_month_num">En el mes #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">¿Cerrar sesión de la nube?</string>
+    <string name="dialog_logout_body">Tus deudas, pagos y copias locales siguen seguros en este dispositivo. La sincronización se pausará hasta que vuelvas a entrar.</string>
+    <string name="dialog_delete_step1_title">¿Eliminar cuenta en la nube?</string>
+    <string name="dialog_delete_step1_body">Esto elimina permanentemente tu cuenta en la nube (%1$s) y todas tus copias y preferencias sincronizadas de nuestra base aislada.</string>
+    <string name="dialog_delete_step1_local_note">Tu libro local permanece intacto salvo que borres los datos locales aparte.</string>
+    <string name="action_keep_account">Conservar cuenta</string>
+    <string name="dialog_delete_step2_title">Confirmar eliminación permanente</string>
+    <string name="dialog_delete_step2_body">Esta acción no se puede deshacer. Escribe DELETE abajo para borrar tu cuenta en la nube.</string>
+    <string name="label_type_delete">Escribe DELETE</string>
+    <string name="action_deleting">Eliminando…</string>
+    <string name="action_delete_forever">Eliminar para siempre</string>
+    <string name="dialog_reauth_title">Verifica tu inicio de sesión</string>
+    <string name="label_current_password">Contraseña actual</string>
+    <string name="action_verifying">Verificando…</string>
+    <string name="action_verify_google">Verificar con Google</string>
+    <string name="action_verify_delete">Verificar y eliminar</string>
+    <string name="legal_privacy_policy">Política de privacidad</string>
+    <string name="legal_terms_of_service">Términos de servicio</string>
+    <string name="legal_open_source_licenses">Licencias de código abierto</string>
+
+    <string name="privacy_h1">1. Sin conexión primero y cero claves bancarias</string>
+    <string name="privacy_b1">DebtThaw nunca solicita credenciales bancarias, números de cuenta ni agregadores externos. Todas las deudas, pagos y abonos se guardan localmente en SQLite.</string>
+    <string name="privacy_h2">2. Cero anuncios y cero rastreadores</string>
+    <string name="privacy_b2">DebtThaw no contiene SDK publicitarios, analítica de comportamiento ni telemetría. La versión FOSS no tiene permisos de red.</string>
+    <string name="privacy_h3">3. Sincronización opcional (solo Google Play)</string>
+    <string name="privacy_b3">Si decides iniciar sesión con Google o correo en la versión de Google Play, tu cuenta queda aislada en el entorno de DebtThaw y las copias cifradas se guardan bajo tu ID en Firestore.</string>
+    <string name="privacy_h4">4. Eliminación de cuenta y datos</string>
+    <string name="privacy_b4">Puedes cerrar sesión en cualquier momento (conservando datos locales) o eliminar tu cuenta y datos en la nube desde Ajustes -&gt; Cuenta -&gt; Eliminar cuenta.</string>
+
+    <string name="terms_h1">1. Propósito educativo y de planificación</string>
+    <string name="terms_b1">DebtThaw ofrece tablas de amortización, comparativas bola de nieve/avalancha y estimaciones de refinanciación solo para planificación personal. No es asesoría financiera, fiscal ni legal.</string>
+    <string name="terms_h2">2. Responsabilidad del usuario</string>
+    <string name="terms_b2">Verifica siempre los saldos de liquidación, TAE y condiciones de pago anticipado directamente con tus entidades financieras.</string>
+    <string name="terms_h3">3. Suscripciones y facturación</string>
+    <string name="terms_b3">Las funciones opcionales DebtThaw Pro se ofrecen mediante planes mensual, anual o vitalicio gestionados en Google Play. Puedes restaurar o cancelar en Suscripciones de Google Play.</string>
+    <string name="terms_h4">4. Licencia de código abierto</string>
+    <string name="terms_b4">DebtThaw es software de código abierto bajo la Licencia Apache, Versión 2.0.</string>
+
+    <string name="license_debtthaw_body">Licencia Apache 2.0 — Copyright (c) Colaboradores de App Factory</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore y Glance</string>
+    <string name="license_jetpack_body">Licencia Apache 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin y kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Licencia Apache 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans y JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (incluidas localmente)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">Añadir una deuda</string>
+    <string name="widget_debt_free_line">Sin deudas: %1$s</string>
+    <string name="widget_thawed_line">%1$d%% amortizado  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — Tabla de amortización</string>
+    <string name="pdf_summary">Estrategia: %1$s  |  Sin deudas: %2$s  |  Interés total: %3$s</string>
+    <string name="pdf_col_mo">Mes</string>
+    <string name="pdf_col_date">Fecha</string>
+    <string name="pdf_col_payment">Pago</string>
+    <string name="pdf_col_principal">Capital</string>
+    <string name="pdf_col_interest">Interés</string>
+    <string name="pdf_col_remaining">Restante</string>
+    <string name="pdf_footer">Página %1$d de %2$d — Libro nórdico sin conexión</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s guardado</string>
+    <string name="msg_debt_removed">Deuda eliminada</string>
+    <string name="msg_logged_payment">Pago de %1$s registrado</string>
+    <string name="msg_loaded_sample">3 deudas de ejemplo cargadas sin conexión</string>
+    <string name="msg_added_windfall">Abono %1$s añadido</string>
+    <string name="msg_export_failed">Error al exportar: %1$s</string>
+    <string name="msg_signed_out">Sesión cerrada. Tus deudas locales siguen seguras en el dispositivo.</string>
+    <string name="msg_backup_ready">Copia cifrada AES-256-GCM lista</string>
+    <string name="msg_backup_failed">Error al cifrar la copia</string>
+    <string name="msg_restored_debts">%1$d cuenta(s) restaurada(s)</string>
+    <string name="msg_restore_failed">Error al restaurar: contraseña incorrecta o bóveda inválida</string>
+    <string name="msg_pro_activated">DebtThaw Pro activado</string>
+    <string name="msg_switched_free">Cambiado al plan Gratis</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) desbloqueado</string>
+    <string name="msg_checkout_failed">No se pudo iniciar la compra</string>
+    <string name="msg_pro_restored">Suscripción Pro restaurada</string>
+    <string name="msg_no_pro_purchase">No se encontró compra Pro activa</string>
+    <string name="msg_cleared_cache">Caché temporal de exportación limpiada</string>
+    <string name="msg_clear_cache_failed">No se pudo limpiar la caché</string>
+    <string name="msg_cleared_local_data">Todas las deudas locales borradas</string>
+    <string name="msg_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="msg_sign_in_failed">No se pudo iniciar sesión ahora.</string>
+    <string name="msg_reset_sent">Si existe cuenta para %1$s, se envió un enlace de restablecimiento.</string>
+    <string name="msg_reset_failed">No se pudo enviar el correo de restablecimiento.</string>
+    <string name="msg_sign_in_to_sync">Inicia sesión para sincronizar tu libro cifrado con la nube.</string>
+    <string name="msg_synced_to_cloud">%1$d deuda(s) sincronizada(s) en la nube</string>
+    <string name="msg_cloud_sync_failed">Error en la sincronización en la nube</string>
+    <string name="msg_no_cloud_backup">Aún no hay copia en la nube para esta cuenta.</string>
+    <string name="msg_restored_from_cloud">%1$d deuda(s) restaurada(s) desde la nube</string>
+    <string name="msg_cloud_restore_failed">No se pudo restaurar la copia en la nube</string>
+    <string name="msg_cloud_account_deleted">Cuenta y datos en la nube eliminados. Datos locales conservados.</string>
+    <string name="msg_verification_failed">Error de verificación. Inténtalo de nuevo.</string>
+    <string name="msg_unlock_pro_ai">Desbloquea DebtThaw Pro para usar el Estratega IA</string>
+    <string name="msg_generate_plan_failed">No se pudo generar el plan</string>
+    <string name="share_pdf_title">Compartir amortización PDF</string>
+    <string name="share_csv_title">Compartir amortización CSV</string>
+    <string name="share_vault_title">Guardar bóveda cifrada</string>
+    <string name="msg_exported_pdf">PDF imprimible exportado</string>
+    <string name="msg_exported_csv">Tabla CSV exportada</string>
+</resources>

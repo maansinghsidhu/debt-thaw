@@ -1,5 +1,7 @@
 package io.appfactory.debtthaw.platform
 
+import androidx.annotation.StringRes
+import io.appfactory.debtthaw.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AppTier {
@@ -41,6 +43,34 @@ enum class BillingPlanOption(
         billingCycleLabel = "one-time unlock",
         badge = "BEST VALUE",
     ),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_title
+                YEARLY -> R.string.plan_yearly_title
+                LIFETIME -> R.string.plan_lifetime_title
+            }
+
+    @get:StringRes
+    val billingCycleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_cycle
+                YEARLY -> R.string.plan_yearly_cycle
+                LIFETIME -> R.string.plan_lifetime_cycle
+            }
+
+    @get:StringRes
+    val badgeRes: Int?
+        get() =
+            when (this) {
+                MONTHLY -> null
+                YEARLY -> R.string.plan_yearly_badge
+                LIFETIME -> R.string.plan_lifetime_badge
+            }
 }
 
 /**

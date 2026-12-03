@@ -9,4 +9,407 @@
     <string name="shortcut_sim_long">Open Extra-Payment Simulator</string>
     <string name="shortcut_compare_short">Snowball vs Av.</string>
     <string name="shortcut_compare_long">Compare Snowball vs Avalanche</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">Ledger</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_simulator">Simulate</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_add_debt">Add Debt</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="badge_free">FREE</string>
+    <string name="badge_active">ACTIVE</string>
+    <string name="badge_free_plan">FREE PLAN</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_offline">Offline</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">Mortgage</string>
+    <string name="category_auto_loan">Auto Loan</string>
+    <string name="category_student_loan">Student Loan</string>
+    <string name="category_credit_card">Credit Card</string>
+    <string name="category_personal_loan">Personal Loan</string>
+    <string name="category_medical">Medical</string>
+    <string name="category_other">Other</string>
+
+    <string name="strategy_snowball">Snowball</string>
+    <string name="strategy_snowball_desc">Smallest balance first for fast momentum</string>
+    <string name="strategy_avalanche">Avalanche</string>
+    <string name="strategy_avalanche_desc">Highest APR first to minimize total interest</string>
+    <string name="strategy_custom">Custom Order</string>
+    <string name="strategy_custom_desc">Your personal drag-ordered priority list</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Frost Light</string>
+    <string name="theme_dark">Fjord Dark</string>
+
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_monthly_cycle">per month</string>
+    <string name="plan_yearly_title">Annual</string>
+    <string name="plan_yearly_cycle">per year ($2.08/mo)</string>
+    <string name="plan_yearly_badge" formatted="false">SAVE 48%</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_lifetime_cycle">one-time unlock</string>
+    <string name="plan_lifetime_badge">BEST VALUE</string>
+
+    <string name="duration_debt_free">Debt-Free</string>
+    <string name="duration_years_months">%1$dy %2$dm</string>
+    <string name="duration_years">%1$dy</string>
+    <string name="duration_months">%1$dm</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">First Thaw</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% Melted</string>
+    <string name="milestone_quarter_thaw_title">Quarter Summit</string>
+    <string name="milestone_first_cleared_title">First Account Zeroed</string>
+    <string name="milestone_halfway_title">Halfway Horizon</string>
+    <string name="milestone_debt_free_title">Glacier Clear</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">Glacier thaw horizon illustration</string>
+    <string name="cd_payoff_horizon_chart">Payoff Horizon Chart comparing baseline %1$d months versus %2$s %3$d months</string>
+    <string name="chart_mo_date">Mo %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">Plan: %1$s vs Base: %2$s</string>
+    <string name="chart_start_balance">Start: %1$s</string>
+    <string name="chart_drag_to_scrub">Drag to scrub horizon</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">Min-Only (%1$s)</string>
+    <string name="chart_legend_shaved">Shaved</string>
+    <string name="cd_thaw_progress_ring">%1$s principal thawed</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">Remove %1$s?</string>
+    <string name="dialog_remove_debt_body">This removes the debt account and its payment history from your local ledger.</string>
+    <string name="ledger_accounts_header">Debt Accounts (%1$d)</string>
+    <string name="ledger_min_per_month">Min/mo %1$s</string>
+    <string name="onboarding_title" formatted="false">Zero Bank Logins. 100% Offline.</string>
+    <string name="onboarding_body">Your balances stay on this device. Compare Snowball vs. Avalanche and watch years melt away.</string>
+    <string name="action_add_debt">Add Debt</string>
+    <string name="action_try_sample">Try Sample</string>
+    <string name="ledger_remaining_principal">REMAINING PRINCIPAL</string>
+    <string name="ledger_no_debts_yet">No debts yet</string>
+    <string name="ledger_debt_free_bang">Debt-Free!</string>
+    <string name="metric_debt_free">Debt-Free</string>
+    <string name="metric_interest_saved">Interest Saved</string>
+    <string name="cd_unlocked">Unlocked</string>
+    <string name="cd_empty_ledger_horizon">Empty debt ledger horizon</string>
+    <string name="empty_ledger_title">Start Your Offline Debt Ledger</string>
+    <string name="empty_ledger_body">Add credit cards, auto loans, student loans, or mortgages — no bank links required.</string>
+    <string name="action_add_first_debt">Add First Debt</string>
+    <string name="action_load_sample">Load Sample</string>
+    <string name="ledger_category_apr">%1$s  •  APR %2$s</string>
+    <string name="ledger_min_payment_short">Min %1$s/mo</string>
+    <string name="status_paid_off">Paid Off</string>
+    <string name="action_log_payment">Log Payment</string>
+    <string name="cd_move_priority_up">Move priority up</string>
+    <string name="cd_move_priority_down">Move priority down</string>
+    <string name="cd_edit_debt">Edit %1$s</string>
+    <string name="cd_delete_debt">Delete %1$s</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">Amortization Schedule</string>
+    <string name="plan_total_months">%1$d months total</string>
+    <string name="plan_empty_schedule_hint">Add a debt on the Ledger tab to generate your penny-accurate schedule.</string>
+    <string name="plan_schedule_truncated">Showing first %1$d of %2$d months. Export PDF or CSV for the full schedule.</string>
+    <string name="plan_comparison_title">Snowball vs. Avalanche</string>
+    <string name="plan_snowball_subtitle">Smallest balance</string>
+    <string name="plan_avalanche_subtitle">Highest APR</string>
+    <string name="plan_avalanche_saves_more">Avalanche saves %1$s more interest than Snowball.</string>
+    <string name="plan_snowball_saves_more">Snowball saves %1$s more interest on this portfolio.</string>
+    <string name="plan_strategies_identical">Both strategies produce identical total interest on your current debts.</string>
+    <string name="plan_interest_amount">Interest %1$s</string>
+    <string name="action_export_pdf">PDF Schedule</string>
+    <string name="action_export_csv">CSV Export</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">Bal %1$s</string>
+    <string name="plan_row_principal">Principal %1$s</string>
+    <string name="plan_row_interest">Interest %1$s</string>
+    <string name="plan_row_paid_off">Paid Off: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro Accelerator</string>
+    <string name="sim_pro_banner_body">Unlock Extra-Payment Slider, Lump-Sum Windfalls, Bi-Weekly Accelerator, Refinance Breakeven, PDF/CSV Export &amp; AI Debt Strategist.</string>
+    <string name="action_compare_plans_unlock">Compare Plans &amp; Unlock</string>
+    <string name="sim_extra_monthly_title">Extra Monthly Payment</string>
+    <string name="sim_extra_monthly_value">+%1$s/mo</string>
+    <string name="sim_metric_shaved">Shaved</string>
+    <string name="sim_metric_saved">Saved</string>
+    <string name="sim_biweekly_title">Bi-Weekly Mortgage &amp; Auto Accelerator</string>
+    <string name="sim_biweekly_subtitle">Simulates 26 half-payments/year (+1 full extra payment annually).</string>
+    <string name="sim_windfalls_header">Lump-Sum Windfalls (%1$d)</string>
+    <string name="action_add_windfall">Add Windfall</string>
+    <string name="sim_windfall_row_subtitle">Month %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">Remove windfall</string>
+    <string name="sim_ai_title">AI Debt-Freedom Strategist</string>
+    <string name="sim_ai_generate">Generate Strategy Plan</string>
+    <string name="sim_ai_unlock">Unlock AI Strategist (Pro)</string>
+    <string name="sim_ai_next_step">Next Step: %1$s</string>
+    <string name="sim_refinance_title">Refinance &amp; Balance-Transfer Breakeven</string>
+    <string name="sim_refinance_unlock">Unlock Pro to Customize</string>
+    <string name="sim_breakeven_months">%1$d mo</string>
+    <string name="sim_no_breakeven">No breakeven</string>
+    <string name="sim_metric_monthly_delta">Monthly Delta</string>
+    <string name="sim_metric_breakeven">Breakeven</string>
+    <string name="sim_metric_net_lifetime">Net Lifetime</string>
+    <string name="label_balance_dollars">Balance ($)</string>
+    <string name="label_new_apr_percent" formatted="false">New APR %</string>
+    <string name="label_fees_dollars">Fees ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">Create Account</string>
+    <string name="auth_title_sign_in">Sign In</string>
+    <string name="auth_error_forgot_email_required">Enter your email address above first to reset your password.</string>
+    <string name="action_continue_without_account">Continue Without Account (Offline Mode)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw Glacier Sync Hero</string>
+    <string name="auth_hero_title">Optional Encrypted Cloud Sync</string>
+    <string name="auth_hero_body" formatted="false">Back up your debt ledger and strategy across devices. DebtThaw always works 100% offline with zero bank logins.</string>
+    <string name="action_continue_with_google">Continue with Google</string>
+    <string name="auth_divider_or_email">OR WITH EMAIL</string>
+    <string name="label_name_optional">Name (optional)</string>
+    <string name="label_email_address">Email Address</string>
+    <string name="label_password_min6">Password (min 6 chars)</string>
+    <string name="label_password">Password</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="action_create_cloud_account">Create Cloud Account</string>
+    <string name="action_sign_in_email">Sign In with Email</string>
+    <string name="action_forgot_password">Forgot Password?</string>
+    <string name="auth_foss_title" formatted="false">100% Offline Edition</string>
+    <string name="auth_foss_body">This open-source build keeps everything strictly on your device. Use AES-256-GCM Encrypted Local Backups in Settings to transfer your ledger safely.</string>
+    <string name="action_return_offline_ledger">Return to Offline Ledger</string>
+    <string name="auth_err_invalid_email">Enter a valid email address.</string>
+    <string name="auth_err_empty_password">Enter your password.</string>
+    <string name="auth_err_short_password">Password must be at least 6 characters.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw Plan</string>
+    <string name="cta_pro_active">Pro Active — Selected %1$s</string>
+    <string name="cta_upgrade_live">Upgrade to Pro (%1$s)</string>
+    <string name="cta_unlock_pro">Unlock DebtThaw Pro (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro Horizon</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw Free</string>
+    <string name="plan_hero_pro_body">All acceleration simulators, windfalls, refinance breakeven, encrypted backups, and PDF/CSV exports are unlocked (%1$s).</string>
+    <string name="plan_hero_free_body">Core Snowball &amp; Avalanche payoff tracking is free forever. Upgrade for extra-payment simulation, lump-sum windfalls, refinance math, and encrypted exports.</string>
+    <string name="subscription_choose_plan">Choose Your Plan</string>
+    <string name="subscription_free_vs_pro">Free vs. Pro</string>
+    <string name="label_free">Free</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">Included in Free</string>
+    <string name="cd_not_in_free">Not in Free</string>
+    <string name="cd_included_pro">Included in Pro</string>
+    <string name="sub_feat_unlimited_debts">Unlimited Debt Accounts (Zero Bank Login)</string>
+    <string name="sub_feat_snowball_avalanche">Snowball vs. Avalanche &amp; Payoff Horizon Chart</string>
+    <string name="sub_feat_payment_logs">Payment Logs, Milestones &amp; Glance Widget</string>
+    <string name="sub_feat_extra_slider">Extra-Payment Slider &amp; Lump-Sum Windfalls</string>
+    <string name="sub_feat_biweekly">Bi-Weekly Mortgage &amp; Auto Accelerator</string>
+    <string name="sub_feat_refinance">Refinance &amp; Balance-Transfer Breakeven</string>
+    <string name="sub_feat_custom_exports">Custom Debt Order, PDF &amp; CSV Exports</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM Vault &amp; AI Debt Strategist</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="action_manage_in_play">Manage in Play</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose App Language</string>
+    <string name="language_system_default">System Default</string>
+    <string name="settings_signed_in_account_fallback">signed-in account</string>
+    <string name="dialog_clear_cache_title">Clear Export Cache?</string>
+    <string name="dialog_clear_cache_body">Removes temporary exported PDF, CSV, and vault files from app cache. Your debt ledger is untouched.</string>
+    <string name="action_clear_cache">Clear Cache</string>
+    <string name="dialog_clear_local_title">Clear All Local Debts?</string>
+    <string name="dialog_clear_local_body">Permanently erases all debts, payment records, and windfalls stored on this device.</string>
+    <string name="action_erase_local_data">Erase Local Data</string>
+    <string name="settings_data_privacy_title">Data &amp; Privacy</string>
+    <string name="settings_vault_subtitle">AES-256-GCM Encrypted Local Backup (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">Vault Passphrase (min 6 chars)</string>
+    <string name="label_paste_backup_envelope">Paste DT1:... backup envelope to restore</string>
+    <string name="action_encrypt_export">Encrypt &amp; Export</string>
+    <string name="action_unlock_pro">Unlock Pro</string>
+    <string name="action_erase_local">Erase Local</string>
+    <string name="settings_err_no_store">No store app available on this device.</string>
+    <string name="settings_share_text">Plan your debt-free date privately with DebtThaw — offline Snowball &amp; Avalanche payoff calculator with zero bank logins: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — Offline Debt Payoff Planner</string>
+    <string name="settings_share_chooser">Share DebtThaw</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) Feedback</string>
+    <string name="settings_err_no_email">No email app found. Reach out via GitHub Issues.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% Offline Local Storage</string>
+    <string name="settings_foss_offline_body">This open-source edition runs completely offline with zero network permissions. Use the encrypted local backup vault below to move your data between devices.</string>
+    <string name="settings_account_cloud_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_cloud_body" formatted="false">Optional encrypted cloud backup keeps your debts and payoff plan synced across devices. Your ledger always works 100% offline.</string>
+    <string name="action_sign_in_create">Sign In / Create Account</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="action_log_out">Log Out</string>
+    <string name="action_delete_account">Delete Account</string>
+    <string name="sync_status_syncing">Syncing ledger…</string>
+    <string name="sync_status_last_synced">Last synced %1$s (%2$d debts)</string>
+    <string name="sync_status_ready">Ready to sync to isolated cloud vault</string>
+    <string name="settings_free_plan_title">DebtThaw Free Plan</string>
+    <string name="settings_pro_plan_desc">All simulators, refinance math, PDF/CSV &amp; encrypted vault active.</string>
+    <string name="settings_free_plan_desc">Upgrade for extra-payment simulator, windfalls, and encrypted exports.</string>
+    <string name="action_manage_plan_features">Manage Plan &amp; Features</string>
+    <string name="settings_preferences_title">App Preferences</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_default_strategy_label">Default Payoff Strategy</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Off by default to preserve the Nordic Ledger palette.</string>
+    <string name="settings_haptics_title">Tactile Scrub Haptics</string>
+    <string name="settings_haptics_subtitle">Subtle haptic ticks while scrubbing the payoff horizon chart.</string>
+    <string name="settings_about_title">About &amp; Growth</string>
+    <string name="action_rate">Rate</string>
+    <string name="action_share">Share</string>
+    <string name="action_send_feedback">Send Feedback</string>
+    <string name="action_licenses">Licenses</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">Zero bank logins, zero ads, zero telemetry. Open-source under Apache-2.0.</string>
+    <string name="settings_dev_preview_title">Developer &amp; Tier Preview</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_expand">Expand</string>
+    <string name="settings_pro_preview_active">Pro Preview Active</string>
+    <string name="settings_free_tier_active">Free Tier Active</string>
+    <string name="settings_dev_preview_subtitle">Switch Free and Pro tiers locally for QA verification.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">Add Debt Account</string>
+    <string name="sheet_edit_debt_title">Edit Debt Account</string>
+    <string name="action_save_debt">Save Debt</string>
+    <string name="label_account_name_hint">Account Name (e.g. Visa Platinum)</string>
+    <string name="label_current_balance_dollars">Current Balance ($)</string>
+    <string name="label_apr_percent" formatted="false">APR (%)</string>
+    <string name="label_min_payment_dollars">Min Payment ($)</string>
+    <string name="err_debt_name">Enter an account name.</string>
+    <string name="err_debt_balance">Enter a valid positive balance.</string>
+    <string name="err_debt_apr" formatted="false">Enter APR between 0% and 100%.</string>
+    <string name="err_debt_min_payment">Enter a valid minimum monthly payment.</string>
+    <string name="sheet_log_payment_title">Log Payment — %1$s</string>
+    <string name="sheet_current_balance_value">Current Balance: %1$s</string>
+    <string name="label_payment_amount_dollars">Payment Amount ($)</string>
+    <string name="label_mark_extra_principal">Mark as Extra Principal Payment</string>
+    <string name="label_note_optional">Note (optional)</string>
+    <string name="err_payment_amount">Enter a valid positive payment amount.</string>
+    <string name="default_windfall_label">Tax Refund</string>
+    <string name="err_windfall_label">Enter a label for this windfall.</string>
+    <string name="err_windfall_amount">Enter a valid positive windfall amount.</string>
+    <string name="err_windfall_month">Enter a target month between 1 and 360.</string>
+    <string name="sheet_add_windfall_title">Schedule Lump-Sum Windfall</string>
+    <string name="label_windfall_hint">Label (e.g. Tax Refund, Bonus)</string>
+    <string name="label_amount_dollars">Amount ($)</string>
+    <string name="label_in_month_num">In Month #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">Log Out of Cloud Sync?</string>
+    <string name="dialog_logout_body">Your debts, payment history, and local backups stay safely on this device. Cloud sync will pause until you sign in again.</string>
+    <string name="dialog_delete_step1_title">Delete Cloud Account?</string>
+    <string name="dialog_delete_step1_body">This permanently deletes your DebtThaw cloud account (%1$s) and removes all synced cloud backups and preferences from our isolated database.</string>
+    <string name="dialog_delete_step1_local_note">Your local on-device ledger remains intact unless you clear local data separately.</string>
+    <string name="action_keep_account">Keep Account</string>
+    <string name="dialog_delete_step2_title">Confirm Permanent Deletion</string>
+    <string name="dialog_delete_step2_body">This action cannot be undone. Type DELETE below to permanently erase your cloud account.</string>
+    <string name="label_type_delete">Type DELETE</string>
+    <string name="action_deleting">Deleting…</string>
+    <string name="action_delete_forever">Delete Forever</string>
+    <string name="dialog_reauth_title">Verify Your Sign-In</string>
+    <string name="label_current_password">Current Password</string>
+    <string name="action_verifying">Verifying…</string>
+    <string name="action_verify_google">Verify with Google</string>
+    <string name="action_verify_delete">Verify &amp; Delete</string>
+    <string name="legal_privacy_policy">Privacy Policy</string>
+    <string name="legal_terms_of_service">Terms of Service</string>
+    <string name="legal_open_source_licenses">Open-Source Licenses</string>
+
+    <string name="privacy_h1">1. Offline-First &amp; Zero Bank Logins</string>
+    <string name="privacy_b1">DebtThaw never asks for bank credentials, account numbers, or third-party aggregator logins. All debt entries, payment logs, and windfalls are stored locally on your device in an SQLite database.</string>
+    <string name="privacy_h2">2. Zero Ads &amp; Zero Analytics Trackers</string>
+    <string name="privacy_b2">DebtThaw contains no advertising SDKs, no behavioral analytics, and no telemetry. The FOSS build has zero network permissions.</string>
+    <string name="privacy_h3">3. Optional Cloud Sync (Google Play Build Only)</string>
+    <string name="privacy_b3">If you choose to sign in with Google or Email in the Google Play edition, your account is isolated to DebtThaw\'s dedicated authentication tenant and encrypted ledger snapshots are stored only under your user ID in DebtThaw\'s dedicated Firestore database.</string>
+    <string name="privacy_h4">4. Account &amp; Data Deletion</string>
+    <string name="privacy_b4">You can log out at any time (preserving local data) or permanently delete your cloud account and all synced cloud records directly from Settings -&gt; Account -&gt; Delete Account.</string>
+
+    <string name="terms_h1">1. Educational &amp; Planning Purpose</string>
+    <string name="terms_b1">DebtThaw provides mathematical amortization schedules, snowball/avalanche comparisons, and refinance breakeven estimates for personal planning only. It does not constitute financial, tax, or legal advice.</string>
+    <string name="terms_h2">2. User Responsibility</string>
+    <string name="terms_b2">Always verify payoff amounts, APRs, and prepayment terms directly with your lenders before making lump-sum payments or refinancing.</string>
+    <string name="terms_h3">3. Subscriptions &amp; Billing</string>
+    <string name="terms_b3">Optional DebtThaw Pro features are offered via monthly, annual, or lifetime plans managed through Google Play. You may restore or cancel subscriptions anytime in Google Play Account Subscriptions.</string>
+    <string name="terms_h4">4. Open-Source License</string>
+    <string name="terms_b4">DebtThaw is open-source software licensed under the Apache License, Version 2.0.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (bundled locally)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">Add a debt</string>
+    <string name="widget_debt_free_line">Debt-Free: %1$s</string>
+    <string name="widget_thawed_line">%1$d%% Principal Thawed  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — Amortization Schedule</string>
+    <string name="pdf_summary">Strategy: %1$s  |  Debt-Free: %2$s  |  Total Interest: %3$s</string>
+    <string name="pdf_col_mo">Mo</string>
+    <string name="pdf_col_date">Date</string>
+    <string name="pdf_col_payment">Payment</string>
+    <string name="pdf_col_principal">Principal</string>
+    <string name="pdf_col_interest">Interest</string>
+    <string name="pdf_col_remaining">Remaining</string>
+    <string name="pdf_footer">Page %1$d of %2$d — Offline Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">Saved %1$s</string>
+    <string name="msg_debt_removed">Debt removed</string>
+    <string name="msg_logged_payment">Logged %1$s payment</string>
+    <string name="msg_loaded_sample">Loaded 3 sample debts offline</string>
+    <string name="msg_added_windfall">Added %1$s windfall</string>
+    <string name="msg_export_failed">Export failed: %1$s</string>
+    <string name="msg_signed_out">Signed out. Local debts remain safely on this device.</string>
+    <string name="msg_backup_ready">AES-256-GCM encrypted backup ready</string>
+    <string name="msg_backup_failed">Backup encryption failed</string>
+    <string name="msg_restored_debts">Restored %1$d debt account(s)</string>
+    <string name="msg_restore_failed">Restore failed: wrong passphrase or invalid vault</string>
+    <string name="msg_pro_activated">DebtThaw Pro activated</string>
+    <string name="msg_switched_free">Switched to Free plan</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) unlocked</string>
+    <string name="msg_checkout_failed">Unable to start checkout</string>
+    <string name="msg_pro_restored">Pro entitlement restored</string>
+    <string name="msg_no_pro_purchase">No active Pro purchase found</string>
+    <string name="msg_cleared_cache">Cleared temporary export cache</string>
+    <string name="msg_clear_cache_failed">Unable to clear export cache</string>
+    <string name="msg_cleared_local_data">Cleared all local debt accounts</string>
+    <string name="msg_signed_in_as">Signed in as %1$s</string>
+    <string name="msg_sign_in_failed">Unable to sign in right now.</string>
+    <string name="msg_reset_sent">If an account exists for %1$s, a reset link has been sent.</string>
+    <string name="msg_reset_failed">Could not send password reset email.</string>
+    <string name="msg_sign_in_to_sync">Sign in to sync your encrypted ledger to the cloud.</string>
+    <string name="msg_synced_to_cloud">Synced %1$d debt(s) to cloud</string>
+    <string name="msg_cloud_sync_failed">Cloud sync failed</string>
+    <string name="msg_no_cloud_backup">No cloud backup found for this account yet.</string>
+    <string name="msg_restored_from_cloud">Restored %1$d debt(s) from cloud backup</string>
+    <string name="msg_cloud_restore_failed">Unable to restore cloud backup</string>
+    <string name="msg_cloud_account_deleted">Cloud account and synced data deleted. Local device data kept.</string>
+    <string name="msg_verification_failed">Verification failed. Please try again.</string>
+    <string name="msg_unlock_pro_ai">Unlock DebtThaw Pro to run AI Debt-Freedom Strategist</string>
+    <string name="msg_generate_plan_failed">Unable to generate plan</string>
+    <string name="share_pdf_title">Share Amortization PDF</string>
+    <string name="share_csv_title">Share Amortization CSV</string>
+    <string name="share_vault_title">Save Encrypted Vault</string>
+    <string name="msg_exported_pdf">Exported Printable PDF</string>
+    <string name="msg_exported_csv">Exported CSV Schedule</string>
 </resources>

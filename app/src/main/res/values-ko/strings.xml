@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">데트쏘</string>
+    <string name="widget_name">DebtThaw 상환 전망</string>
+    <string name="widget_description">부채 청산 예정일과 원금 상환율을 오프라인으로 추적하세요.</string>
+    <string name="shortcut_log_payment_short">납부 기록</string>
+    <string name="shortcut_log_payment_long">부채 납부 내역 기록</string>
+    <string name="shortcut_sim_short">추가 납부</string>
+    <string name="shortcut_sim_long">추가 납부 시뮬레이터 열기</string>
+    <string name="shortcut_compare_short">눈덩이 vs 눈사태</string>
+    <string name="shortcut_compare_long">스노우볼 vs 애벌랜치 비교</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">장부</string>
+    <string name="nav_plan">플랜</string>
+    <string name="nav_simulator">시뮬레이션</string>
+    <string name="nav_settings">설정</string>
+    <string name="cd_add_debt">부채 추가</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">오프라인</string>
+    <string name="badge_free">무료</string>
+    <string name="badge_active">활성</string>
+    <string name="badge_free_plan">무료 플랜</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_continue">계속</string>
+    <string name="action_remove">삭제</string>
+    <string name="action_restore">복원</string>
+    <string name="action_unlock">잠금 해제</string>
+    <string name="action_offline">오프라인</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">주택담보대출</string>
+    <string name="category_auto_loan">자동차 할부</string>
+    <string name="category_student_loan">학자금 대출</string>
+    <string name="category_credit_card">신용카드</string>
+    <string name="category_personal_loan">신용대출</string>
+    <string name="category_medical">의료비</string>
+    <string name="category_other">기타</string>
+
+    <string name="strategy_snowball">스노우볼</string>
+    <string name="strategy_snowball_desc">작은 잔액부터 상환해 빠른 성취감 확보</string>
+    <string name="strategy_avalanche">애벌랜치</string>
+    <string name="strategy_avalanche_desc">고금리부터 상환해 총 이자 최소화</string>
+    <string name="strategy_custom">사용자 지정 순서</string>
+    <string name="strategy_custom_desc">직접 정렬한 개인 우선순위 목록</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">프로스트 라이트</string>
+    <string name="theme_dark">피오르 다크</string>
+
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_cycle">매월</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_cycle">매년 ($2.08/월)</string>
+    <string name="plan_yearly_badge" formatted="false">48% 할인</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_lifetime_cycle">1회 결제 잠금 해제</string>
+    <string name="plan_lifetime_badge">최고 가치</string>
+
+    <string name="duration_debt_free">완납</string>
+    <string name="duration_years_months">%1$d년 %2$d개월</string>
+    <string name="duration_years">%1$d년</string>
+    <string name="duration_months">%1$d개월</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">첫 해빙</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% 상환</string>
+    <string name="milestone_quarter_thaw_title">25% 돌파</string>
+    <string name="milestone_first_cleared_title">첫 계좌 완납</string>
+    <string name="milestone_halfway_title">절반 달성</string>
+    <string name="milestone_debt_free_title">빙하 완전 해빙</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">빙하 해빙 지평선 일러스트</string>
+    <string name="cd_payoff_horizon_chart">기준 %1$d개월과 %2$s %3$d개월을 비교하는 상환 차트</string>
+    <string name="chart_mo_date">%1$d개월차 (%2$s)</string>
+    <string name="chart_plan_vs_base">플랜: %1$s vs 기준: %2$s</string>
+    <string name="chart_start_balance">시작: %1$s</string>
+    <string name="chart_drag_to_scrub">드래그하여 탐색</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">최소 납부 (%1$s)</string>
+    <string name="chart_legend_shaved">단축</string>
+    <string name="cd_thaw_progress_ring">원금 %1$s 상환</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">%1$s 삭제할까요?</string>
+    <string name="dialog_remove_debt_body">로컬 장부에서 해당 부채 계좌와 납부 기록을 삭제합니다.</string>
+    <string name="ledger_accounts_header">부채 계좌 (%1$d)</string>
+    <string name="ledger_min_per_month">최소/월 %1$s</string>
+    <string name="onboarding_title" formatted="false">은행 로그인 없음. 100% 오프라인.</string>
+    <string name="onboarding_body">잔액은 기기에만 저장됩니다. 스노우볼 vs 애벌랜치를 비교해 상환 기간을 수년 단축하세요.</string>
+    <string name="action_add_debt">부채 추가</string>
+    <string name="action_try_sample">샘플 체험</string>
+    <string name="ledger_remaining_principal">남은 원금</string>
+    <string name="ledger_no_debts_yet">부채 없음</string>
+    <string name="ledger_debt_free_bang">무부채 달성!</string>
+    <string name="metric_debt_free">완납 예정</string>
+    <string name="metric_interest_saved">절약 이자</string>
+    <string name="cd_unlocked">잠금 해제됨</string>
+    <string name="cd_empty_ledger_horizon">빈 부채 장부 지평선</string>
+    <string name="empty_ledger_title">오프라인 장부 시작하기</string>
+    <string name="empty_ledger_body">은행 연동 없이 신용카드, 자동차·학자금·주택담보대출을 추가하세요.</string>
+    <string name="action_add_first_debt">첫 부채 추가</string>
+    <string name="action_load_sample">샘플 불러오기</string>
+    <string name="ledger_category_apr">%1$s  •  연이율 %2$s</string>
+    <string name="ledger_min_payment_short">최소 %1$s/월</string>
+    <string name="status_paid_off">완납</string>
+    <string name="action_log_payment">납부 기록</string>
+    <string name="cd_move_priority_up">우선순위 올리기</string>
+    <string name="cd_move_priority_down">우선순위 내리기</string>
+    <string name="cd_edit_debt">%1$s 편집</string>
+    <string name="cd_delete_debt">%1$s 삭제</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">상환 스케줄</string>
+    <string name="plan_total_months">총 %1$d개월</string>
+    <string name="plan_empty_schedule_hint">장부 탭에서 부채를 추가하면 정확한 월별 상환표가 생성됩니다.</string>
+    <string name="plan_schedule_truncated">총 %2$d개월 중 처음 %1$d개월 표시 중. 전체 표는 PDF 또는 CSV로 내보내세요.</string>
+    <string name="plan_comparison_title">스노우볼 vs 애벌랜치</string>
+    <string name="plan_snowball_subtitle">최소 잔액 우선</string>
+    <string name="plan_avalanche_subtitle">최고 금리 우선</string>
+    <string name="plan_avalanche_saves_more">애벌랜치 방식이 스노우볼보다 이자를 %1$s 더 절약합니다.</string>
+    <string name="plan_snowball_saves_more">이 포트폴리오에서는 스노우볼 방식이 이자를 %1$s 더 절약합니다.</string>
+    <string name="plan_strategies_identical">현재 부채에서는 두 전략의 총 이자가 동일합니다.</string>
+    <string name="plan_interest_amount">이자 %1$s</string>
+    <string name="action_export_pdf">PDF 상환표</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">잔액 %1$s</string>
+    <string name="plan_row_principal">원금 %1$s</string>
+    <string name="plan_row_interest">이자 %1$s</string>
+    <string name="plan_row_paid_off">완납: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro 가속기</string>
+    <string name="sim_pro_banner_body">추가 납부 슬라이더, 일시불 상환, 격주 상환 가속기, 대환 손익분기점, PDF/CSV 내보내기 및 AI 전략가를 잠금 해제하세요.</string>
+    <string name="action_compare_plans_unlock">플랜 비교 및 잠금 해제</string>
+    <string name="sim_extra_monthly_title">월간 추가 납부액</string>
+    <string name="sim_extra_monthly_value">+%1$s/월</string>
+    <string name="sim_metric_shaved">단축</string>
+    <string name="sim_metric_saved">절약액</string>
+    <string name="sim_biweekly_title">주택·자동차 격주 상환 가속기</string>
+    <string name="sim_biweekly_subtitle">연 26회 반액 납부 시뮬레이션 (매년 1개월분 추가 상환).</string>
+    <string name="sim_windfalls_header">일시불 여유자금 (%1$d)</string>
+    <string name="action_add_windfall">여유자금 추가</string>
+    <string name="sim_windfall_row_subtitle">%1$d개월차  •  %2$s</string>
+    <string name="cd_remove_windfall">여유자금 삭제</string>
+    <string name="sim_ai_title">AI 부채 청산 전략가</string>
+    <string name="sim_ai_generate">전략 플랜 생성</string>
+    <string name="sim_ai_unlock">AI 전략가 잠금 해제 (Pro)</string>
+    <string name="sim_ai_next_step">다음 단계: %1$s</string>
+    <string name="sim_refinance_title">대환 대출 및 잔액 이전 손익분기점</string>
+    <string name="sim_refinance_unlock">Pro 잠금 해제 후 설정</string>
+    <string name="sim_breakeven_months">%1$d개월</string>
+    <string name="sim_no_breakeven">손익분기 없음</string>
+    <string name="sim_metric_monthly_delta">월 납부 차액</string>
+    <string name="sim_metric_breakeven">손익분기점</string>
+    <string name="sim_metric_net_lifetime">총 순절약</string>
+    <string name="label_balance_dollars">잔액 ($)</string>
+    <string name="label_new_apr_percent" formatted="false">새 금리 %</string>
+    <string name="label_fees_dollars">수수료 ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">계정 만들기</string>
+    <string name="auth_title_sign_in">로그인</string>
+    <string name="auth_error_forgot_email_required">비밀번호를 재설정하려면 먼저 위에 이메일을 입력하세요.</string>
+    <string name="action_continue_without_account">계정 없이 계속 (오프라인 모드)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw 클라우드 동기화</string>
+    <string name="auth_hero_title">선택적 암호화 클라우드 동기화</string>
+    <string name="auth_hero_body" formatted="false">기기 간 부채 장부를 백업하세요. DebtThaw는 은행 로그인 없이 항상 100% 오프라인으로 작동합니다.</string>
+    <string name="action_continue_with_google">Google로 계속</string>
+    <string name="auth_divider_or_email">또는 이메일로</string>
+    <string name="label_name_optional">이름 (선택)</string>
+    <string name="label_email_address">이메일 주소</string>
+    <string name="label_password_min6">비밀번호 (최소 6자)</string>
+    <string name="label_password">비밀번호</string>
+    <string name="cd_hide_password">비밀번호 숨기기</string>
+    <string name="cd_show_password">비밀번호 표시</string>
+    <string name="action_create_cloud_account">클라우드 계정 만들기</string>
+    <string name="action_sign_in_email">이메일로 로그인</string>
+    <string name="action_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_foss_title" formatted="false">100% 오프라인 에디션</string>
+    <string name="auth_foss_body">이 오픈소스 빌드는 모든 데이터를 기기에만 저장합니다. 설정의 AES-256-GCM 암호화 백업으로 안전하게 이전하세요.</string>
+    <string name="action_return_offline_ledger">오프라인 장부로 돌아가기</string>
+    <string name="auth_err_invalid_email">유효한 이메일 주소를 입력하세요.</string>
+    <string name="auth_err_empty_password">비밀번호를 입력하세요.</string>
+    <string name="auth_err_short_password">비밀번호는 최소 6자 이상이어야 합니다.</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw 플랜</string>
+    <string name="cta_pro_active">Pro 활성 — %1$s 선택됨</string>
+    <string name="cta_upgrade_live">Pro로 업그레이드 (%1$s)</string>
+    <string name="cta_unlock_pro">DebtThaw Pro 잠금 해제 (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro 지평선</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw 무료</string>
+    <string name="plan_hero_pro_body">모든 상환 시뮬레이터, 여유자금, 대환 분석, 암호화 백업 및 PDF/CSV 내보내기가 활성화되었습니다 (%1$s).</string>
+    <string name="plan_hero_free_body">스노우볼 및 애벌랜치 추적은 평생 무료입니다. 추가 상환 시뮬레이션 및 암호화 내보내기를 위해 업그레이드하세요.</string>
+    <string name="subscription_choose_plan">플랜 선택</string>
+    <string name="subscription_free_vs_pro">무료 vs Pro</string>
+    <string name="label_free">무료</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">무료 포함</string>
+    <string name="cd_not_in_free">무료 미포함</string>
+    <string name="cd_included_pro">Pro 포함</string>
+    <string name="sub_feat_unlimited_debts">무제한 부채 계좌 (은행 로그인 없음)</string>
+    <string name="sub_feat_snowball_avalanche">스노우볼 vs 애벌랜치 &amp; 상환 차트</string>
+    <string name="sub_feat_payment_logs">납부 기록, 마일스톤 &amp; Glance 위젯</string>
+    <string name="sub_feat_extra_slider">추가 납부 슬라이더 &amp; 일시불 여유자금</string>
+    <string name="sub_feat_biweekly">주택·자동차 격주 상환 가속기</string>
+    <string name="sub_feat_refinance">대환 대출 및 잔액 이전 손익분기점</string>
+    <string name="sub_feat_custom_exports">사용자 지정 순서, PDF &amp; CSV 내보내기</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM 금고 &amp; AI 부채 전략가</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_manage_in_play">Play에서 관리</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">앱 언어 선택</string>
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_signed_in_account_fallback">로그인된 계정</string>
+    <string name="dialog_clear_cache_title">내보내기 캐시를 비울까요?</string>
+    <string name="dialog_clear_cache_body">앱 캐시의 임시 PDF, CSV 및 금고 파일을 삭제합니다. 부채 장부는 유지됩니다.</string>
+    <string name="action_clear_cache">캐시 비우기</string>
+    <string name="dialog_clear_local_title">모든 로컬 부채를 삭제할까요?</string>
+    <string name="dialog_clear_local_body">이 기기에 저장된 모든 부채, 납부 기록, 여유자금을 영구적으로 삭제합니다.</string>
+    <string name="action_erase_local_data">로컬 데이터 삭제</string>
+    <string name="settings_data_privacy_title">데이터 및 개인정보</string>
+    <string name="settings_vault_subtitle">AES-256-GCM 암호화 로컬 백업 (PBKDF2-HMAC-SHA256).</string>
+    <string name="label_vault_passphrase">금고 암호 (최소 6자)</string>
+    <string name="label_paste_backup_envelope">복원할 DT1:... 백업 봉투 붙여넣기</string>
+    <string name="action_encrypt_export">암호화 및 내보내기</string>
+    <string name="action_unlock_pro">Pro 잠금 해제</string>
+    <string name="action_erase_local">로컬 삭제</string>
+    <string name="settings_err_no_store">이 기기에 스토어 앱이 없습니다.</string>
+    <string name="settings_share_text">은행 로그인 없는 오프라인 스노우볼·애벌랜치 부채 계산기 DebtThaw로 프라이버시를 지키며 상환 계획을 세우세요: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — 오프라인 부채 상환 플래너</string>
+    <string name="settings_share_chooser">DebtThaw 공유</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) 피드백</string>
+    <string name="settings_err_no_email">이메일 앱을 찾을 수 없습니다. GitHub Issues로 문의하세요.</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% 오프라인 로컬 저장소</string>
+    <string name="settings_foss_offline_body">이 오픈소스 에디션은 네트워크 권한 없이 완전히 오프라인으로 실행됩니다. 기기 간 이동은 아래 암호화 백업 금고를 이용하세요.</string>
+    <string name="settings_account_cloud_title">계정 및 클라우드 동기화</string>
+    <string name="settings_account_cloud_body" formatted="false">선택적 암호화 클라우드 백업으로 기기 간 부채와 플랜을 동기화합니다. 장부는 항상 100% 오프라인으로 작동합니다.</string>
+    <string name="action_sign_in_create">로그인 / 계정 만들기</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="action_log_out">로그아웃</string>
+    <string name="action_delete_account">계정 삭제</string>
+    <string name="sync_status_syncing">장부 동기화 중…</string>
+    <string name="sync_status_last_synced">최근 동기화 %1$s (%2$d건)</string>
+    <string name="sync_status_ready">분리된 클라우드 금고에 동기화 준비됨</string>
+    <string name="settings_free_plan_title">DebtThaw 무료 플랜</string>
+    <string name="settings_pro_plan_desc">모든 시뮬레이터, 대환 분석, PDF/CSV 및 암호화 금고 활성.</string>
+    <string name="settings_free_plan_desc">추가 납부 시뮬레이터, 여유자금 및 암호화 내보내기를 위해 업그레이드하세요.</string>
+    <string name="action_manage_plan_features">플랜 및 기능 관리</string>
+    <string name="settings_preferences_title">앱 환경설정</string>
+    <string name="settings_theme_label">테마</string>
+    <string name="settings_default_strategy_label">기본 상환 전략</string>
+    <string name="settings_dynamic_color_title">Material You 동적 색상</string>
+    <string name="settings_dynamic_color_subtitle">Nordic Ledger 팔레트 유지를 위해 기본 비활성화됨.</string>
+    <string name="settings_haptics_title">차트 스크럽 햅틱</string>
+    <string name="settings_haptics_subtitle">상환 지평선 차트를 드래그할 때 미세한 진동 피드백.</string>
+    <string name="settings_about_title">정보 및 성장</string>
+    <string name="action_rate">평가</string>
+    <string name="action_share">공유</string>
+    <string name="action_send_feedback">의견 보내기</string>
+    <string name="action_licenses">라이선스</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">은행 로그인 없음, 광고 없음, 추적 없음. Apache-2.0 오픈소스.</string>
+    <string name="settings_dev_preview_title">개발자 및 등급 미리보기</string>
+    <string name="cd_collapse">접기</string>
+    <string name="cd_expand">펼치기</string>
+    <string name="settings_pro_preview_active">Pro 미리보기 활성</string>
+    <string name="settings_free_tier_active">무료 등급 활성</string>
+    <string name="settings_dev_preview_subtitle">QA 검증을 위해 로컬에서 무료/Pro 등급을 전환합니다.</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">부채 계좌 추가</string>
+    <string name="sheet_edit_debt_title">부채 계좌 편집</string>
+    <string name="action_save_debt">저장</string>
+    <string name="label_account_name_hint">계좌명 (예: 비자 플래티넘)</string>
+    <string name="label_current_balance_dollars">현재 잔액 ($)</string>
+    <string name="label_apr_percent" formatted="false">연이율 (%)</string>
+    <string name="label_min_payment_dollars">월 최소 납부액 ($)</string>
+    <string name="err_debt_name">계좌 이름을 입력하세요.</string>
+    <string name="err_debt_balance">유효한 양수 잔액을 입력하세요.</string>
+    <string name="err_debt_apr" formatted="false">0%에서 100% 사이의 이율을 입력하세요.</string>
+    <string name="err_debt_min_payment">유효한 월 최소 납부액을 입력하세요.</string>
+    <string name="sheet_log_payment_title">납부 기록 — %1$s</string>
+    <string name="sheet_current_balance_value">현재 잔액: %1$s</string>
+    <string name="label_payment_amount_dollars">납부 금액 ($)</string>
+    <string name="label_mark_extra_principal">추가 원금 상환으로 표시</string>
+    <string name="label_note_optional">메모 (선택)</string>
+    <string name="err_payment_amount">유효한 양수 납부액을 입력하세요.</string>
+    <string name="default_windfall_label">세금 환급</string>
+    <string name="err_windfall_label">이 여유자금의 라벨을 입력하세요.</string>
+    <string name="err_windfall_amount">유효한 양수 금액을 입력하세요.</string>
+    <string name="err_windfall_month">1에서 360 사이의 목표 월을 입력하세요.</string>
+    <string name="sheet_add_windfall_title">일시불 여유자금 예약</string>
+    <string name="label_windfall_hint">라벨 (예: 보너스, 환급금)</string>
+    <string name="label_amount_dollars">금액 ($)</string>
+    <string name="label_in_month_num">목표 월 #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">클라우드 동기화에서 로그아웃할까요?</string>
+    <string name="dialog_logout_body">부채, 납부 내역 및 로컬 백업은 기기에 안전하게 보관됩니다. 다시 로그인할 때까지 동기화가 일시 중지됩니다.</string>
+    <string name="dialog_delete_step1_title">클라우드 계정을 삭제할까요?</string>
+    <string name="dialog_delete_step1_body">DebtThaw 클라우드 계정(%1$s)과 분리된 데이터베이스의 모든 동기화 백업 및 설정을 영구 삭제합니다.</string>
+    <string name="dialog_delete_step1_local_note">로컬 데이터를 별도로 삭제하지 않는 한 기기 내 장부는 그대로 유지됩니다.</string>
+    <string name="action_keep_account">계정 유지</string>
+    <string name="dialog_delete_step2_title">영구 삭제 확인</string>
+    <string name="dialog_delete_step2_body">이 작업은 되돌릴 수 없습니다. 클라우드 계정을 영구 삭제하려면 아래에 DELETE를 입력하세요.</string>
+    <string name="label_type_delete">DELETE 입력</string>
+    <string name="action_deleting">삭제 중…</string>
+    <string name="action_delete_forever">영구 삭제</string>
+    <string name="dialog_reauth_title">로그인 확인</string>
+    <string name="label_current_password">현재 비밀번호</string>
+    <string name="action_verifying">확인 중…</string>
+    <string name="action_verify_google">Google로 인증</string>
+    <string name="action_verify_delete">인증 후 삭제</string>
+    <string name="legal_privacy_policy">개인정보 처리방침</string>
+    <string name="legal_terms_of_service">이용약관</string>
+    <string name="legal_open_source_licenses">오픈소스 라이선스</string>
+
+    <string name="privacy_h1">1. 오프라인 우선 &amp; 은행 로그인 없음</string>
+    <string name="privacy_b1">DebtThaw는 은행 자격 증명, 계좌 번호 또는 외부 연동을 요구하지 않습니다. 모든 부채, 납부 및 여유자금 기록은 기기의 SQLite에 저장됩니다.</string>
+    <string name="privacy_h2">2. 광고 제로 &amp; 추적 제로</string>
+    <string name="privacy_b2">DebtThaw에는 광고 SDK, 행동 분석 및 원격 측정이 없습니다. FOSS 빌드에는 네트워크 권한이 없습니다.</string>
+    <string name="privacy_h3">3. 선택적 클라우드 동기화 (Google Play 전용)</string>
+    <string name="privacy_b3">Google Play 버전에서 Google 또는 이메일로 로그인하면 계정이 전용 인증 테넌트에 격리되며 암호화된 스냅샷은 Firestore의 사용자 ID 아래에만 저장됩니다.</string>
+    <string name="privacy_h4">4. 계정 및 데이터 삭제</string>
+    <string name="privacy_b4">언제든지 로그아웃(로컬 데이터 유지)하거나 설정 -&gt; 계정 -&gt; 계정 삭제에서 클라우드 계정과 데이터를 영구 삭제할 수 있습니다.</string>
+
+    <string name="terms_h1">1. 교육 및 계획 목적</string>
+    <string name="terms_b1">DebtThaw는 개인 재무 계획을 위한 상환 스케줄, 스노우볼/애벌랜치 비교 및 대환 손익분기점 추정을 제공합니다. 금융, 세무 또는 법률 자문이 아닙니다.</string>
+    <string name="terms_h2">2. 사용자 책임</string>
+    <string name="terms_b2">일시 상환이나 대환을 진행하기 전에 정확한 상환액, 금리 및 중도상환 조건을 금융기관에 직접 확인하세요.</string>
+    <string name="terms_h3">3. 구독 및 결제</string>
+    <string name="terms_b3">선택적 DebtThaw Pro 기능은 Google Play에서 관리되는 월간, 연간 또는 평생 플랜으로 제공됩니다. Google Play 정기 결제에서 언제든 복원하거나 해지할 수 있습니다.</string>
+    <string name="terms_h4">4. 오픈소스 라이선스</string>
+    <string name="terms_b4">DebtThaw는 Apache License, Version 2.0에 따라 라이선스가 부여된 오픈소스 소프트웨어입니다.</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (로컬 내장)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">부채 추가</string>
+    <string name="widget_debt_free_line">완납 예정: %1$s</string>
+    <string name="widget_thawed_line">원금 %1$d%% 상환  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — 상환 스케줄</string>
+    <string name="pdf_summary">전략: %1$s  |  완납 예정: %2$s  |  총 이자: %3$s</string>
+    <string name="pdf_col_mo">월</string>
+    <string name="pdf_col_date">날짜</string>
+    <string name="pdf_col_payment">납부액</string>
+    <string name="pdf_col_principal">원금</string>
+    <string name="pdf_col_interest">이자</string>
+    <string name="pdf_col_remaining">잔액</string>
+    <string name="pdf_footer">%1$d / %2$d 페이지 — 오프라인 Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s 저장됨</string>
+    <string name="msg_debt_removed">부채가 삭제됨</string>
+    <string name="msg_logged_payment">%1$s 납부가 기록됨</string>
+    <string name="msg_loaded_sample">샘플 부채 3개를 오프라인으로 불러옴</string>
+    <string name="msg_added_windfall">%1$s 여유자금 추가됨</string>
+    <string name="msg_export_failed">내보내기 실패: %1$s</string>
+    <string name="msg_signed_out">로그아웃됨. 로컬 부채는 기기에 안전하게 보관됩니다.</string>
+    <string name="msg_backup_ready">AES-256-GCM 암호화 백업 준비 완료</string>
+    <string name="msg_backup_failed">백업 암호화 실패</string>
+    <string name="msg_restored_debts">부채 계좌 %1$d개 복원됨</string>
+    <string name="msg_restore_failed">복원 실패: 암호가 잘못되었거나 금고가 유효하지 않음</string>
+    <string name="msg_pro_activated">DebtThaw Pro 활성화됨</string>
+    <string name="msg_switched_free">무료 플랜으로 전환됨</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) 잠금 해제됨</string>
+    <string name="msg_checkout_failed">결제를 시작할 수 없음</string>
+    <string name="msg_pro_restored">Pro 권한이 복원됨</string>
+    <string name="msg_no_pro_purchase">활성 Pro 구매 내역이 없음</string>
+    <string name="msg_cleared_cache">임시 내보내기 캐시를 비움</string>
+    <string name="msg_clear_cache_failed">캐시를 비울 수 없음</string>
+    <string name="msg_cleared_local_data">모든 로컬 부채 계좌를 삭제함</string>
+    <string name="msg_signed_in_as">%1$s님으로 로그인됨</string>
+    <string name="msg_sign_in_failed">지금은 로그인할 수 없습니다.</string>
+    <string name="msg_reset_sent">%1$s 계정이 존재하면 재설정 링크가 전송되었습니다.</string>
+    <string name="msg_reset_failed">비밀번호 재설정 이메일을 보낼 수 없습니다.</string>
+    <string name="msg_sign_in_to_sync">암호화된 장부를 클라우드에 동기화하려면 로그인하세요.</string>
+    <string name="msg_synced_to_cloud">부채 %1$d개 클라우드에 동기화됨</string>
+    <string name="msg_cloud_sync_failed">클라우드 동기화 실패</string>
+    <string name="msg_no_cloud_backup">이 계정의 클라우드 백업이 아직 없습니다.</string>
+    <string name="msg_restored_from_cloud">클라우드에서 부채 %1$d개 복원됨</string>
+    <string name="msg_cloud_restore_failed">클라우드 백업을 복원할 수 없음</string>
+    <string name="msg_cloud_account_deleted">클라우드 계정 및 동기화 데이터 삭제됨. 로컬 데이터 유지.</string>
+    <string name="msg_verification_failed">인증에 실패했습니다. 다시 시도하세요.</string>
+    <string name="msg_unlock_pro_ai">AI 부채 전략가를 사용하려면 DebtThaw Pro를 잠금 해제하세요</string>
+    <string name="msg_generate_plan_failed">플랜을 생성할 수 없음</string>
+    <string name="share_pdf_title">상환표 PDF 공유</string>
+    <string name="share_csv_title">상환표 CSV 공유</string>
+    <string name="share_vault_title">암호화 금고 저장</string>
+    <string name="msg_exported_pdf">인쇄용 PDF 내보내기 완료</string>
+    <string name="msg_exported_csv">CSV 스케줄 내보내기 완료</string>
+</resources>

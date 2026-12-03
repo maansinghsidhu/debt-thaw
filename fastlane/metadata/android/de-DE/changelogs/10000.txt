@@ -1,0 +1,1 @@
+Erstveröffentlichung v1.0.0: Offline-Schneeball/Lawinenrechner, Doppelkurven-Diagramm, Zahlungsprotokoll und Glance-Widget.

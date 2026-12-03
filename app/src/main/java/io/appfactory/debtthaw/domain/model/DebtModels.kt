@@ -1,5 +1,7 @@
 package io.appfactory.debtthaw.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.debtthaw.R
 import kotlinx.serialization.Serializable
 import java.time.YearMonth
 
@@ -12,6 +14,20 @@ enum class DebtCategory(val displayName: String, val supportsBiweeklyDefault: Bo
     PERSONAL_LOAN("Personal Loan"),
     MEDICAL("Medical"),
     OTHER("Other"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                MORTGAGE -> R.string.category_mortgage
+                AUTO_LOAN -> R.string.category_auto_loan
+                STUDENT_LOAN -> R.string.category_student_loan
+                CREDIT_CARD -> R.string.category_credit_card
+                PERSONAL_LOAN -> R.string.category_personal_loan
+                MEDICAL -> R.string.category_medical
+                OTHER -> R.string.category_other
+            }
 }
 
 @Serializable
@@ -19,6 +35,25 @@ enum class PayoffStrategy(val displayName: String, val shortDescription: String)
     SNOWBALL("Snowball", "Smallest balance first for fast momentum"),
     AVALANCHE("Avalanche", "Highest APR first to minimize total interest"),
     CUSTOM("Custom Order", "Your personal drag-ordered priority list"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SNOWBALL -> R.string.strategy_snowball
+                AVALANCHE -> R.string.strategy_avalanche
+                CUSTOM -> R.string.strategy_custom
+            }
+
+    @get:StringRes
+    val descriptionRes: Int
+        get() =
+            when (this) {
+                SNOWBALL -> R.string.strategy_snowball_desc
+                AVALANCHE -> R.string.strategy_avalanche_desc
+                CUSTOM -> R.string.strategy_custom_desc
+            }
 }
 
 @Serializable
@@ -26,6 +61,16 @@ enum class ThemeMode(val displayName: String) {
     SYSTEM("System"),
     LIGHT("Frost Light"),
     DARK("Fjord Dark"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SYSTEM -> R.string.theme_system
+                LIGHT -> R.string.theme_light
+                DARK -> R.string.theme_dark
+            }
 }
 
 @Serializable

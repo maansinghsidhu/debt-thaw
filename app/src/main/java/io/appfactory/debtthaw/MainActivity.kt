@@ -1,5 +1,6 @@
 package io.appfactory.debtthaw
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -14,12 +15,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.appfactory.debtthaw.domain.model.ThemeMode
+import io.appfactory.debtthaw.platform.AppLocaleManager
 import io.appfactory.debtthaw.ui.AppRoot
 import io.appfactory.debtthaw.ui.state.DebtThawViewModel
 import io.appfactory.debtthaw.ui.theme.DebtThawTheme
 
 class MainActivity : ComponentActivity() {
     private val shortcutActionState = mutableStateOf<String?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

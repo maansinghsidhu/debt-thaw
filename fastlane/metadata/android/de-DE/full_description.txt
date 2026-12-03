@@ -1,0 +1,20 @@
+Übernehmen Sie mit DebtThaw die volle Kontrolle über Ihre Schuldenfreiheit. Schluss mit Cloud-Trackern und erzwungenen Bank-Logins – DebtThaw arbeitet zu 100 % lokal auf Ihrem Gerät, völlig werbefrei und privat.
+
+Ob Kreditkarten, Studien-, Auto- oder Immobilienkredite: DebtThaw bietet präzise Werkzeuge, um Ihren Weg aus den Schulden zu beschleunigen.
+
+### Hauptfunktionen (Gratis-Stufe – 100 % offline & werbefrei)
+- **Kein Bank-Login erforderlich**: Erfassen Sie Kredite manuell und behalten Sie Ihre Finanzdaten privat auf dem Gerät.
+- **Schneeball- & Lawinen-Strategien**: Vergleichen Sie direkt, ob kleinste Salden zuerst (Schneeball) oder höchste Zinsen zuerst (Lawine) mehr Zeit und Geld sparen.
+- **Doppelkurven-Tilgungsdiagramm**: Visualisieren Sie Basis- vs. beschleunigten Verlauf inklusive Monats-Tilgungsplan.
+- **Zahlungsprotokoll & Fortschrittsringe**: Erfassen Sie Sondertilgungen, feiern Sie Meilensteine und beobachten Sie den Schuldenabbau in Echtzeit.
+- **Glance-Startbildschirm-Widget**: Ihr schuldenfreies Zieldatum und der getilgte Anteil immer im Blick.
+
+### DebtThaw Pro Funktionen
+- **Sondertilgungs- & Einmalzahlungs-Simulator**: Testen Sie monatliche Zusatzraten oder unerwartete Geldzuflüsse.
+- **Umschuldungs-Breakeven-Rechner**: Vergleichen Sie Gebühren mit langfristigen Zinsersparnissen.
+- **Eigene Prioritäten & 14-Tage-Turbo**: Sortieren Sie Kredite frei oder simulieren Sie 26 halbe Raten pro Jahr.
+- **AES-256-GCM-verschlüsselte Backups**: Sichern Sie Daten per Passwort und exportieren Sie PDF- oder CSV-Pläne.
+- **KI-Schuldenstratege**: Intelligente Empfehlungen zur optimalen Ratenverteilung.
+
+### Datenschutz & Open-Source-Garantie
+DebtThaw steht für maximale Transparenz: keine Tracking-SDKs, keine Cloud-Pflicht und zu 100 % Open Source unter Apache 2.0.

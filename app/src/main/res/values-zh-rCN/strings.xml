@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">债务消融</string>
+    <string name="widget_name">DebtThaw 还款展望</string>
+    <string name="widget_description">离线追踪您的还清债务目标日期及本金偿还进度。</string>
+    <string name="shortcut_log_payment_short">记录还款</string>
+    <string name="shortcut_log_payment_long">记录一笔债务还款</string>
+    <string name="shortcut_sim_short">额外还款试算</string>
+    <string name="shortcut_sim_long">打开额外还款模拟器</string>
+    <string name="shortcut_compare_short">雪球 vs 雪崩</string>
+    <string name="shortcut_compare_long">对比滚雪球与雪崩策略</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">账本</string>
+    <string name="nav_plan">计划</string>
+    <string name="nav_simulator">模拟</string>
+    <string name="nav_settings">设置</string>
+    <string name="cd_add_debt">添加债务</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">离线</string>
+    <string name="badge_free">免费</string>
+    <string name="badge_active">已激活</string>
+    <string name="badge_free_plan">免费版</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_back">返回</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_continue">继续</string>
+    <string name="action_remove">移除</string>
+    <string name="action_restore">恢复</string>
+    <string name="action_unlock">解锁</string>
+    <string name="action_offline">离线</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">房贷</string>
+    <string name="category_auto_loan">车贷</string>
+    <string name="category_student_loan">助学贷款</string>
+    <string name="category_credit_card">信用卡</string>
+    <string name="category_personal_loan">个人贷款</string>
+    <string name="category_medical">医疗账单</string>
+    <string name="category_other">其他</string>
+
+    <string name="strategy_snowball">滚雪球</string>
+    <string name="strategy_snowball_desc">先还清最小余额，快速建立还款动力</string>
+    <string name="strategy_avalanche">雪崩法</string>
+    <string name="strategy_avalanche_desc">先还最高年利率，最大限度减少总利息</string>
+    <string name="strategy_custom">自定义顺序</string>
+    <string name="strategy_custom_desc">按您自定义的优先级顺序还款</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">冰霜浅色</string>
+    <string name="theme_dark">峡湾深色</string>
+
+    <string name="plan_monthly_title">月付</string>
+    <string name="plan_monthly_cycle">每月</string>
+    <string name="plan_yearly_title">年付</string>
+    <string name="plan_yearly_cycle">每年 ($2.08/月)</string>
+    <string name="plan_yearly_badge" formatted="false">省 48%</string>
+    <string name="plan_lifetime_title">终身版</string>
+    <string name="plan_lifetime_cycle">一次性买断解锁</string>
+    <string name="plan_lifetime_badge">超值推荐</string>
+
+    <string name="duration_debt_free">无债</string>
+    <string name="duration_years_months">%1$d年%2$d个月</string>
+    <string name="duration_years">%1$d年</string>
+    <string name="duration_months">%1$d个月</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">首次破冰</string>
+    <string name="milestone_ten_percent_title" formatted="false">消融 10%</string>
+    <string name="milestone_quarter_thaw_title">四分之一里程碑</string>
+    <string name="milestone_first_cleared_title">首笔清零</string>
+    <string name="milestone_halfway_title">过半地平线</string>
+    <string name="milestone_debt_free_title">冰川全消</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">冰川消融地平线插画</string>
+    <string name="cd_payoff_horizon_chart">还款曲线图：对比基准 %1$d 个月与 %2$s %3$d 个月</string>
+    <string name="chart_mo_date">第%1$d月 (%2$s)</string>
+    <string name="chart_plan_vs_base">方案: %1$s vs 基准: %2$s</string>
+    <string name="chart_start_balance">起始: %1$s</string>
+    <string name="chart_drag_to_scrub">拖动查看明细</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">仅最低额 (%1$s)</string>
+    <string name="chart_legend_shaved">节省</string>
+    <string name="cd_thaw_progress_ring">已还本金 %1$s</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">移除 %1$s？</string>
+    <string name="dialog_remove_debt_body">这将从您的本地账本中移除该债务账户及其还款记录。</string>
+    <string name="ledger_accounts_header">债务账户 (%1$d)</string>
+    <string name="ledger_min_per_month">最低/月 %1$s</string>
+    <string name="onboarding_title" formatted="false">无需银行登录。100% 离线。</string>
+    <string name="onboarding_body">您的余额仅保留在此设备上。对比滚雪球与雪崩策略，缩短多年还款期。</string>
+    <string name="action_add_debt">添加债务</string>
+    <string name="action_try_sample">试用示例</string>
+    <string name="ledger_remaining_principal">剩余本金</string>
+    <string name="ledger_no_debts_yet">暂无债务</string>
+    <string name="ledger_debt_free_bang">已还清！</string>
+    <string name="metric_debt_free">无债日期</string>
+    <string name="metric_interest_saved">节省利息</string>
+    <string name="cd_unlocked">已解锁</string>
+    <string name="cd_empty_ledger_horizon">空债务账本</string>
+    <string name="empty_ledger_title">开启您的离线债务账本</string>
+    <string name="empty_ledger_body">添加信用卡、车贷、助学贷款或房贷——无需关联任何银行账户。</string>
+    <string name="action_add_first_debt">添加首笔债务</string>
+    <string name="action_load_sample">载入示例</string>
+    <string name="ledger_category_apr">%1$s  •  年利率 %2$s</string>
+    <string name="ledger_min_payment_short">最低 %1$s/月</string>
+    <string name="status_paid_off">已还清</string>
+    <string name="action_log_payment">记录还款</string>
+    <string name="cd_move_priority_up">上移优先级</string>
+    <string name="cd_move_priority_down">下移优先级</string>
+    <string name="cd_edit_debt">编辑 %1$s</string>
+    <string name="cd_delete_debt">删除 %1$s</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">分期摊还明细</string>
+    <string name="plan_total_months">共 %1$d 个月</string>
+    <string name="plan_empty_schedule_hint">请在账本页面添加一笔债务，以生成精确到分的还款计划表。</string>
+    <string name="plan_schedule_truncated">当前显示前 %1$d 个月（共 %2$d 个月）。导出 PDF 或 CSV 可查看完整计划。</string>
+    <string name="plan_comparison_title">滚雪球 vs 雪崩法</string>
+    <string name="plan_snowball_subtitle">最小余额优先</string>
+    <string name="plan_avalanche_subtitle">最高利率优先</string>
+    <string name="plan_avalanche_saves_more">雪崩法比滚雪球多节省 %1$s 利息。</string>
+    <string name="plan_snowball_saves_more">在此组合中，滚雪球比雪崩法多节省 %1$s 利息。</string>
+    <string name="plan_strategies_identical">两种策略对当前债务产生的总利息相同。</string>
+    <string name="plan_interest_amount">利息 %1$s</string>
+    <string name="action_export_pdf">PDF 计划表</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">余额 %1$s</string>
+    <string name="plan_row_principal">本金 %1$s</string>
+    <string name="plan_row_interest">利息 %1$s</string>
+    <string name="plan_row_paid_off">已清零：%1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro 加速器</string>
+    <string name="sim_pro_banner_body">解锁每月额外还款滑块、单笔额外资金、双周还款加速、再融资盈亏平衡、PDF/CSV 导出及 AI 债务顾问。</string>
+    <string name="action_compare_plans_unlock">对比方案并解锁</string>
+    <string name="sim_extra_monthly_title">每月额外还款</string>
+    <string name="sim_extra_monthly_value">+%1$s/月</string>
+    <string name="sim_metric_shaved">缩短</string>
+    <string name="sim_metric_saved">节省</string>
+    <string name="sim_biweekly_title">房贷与车贷双周还款加速</string>
+    <string name="sim_biweekly_subtitle">模拟每年 26 次半额还款（每年多还 1 期全额本金）。</string>
+    <string name="sim_windfalls_header">单笔额外还款 (%1$d)</string>
+    <string name="action_add_windfall">添加资金</string>
+    <string name="sim_windfall_row_subtitle">第 %1$d 个月  •  %2$s</string>
+    <string name="cd_remove_windfall">移除此笔资金</string>
+    <string name="sim_ai_title">AI 债务自由策略师</string>
+    <string name="sim_ai_generate">生成策略方案</string>
+    <string name="sim_ai_unlock">解锁 AI 策略师 (Pro)</string>
+    <string name="sim_ai_next_step">下一步：%1$s</string>
+    <string name="sim_refinance_title">再融资与余额代偿盈亏平衡</string>
+    <string name="sim_refinance_unlock">解锁 Pro 以自定义</string>
+    <string name="sim_breakeven_months">%1$d 个月</string>
+    <string name="sim_no_breakeven">无盈亏平衡</string>
+    <string name="sim_metric_monthly_delta">月供差额</string>
+    <string name="sim_metric_breakeven">回本周期</string>
+    <string name="sim_metric_net_lifetime">净节省总额</string>
+    <string name="label_balance_dollars">余额 ($)</string>
+    <string name="label_new_apr_percent" formatted="false">新利率 %</string>
+    <string name="label_fees_dollars">手续费 ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">创建账户</string>
+    <string name="auth_title_sign_in">登录</string>
+    <string name="auth_error_forgot_email_required">请先在上方输入您的邮箱地址以重置密码。</string>
+    <string name="action_continue_without_account">无需账户继续（离线模式）</string>
+    <string name="cd_glacier_sync_hero">DebtThaw 云端同步</string>
+    <string name="auth_hero_title">可选加密云端同步</string>
+    <string name="auth_hero_body" formatted="false">在多台设备间备份您的债务账本。DebtThaw 始终支持 100% 离线运行，无需银行登录。</string>
+    <string name="action_continue_with_google">使用 Google 继续</string>
+    <string name="auth_divider_or_email">或使用邮箱</string>
+    <string name="label_name_optional">姓名（可选）</string>
+    <string name="label_email_address">电子邮箱</string>
+    <string name="label_password_min6">密码（至少 6 位）</string>
+    <string name="label_password">密码</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="cd_show_password">显示密码</string>
+    <string name="action_create_cloud_account">创建云账户</string>
+    <string name="action_sign_in_email">邮箱登录</string>
+    <string name="action_forgot_password">忘记密码？</string>
+    <string name="auth_foss_title" formatted="false">100% 离线版本</string>
+    <string name="auth_foss_body">此开源版本严格将所有数据保存在本地设备。请在设置中使用 AES-256-GCM 加密本地备份迁移数据。</string>
+    <string name="action_return_offline_ledger">返回离线账本</string>
+    <string name="auth_err_invalid_email">请输入有效的电子邮箱地址。</string>
+    <string name="auth_err_empty_password">请输入密码。</string>
+    <string name="auth_err_short_password">密码长度至少为 6 个字符。</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw 方案</string>
+    <string name="cta_pro_active">Pro 已激活 — 已选 %1$s</string>
+    <string name="cta_upgrade_live">升级至 Pro (%1$s)</string>
+    <string name="cta_unlock_pro">解锁 DebtThaw Pro (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro 地平线</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw 免费版</string>
+    <string name="plan_hero_pro_body">所有加速模拟器、额外资金、再融资分析、加密备份及 PDF/CSV 导出均已解锁 (%1$s)。</string>
+    <string name="plan_hero_free_body">核心滚雪球与雪崩追踪永久免费。升级即可解锁额外还款模拟、大额资金注入及加密导出。</string>
+    <string name="subscription_choose_plan">选择您的方案</string>
+    <string name="subscription_free_vs_pro">免费版 vs Pro</string>
+    <string name="label_free">免费</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">免费版包含</string>
+    <string name="cd_not_in_free">免费版不含</string>
+    <string name="cd_included_pro">Pro 版包含</string>
+    <string name="sub_feat_unlimited_debts">无限债务账户（零银行登录）</string>
+    <string name="sub_feat_snowball_avalanche">滚雪球 vs 雪崩法及还款曲线图</string>
+    <string name="sub_feat_payment_logs">还款记录、里程碑与 Glance 桌面小组件</string>
+    <string name="sub_feat_extra_slider">额外还款滑块与单笔资金注入</string>
+    <string name="sub_feat_biweekly">房贷与车贷双周还款加速器</string>
+    <string name="sub_feat_refinance">再融资与余额代偿盈亏平衡分析</string>
+    <string name="sub_feat_custom_exports">自定义排序、PDF 与 CSV 导出</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM 保险库与 AI 策略师</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_manage_in_play">在 Play 管理</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择应用语言</string>
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_signed_in_account_fallback">已登录账户</string>
+    <string name="dialog_clear_cache_title">清理导出缓存？</string>
+    <string name="dialog_clear_cache_body">移除应用缓存中的临时 PDF、CSV 和保险库文件。您的债务账本不受影响。</string>
+    <string name="action_clear_cache">清理缓存</string>
+    <string name="dialog_clear_local_title">清除所有本地债务？</string>
+    <string name="dialog_clear_local_body">永久清除此设备上存储的所有债务、还款记录和额外资金事件。</string>
+    <string name="action_erase_local_data">清除本地数据</string>
+    <string name="settings_data_privacy_title">数据与隐私</string>
+    <string name="settings_vault_subtitle">AES-256-GCM 加密本地备份 (PBKDF2-HMAC-SHA256)。</string>
+    <string name="label_vault_passphrase">保险库密码（至少 6 位）</string>
+    <string name="label_paste_backup_envelope">粘贴 DT1:... 备份密文以恢复</string>
+    <string name="action_encrypt_export">加密并导出</string>
+    <string name="action_unlock_pro">解锁 Pro</string>
+    <string name="action_erase_local">清除本地</string>
+    <string name="settings_err_no_store">此设备无可用应用商店。</string>
+    <string name="settings_share_text">使用 DebtThaw 私密规划您的无债日期 — 无需银行登录的离线滚雪球与雪崩债务计算器：https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — 离线债务还款规划器</string>
+    <string name="settings_share_chooser">分享 DebtThaw</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) 反馈</string>
+    <string name="settings_err_no_email">未找到邮件应用，请通过 GitHub Issues 联系我们。</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% 离线本地存储</string>
+    <string name="settings_foss_offline_body">此开源版本完全离线运行，无任何网络权限。请使用下方的加密本地备份保险库在设备间迁移数据。</string>
+    <string name="settings_account_cloud_title">账户与云端同步</string>
+    <string name="settings_account_cloud_body" formatted="false">可选的加密云端备份可在设备间同步债务与计划。您的账本始终 100% 离线可用。</string>
+    <string name="action_sign_in_create">登录 / 创建账户</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="action_log_out">退出登录</string>
+    <string name="action_delete_account">删除账户</string>
+    <string name="sync_status_syncing">正在同步账本…</string>
+    <string name="sync_status_last_synced">上次同步 %1$s (%2$d 笔债务)</string>
+    <string name="sync_status_ready">可同步至独立云端保险库</string>
+    <string name="settings_free_plan_title">DebtThaw 免费版</string>
+    <string name="settings_pro_plan_desc">全部模拟器、再融资计算、PDF/CSV 及加密保险库已启用。</string>
+    <string name="settings_free_plan_desc">升级即可使用额外还款模拟器、资金注入及加密导出。</string>
+    <string name="action_manage_plan_features">管理方案与功能</string>
+    <string name="settings_preferences_title">应用偏好</string>
+    <string name="settings_theme_label">主题</string>
+    <string name="settings_default_strategy_label">默认还款策略</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">默认关闭，以保持 Nordic Ledger 配色方案。</string>
+    <string name="settings_haptics_title">图表滑动触感反馈</string>
+    <string name="settings_haptics_subtitle">拖动查看还款曲线时提供细腻触觉提示。</string>
+    <string name="settings_about_title">关于与推广</string>
+    <string name="action_rate">评分</string>
+    <string name="action_share">分享</string>
+    <string name="action_send_feedback">发送反馈</string>
+    <string name="action_licenses">开源许可</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">零银行登录、零广告、零遥测。基于 Apache-2.0 开源。</string>
+    <string name="settings_dev_preview_title">开发者与方案预览</string>
+    <string name="cd_collapse">收起</string>
+    <string name="cd_expand">展开</string>
+    <string name="settings_pro_preview_active">Pro 预览已开启</string>
+    <string name="settings_free_tier_active">免费版运行中</string>
+    <string name="settings_dev_preview_subtitle">在本地切换免费版与 Pro 版以进行 QA 验证。</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">添加债务账户</string>
+    <string name="sheet_edit_debt_title">编辑债务账户</string>
+    <string name="action_save_debt">保存债务</string>
+    <string name="label_account_name_hint">账户名称（如 Visa 白金卡）</string>
+    <string name="label_current_balance_dollars">当前余额 ($)</string>
+    <string name="label_apr_percent" formatted="false">年利率 (%)</string>
+    <string name="label_min_payment_dollars">最低还款 ($)</string>
+    <string name="err_debt_name">请输入账户名称。</string>
+    <string name="err_debt_balance">请输入有效的正数余额。</string>
+    <string name="err_debt_apr" formatted="false">请输入 0% 到 100% 之间的年利率。</string>
+    <string name="err_debt_min_payment">请输入有效的每月最低还款额。</string>
+    <string name="sheet_log_payment_title">记录还款 — %1$s</string>
+    <string name="sheet_current_balance_value">当前余额：%1$s</string>
+    <string name="label_payment_amount_dollars">还款金额 ($)</string>
+    <string name="label_mark_extra_principal">标记为额外本金还款</string>
+    <string name="label_note_optional">备注（可选）</string>
+    <string name="err_payment_amount">请输入有效的正数还款金额。</string>
+    <string name="default_windfall_label">退税</string>
+    <string name="err_windfall_label">请输入此笔资金的名称。</string>
+    <string name="err_windfall_amount">请输入有效的正数金额。</string>
+    <string name="err_windfall_month">请输入 1 到 360 之间的目标月份。</string>
+    <string name="sheet_add_windfall_title">安排单笔额外还款</string>
+    <string name="label_windfall_hint">名称（如 奖金、退税）</string>
+    <string name="label_amount_dollars">金额 ($)</string>
+    <string name="label_in_month_num">所在月份 #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">退出云端同步？</string>
+    <string name="dialog_logout_body">您的债务、还款历史和本地备份会安全保留在此设备上。在您重新登录前，云同步将暂停。</string>
+    <string name="dialog_delete_step1_title">删除云端账户？</string>
+    <string name="dialog_delete_step1_body">这将永久删除您的 DebtThaw 云账户 (%1$s)，并从独立数据库中移除所有同步备份和偏好设置。</string>
+    <string name="dialog_delete_step1_local_note">除非您单独清除本地数据，否则本地账本将保持完整。</string>
+    <string name="action_keep_account">保留账户</string>
+    <string name="dialog_delete_step2_title">确认永久删除</string>
+    <string name="dialog_delete_step2_body">此操作无法撤销。请在下方输入 DELETE 以永久删除您的云账户。</string>
+    <string name="label_type_delete">输入 DELETE</string>
+    <string name="action_deleting">正在删除…</string>
+    <string name="action_delete_forever">永久删除</string>
+    <string name="dialog_reauth_title">验证您的登录</string>
+    <string name="label_current_password">当前密码</string>
+    <string name="action_verifying">正在验证…</string>
+    <string name="action_verify_google">使用 Google 验证</string>
+    <string name="action_verify_delete">验证并删除</string>
+    <string name="legal_privacy_policy">隐私政策</string>
+    <string name="legal_terms_of_service">服务条款</string>
+    <string name="legal_open_source_licenses">开源许可</string>
+
+    <string name="privacy_h1">1. 离线优先与零银行登录</string>
+    <string name="privacy_b1">DebtThaw 从不索取银行凭据、账号或第三方聚合登录。所有债务记录、还款日志和资金计划均本地存储在设备 SQLite 数据库中。</string>
+    <string name="privacy_h2">2. 零广告与零跟踪</string>
+    <string name="privacy_b2">DebtThaw 不含任何广告 SDK、行为分析或遥测。FOSS 开源版没有任何网络权限。</string>
+    <string name="privacy_h3">3. 可选云端同步（仅 Google Play 版）</string>
+    <string name="privacy_b3">若您在 Google Play 版中选择使用 Google 或邮箱登录，您的账户将隔离于 DebtThaw 专用身份验证租户，加密账本快照仅存储在专属 Firestore 数据库的您的用户 ID 下。</string>
+    <string name="privacy_h4">4. 账户与数据删除</string>
+    <string name="privacy_b4">您可随时退出登录（保留本地数据）或在 设置 -&gt; 账户 -&gt; 删除账户 中永久删除云账户及所有同步数据。</string>
+
+    <string name="terms_h1">1. 教育与规划用途</string>
+    <string name="terms_b1">DebtThaw 提供的数学摊还表、雪球/雪崩对比及再融资估算仅用于个人规划，不构成财务、税务或法律建议。</string>
+    <string name="terms_h2">2. 用户责任</string>
+    <string name="terms_b2">在进行大额提前还款或再融资前，请务必直接向贷款机构核实结清金额、年利率及提前还款条款。</string>
+    <string name="terms_h3">3. 订阅与计费</string>
+    <string name="terms_b3">可选的 DebtThaw Pro 功能通过 Google Play 提供月付、年付或终身方案。您可随时在 Google Play 订阅管理中恢复或取消。</string>
+    <string name="terms_h4">4. 开源许可</string>
+    <string name="terms_b4">DebtThaw 是依据 Apache License 2.0 发布的开源软件。</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1（本地内置）</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">添加债务</string>
+    <string name="widget_debt_free_line">无债日期: %1$s</string>
+    <string name="widget_thawed_line">本金已还 %1$d%%  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — 分期摊还计划表</string>
+    <string name="pdf_summary">策略: %1$s  |  无债日期: %2$s  |  总利息: %3$s</string>
+    <string name="pdf_col_mo">期数</string>
+    <string name="pdf_col_date">日期</string>
+    <string name="pdf_col_payment">还款额</string>
+    <string name="pdf_col_principal">本金</string>
+    <string name="pdf_col_interest">利息</string>
+    <string name="pdf_col_remaining">剩余本金</string>
+    <string name="pdf_footer">第 %1$d 页，共 %2$d 页 — 离线 Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">已保存 %1$s</string>
+    <string name="msg_debt_removed">已移除债务</string>
+    <string name="msg_logged_payment">已记录 %1$s 还款</string>
+    <string name="msg_loaded_sample">已离线载入 3 笔示例债务</string>
+    <string name="msg_added_windfall">已添加 %1$s 资金</string>
+    <string name="msg_export_failed">导出失败：%1$s</string>
+    <string name="msg_signed_out">已退出登录。本地债务仍安全保留在此设备上。</string>
+    <string name="msg_backup_ready">AES-256-GCM 加密备份已就绪</string>
+    <string name="msg_backup_failed">备份加密失败</string>
+    <string name="msg_restored_debts">已恢复 %1$d 个债务账户</string>
+    <string name="msg_restore_failed">恢复失败：密码错误或保险库无效</string>
+    <string name="msg_pro_activated">DebtThaw Pro 已激活</string>
+    <string name="msg_switched_free">已切换至免费版</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) 已解锁</string>
+    <string name="msg_checkout_failed">无法启动结账</string>
+    <string name="msg_pro_restored">Pro 权限已恢复</string>
+    <string name="msg_no_pro_purchase">未找到有效的 Pro 购买记录</string>
+    <string name="msg_cleared_cache">已清理临时导出缓存</string>
+    <string name="msg_clear_cache_failed">无法清理导出缓存</string>
+    <string name="msg_cleared_local_data">已清除所有本地债务账户</string>
+    <string name="msg_signed_in_as">已登录为 %1$s</string>
+    <string name="msg_sign_in_failed">暂时无法登录。</string>
+    <string name="msg_reset_sent">如果 %1$s 存在账户，已发送重置链接。</string>
+    <string name="msg_reset_failed">无法发送密码重置邮件。</string>
+    <string name="msg_sign_in_to_sync">请登录以将加密账本同步至云端。</string>
+    <string name="msg_synced_to_cloud">已同步 %1$d 笔债务至云端</string>
+    <string name="msg_cloud_sync_failed">云端同步失败</string>
+    <string name="msg_no_cloud_backup">该账户尚无云端备份。</string>
+    <string name="msg_restored_from_cloud">已从云端恢复 %1$d 笔债务</string>
+    <string name="msg_cloud_restore_failed">无法恢复云端备份</string>
+    <string name="msg_cloud_account_deleted">云账户及同步数据已删除。本地设备数据已保留。</string>
+    <string name="msg_verification_failed">验证失败，请重试。</string>
+    <string name="msg_unlock_pro_ai">解锁 DebtThaw Pro 以运行 AI 债务自由策略师</string>
+    <string name="msg_generate_plan_failed">无法生成方案</string>
+    <string name="share_pdf_title">分享摊还表 PDF</string>
+    <string name="share_csv_title">分享摊还表 CSV</string>
+    <string name="share_vault_title">保存加密保险库</string>
+    <string name="msg_exported_pdf">已导出可打印 PDF</string>
+    <string name="msg_exported_csv">已导出 CSV 计划表</string>
+</resources>

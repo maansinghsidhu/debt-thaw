@@ -30,8 +30,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.MonthlyAmortizationRow
 import io.appfactory.debtthaw.domain.model.PayoffSchedule
@@ -110,8 +112,11 @@ fun PlanScreen(
                 item(key = "schedule_truncated_hint") {
                     Text(
                         text =
-                        "Showing first ${visibleRows.size} of ${schedule.monthlyRows.size} months. " +
-                            "Export PDF or CSV for the full schedule.",
+                        stringResource(
+                            R.string.plan_schedule_truncated,
+                            visibleRows.size,
+                            schedule.monthlyRows.size,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -129,13 +134,13 @@ private fun AmortizationSectionHeader(totalMonths: Int) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Amortization Schedule",
+            text = stringResource(R.string.plan_amortization_header),
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "$totalMonths months total",
+            text = stringResource(R.string.plan_total_months, totalMonths),
             style = TabularCaptionStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -152,7 +157,7 @@ private fun EmptyScheduleHint() {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
-            text = "Add a debt on the Ledger tab to generate your penny-accurate schedule.",
+            text = stringResource(R.string.plan_empty_schedule_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(16.dp),
@@ -181,6 +186,7 @@ private fun StrategySelectorRow(
                     PayoffStrategy.AVALANCHE -> "strategy_avalanche"
                     PayoffStrategy.CUSTOM -> "strategy_custom"
                 }
+            val label = stringResource(strategy.labelRes)
             FilterChip(
                 selected = selected == strategy,
                 onClick = {
@@ -188,7 +194,7 @@ private fun StrategySelectorRow(
                 },
                 label = {
                     Text(
-                        text = if (locked) "${strategy.displayName} (Pro)" else strategy.displayName,
+                        text = if (locked) stringResource(R.string.strategy_pro_suffix, label) else label,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -209,7 +215,7 @@ private fun SnowballVsAvalancheCard(snowball: PayoffSchedule, avalanche: PayoffS
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Snowball vs. Avalanche",
+                text = stringResource(R.string.plan_comparison_title),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -219,14 +225,14 @@ private fun SnowballVsAvalancheCard(snowball: PayoffSchedule, avalanche: PayoffS
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 StrategySummaryColumn(
-                    title = "Snowball",
-                    subtitle = "Smallest balance",
+                    title = stringResource(R.string.strategy_snowball),
+                    subtitle = stringResource(R.string.plan_snowball_subtitle),
                     schedule = snowball,
                     modifier = Modifier.weight(1f),
                 )
                 StrategySummaryColumn(
-                    title = "Avalanche",
-                    subtitle = "Highest APR",
+                    title = stringResource(R.string.strategy_avalanche),
+                    subtitle = stringResource(R.string.plan_avalanche_subtitle),
                     schedule = avalanche,
                     modifier = Modifier.weight(1f),
                 )
@@ -234,12 +240,16 @@ private fun SnowballVsAvalancheCard(snowball: PayoffSchedule, avalanche: PayoffS
             val callout =
                 when {
                     interestDeltaCents > 0L ->
-                        "Avalanche saves ${CurrencyFormat.formatCents(interestDeltaCents)} more interest than Snowball."
-                    interestDeltaCents < 0L -> {
-                        val saved = CurrencyFormat.formatCents(-interestDeltaCents)
-                        "Snowball saves $saved more interest on this portfolio."
-                    }
-                    else -> "Both strategies produce identical total interest on your current debts."
+                        stringResource(
+                            R.string.plan_avalanche_saves_more,
+                            CurrencyFormat.formatCents(interestDeltaCents),
+                        )
+                    interestDeltaCents < 0L ->
+                        stringResource(
+                            R.string.plan_snowball_saves_more,
+                            CurrencyFormat.formatCents(-interestDeltaCents),
+                        )
+                    else -> stringResource(R.string.plan_strategies_identical)
                 }
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer,
@@ -292,7 +302,11 @@ private fun StrategySummaryColumn(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Interest ${CurrencyFormat.formatCents(schedule.totalInterestCents, false)}",
+                text =
+                stringResource(
+                    R.string.plan_interest_amount,
+                    CurrencyFormat.formatCents(schedule.totalInterestCents, false),
+                ),
                 style = TabularCaptionStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -322,7 +336,7 @@ private fun ExportScheduleBar(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text("PDF Schedule", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_export_pdf), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = { if (isPro) onExportCsv() else onOpenSubscription() },
@@ -335,7 +349,7 @@ private fun ExportScheduleBar(
                 modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text("CSV Export", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_export_csv), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -355,14 +369,23 @@ private fun AmortizationMonthRow(row: MonthlyAmortizationRow) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "#${row.monthIndex}  ${CurrencyFormat.formatYearMonth(row.yearMonth)}",
+                    text =
+                    stringResource(
+                        R.string.plan_row_month_date,
+                        row.monthIndex,
+                        CurrencyFormat.formatYearMonth(row.yearMonth),
+                    ),
                     style = TabularCaptionStyle,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Bal ${CurrencyFormat.formatCents(row.remainingBalanceCents)}",
+                    text =
+                    stringResource(
+                        R.string.plan_row_balance,
+                        CurrencyFormat.formatCents(row.remainingBalanceCents),
+                    ),
                     style = TabularCaptionStyle,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -375,14 +398,22 @@ private fun AmortizationMonthRow(row: MonthlyAmortizationRow) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Principal ${CurrencyFormat.formatCents(row.principalPaidCents)}",
+                    text =
+                    stringResource(
+                        R.string.plan_row_principal,
+                        CurrencyFormat.formatCents(row.principalPaidCents),
+                    ),
                     style = TabularCaptionStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Interest ${CurrencyFormat.formatCents(row.interestPaidCents)}",
+                    text =
+                    stringResource(
+                        R.string.plan_row_interest,
+                        CurrencyFormat.formatCents(row.interestPaidCents),
+                    ),
                     style = TabularCaptionStyle,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -392,7 +423,7 @@ private fun AmortizationMonthRow(row: MonthlyAmortizationRow) {
             if (row.paidOffDebtNames.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Paid Off: ${row.paidOffDebtNames.joinToString(", ")}",
+                    text = stringResource(R.string.plan_row_paid_off, row.paidOffDebtNames.joinToString(", ")),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,

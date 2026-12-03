@@ -32,10 +32,12 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.platform.DistributionInfo
 import io.appfactory.debtthaw.ui.screens.AuthScreen
@@ -282,7 +284,7 @@ private fun DebtThawFab(visible: Boolean, onClick: () -> Unit) {
         contentColor = MaterialTheme.colorScheme.onPrimary,
         modifier = Modifier.testTag("fab_add_debt"),
     ) {
-        Icon(Icons.Rounded.Add, contentDescription = "Add Debt")
+        Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.cd_add_debt))
     }
 }
 
@@ -292,7 +294,7 @@ private fun DebtThawTopBar(isPro: Boolean, onOpenSubscription: () -> Unit) {
     TopAppBar(
         title = {
             Text(
-                text = "DebtThaw",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -314,7 +316,7 @@ private fun DebtThawTopBar(isPro: Boolean, onOpenSubscription: () -> Unit) {
                     .testTag("badge_tier"),
             ) {
                 Text(
-                    text = if (isPro) "PRO" else "OFFLINE",
+                    text = stringResource(if (isPro) R.string.badge_pro else R.string.badge_offline),
                     style = MaterialTheme.typography.labelSmall,
                     color =
                     if (isPro) {
@@ -334,11 +336,12 @@ private fun DebtThawTopBar(isPro: Boolean, onOpenSubscription: () -> Unit) {
 private fun DebtThawBottomBar(selectedTab: DebtThawTab, onSelect: (DebtThawTab) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         DebtThawTab.entries.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = selectedTab == tab,
                 onClick = { onSelect(tab) },
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(tab.icon, contentDescription = label) },
+                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag(tab.testTag),
             )
         }

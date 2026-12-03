@@ -1,10 +1,12 @@
 package io.appfactory.debtthaw.ui.state
 
 import android.app.Activity
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.debtthaw.AppContainer
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.data.preferences.UserPreferences
 import io.appfactory.debtthaw.data.repository.restoreEncryptedBackup
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
@@ -19,6 +21,7 @@ import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.AccountState
+import io.appfactory.debtthaw.platform.AppLocaleManager
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
@@ -256,15 +259,17 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun handleLedgerAction(action: DebtThawAction): Boolean = when (action) {
         is DebtThawAction.UpsertDebt -> {
-            runIo("Saved ${action.debt.name}") { container.repository.upsertDebt(action.debt) }
+            runIo(resString(R.string.msg_saved_debt, action.debt.name)) {
+                container.repository.upsertDebt(action.debt)
+            }
             true
         }
         is DebtThawAction.DeleteDebt -> {
-            runIo("Debt removed") { container.repository.deleteDebt(action.debtId) }
+            runIo(resString(R.string.msg_debt_removed)) { container.repository.deleteDebt(action.debtId) }
             true
         }
         is DebtThawAction.LogPayment -> {
-            runIo("Logged ${CurrencyFormat.formatCents(action.amountCents)} payment") {
+            runIo(resString(R.string.msg_logged_payment, CurrencyFormat.formatCents(action.amountCents))) {
                 container.repository.logPayment(action.debtId, action.amountCents, action.isExtra, action.note)
             }
             true
@@ -274,7 +279,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         DebtThawAction.LoadSamplePortfolio -> {
-            runIo("Loaded 3 sample debts offline") {
+            runIo(resString(R.string.msg_loaded_sample)) {
                 container.repository.loadSamplePortfolio()
                 container.preferencesRepository.setOnboardingCompleted(true)
             }
@@ -297,7 +302,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         is DebtThawAction.AddWindfall -> {
-            runIo("Added ${action.windfall.label} windfall") {
+            runIo(resString(R.string.msg_added_windfall, action.windfall.label)) {
                 container.repository.upsertWindfall(action.windfall)
             }
             true
@@ -319,7 +324,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch {
                 exportAndShareSchedule(container, uiState.value.comparison.activeSchedule, asPdf)
                     .onSuccess { effects.postStatus(it) }
-                    .onFailure { effects.postStatus("Export failed: ${it.message}") }
+                    .onFailure { effects.postStatus(resString(R.string.msg_export_failed, it.message.orEmpty())) }
             }
             true
         }
@@ -357,7 +362,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch {
                 container.accountAuthRepository.signOut()
                 container.cloudSyncRepository.resetLocalSyncState()
-                effects.postStatus("Signed out. Local debts remain safely on this device.")
+                effects.postStatus(resString(R.string.msg_signed_out))
             }
             true
         }
@@ -396,9 +401,9 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
                         localState.value =
                             localState.value.copy(
                                 lastEncryptedBackup = envelope,
-                                statusMessage = "AES-256-GCM encrypted backup ready",
+                                statusMessage = resString(R.string.msg_backup_ready),
                             )
-                    }.onFailure { effects.postStatus(it.message ?: "Backup encryption failed") }
+                    }.onFailure { effects.postStatus(it.message ?: resString(R.string.msg_backup_failed)) }
             }
             true
         }
@@ -406,13 +411,14 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch(Dispatchers.IO) {
                 container.repository
                     .restoreEncryptedBackup(action.envelope, action.passphrase)
-                    .onSuccess { count -> effects.postStatus("Restored $count debt account(s)") }
-                    .onFailure { effects.postStatus("Restore failed: wrong passphrase or invalid vault") }
+                    .onSuccess { count -> effects.postStatus(resString(R.string.msg_restored_debts, count)) }
+                    .onFailure { effects.postStatus(resString(R.string.msg_restore_failed)) }
             }
             true
         }
         is DebtThawAction.SetPreviewTier -> {
-            runIo(if (action.tier == AppTier.PRO) "DebtThaw Pro activated" else "Switched to Free plan") {
+            val msgRes = if (action.tier == AppTier.PRO) R.string.msg_pro_activated else R.string.msg_switched_free
+            runIo(resString(msgRes)) {
                 container.entitlementRepository.setPreviewTier(action.tier)
             }
             true
@@ -425,8 +431,9 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch(Dispatchers.IO) {
                 container.entitlementRepository
                     .purchaseOrPreviewUpgrade(action.plan)
-                    .onSuccess { effects.postStatus("DebtThaw Pro (${action.plan.title}) unlocked") }
-                    .onFailure { effects.postStatus(it.message ?: "Unable to start checkout") }
+                    .onSuccess {
+                        effects.postStatus(resString(R.string.msg_pro_plan_unlocked, resString(action.plan.titleRes)))
+                    }.onFailure { effects.postStatus(it.message ?: resString(R.string.msg_checkout_failed)) }
             }
             true
         }
@@ -434,7 +441,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             viewModelScope.launch(Dispatchers.IO) {
                 container.entitlementRepository.restorePurchases().onSuccess { tier ->
                     val msg =
-                        if (tier == AppTier.PRO) "Pro entitlement restored" else "No active Pro purchase found"
+                        resString(if (tier == AppTier.PRO) R.string.msg_pro_restored else R.string.msg_no_pro_purchase)
                     effects.postStatus(msg)
                 }
             }
@@ -455,14 +462,19 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             DebtThawAction.ClearExportCache ->
                 viewModelScope.launch {
                     val ok = clearExportCacheFiles(container)
-                    effects.postStatus(if (ok) "Cleared temporary export cache" else "Unable to clear export cache")
+                    effects.postStatus(
+                        resString(if (ok) R.string.msg_cleared_cache else R.string.msg_clear_cache_failed),
+                    )
                 }
             DebtThawAction.ClearAllLocalData ->
-                runIo("Cleared all local debt accounts") { container.repository.clearAllLocalData() }
+                runIo(resString(R.string.msg_cleared_local_data)) { container.repository.clearAllLocalData() }
             DebtThawAction.ClearStatus -> localState.value = localState.value.copy(statusMessage = null)
             else -> Unit
         }
     }
+
+    private fun resString(@StringRes resId: Int, vararg args: Any): String =
+        AppLocaleManager.wrapContext(container.appContext).getString(resId, *args)
 
     private fun runIo(successMsg: String?, block: suspend () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {

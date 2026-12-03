@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">デットソー</string>
+    <string name="widget_name">DebtThaw 完済ホライズン</string>
+    <string name="widget_description">無借金予定日と元本返済率をオフラインで確認します。</string>
+    <string name="shortcut_log_payment_short">返済を記録</string>
+    <string name="shortcut_log_payment_long">債務の返済を記録する</string>
+    <string name="shortcut_sim_short">繰上返済試算</string>
+    <string name="shortcut_sim_long">追加返済シミュレーターを開く</string>
+    <string name="shortcut_compare_short">雪だるま比較</string>
+    <string name="shortcut_compare_long">スノーボール vs アバランチを比較</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">台帳</string>
+    <string name="nav_plan">プラン</string>
+    <string name="nav_simulator">試算</string>
+    <string name="nav_settings">設定</string>
+    <string name="cd_add_debt">債務を追加</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">オフライン</string>
+    <string name="badge_free">無料</string>
+    <string name="badge_active">有効</string>
+    <string name="badge_free_plan">無料プラン</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_back">戻る</string>
+    <string name="action_confirm">確定</string>
+    <string name="action_continue">続ける</string>
+    <string name="action_remove">削除</string>
+    <string name="action_restore">復元</string>
+    <string name="action_unlock">解除</string>
+    <string name="action_offline">オフライン</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">住宅ローン</string>
+    <string name="category_auto_loan">自動車ローン</string>
+    <string name="category_student_loan">奨学金</string>
+    <string name="category_credit_card">クレジットカード</string>
+    <string name="category_personal_loan">個人ローン</string>
+    <string name="category_medical">医療費</string>
+    <string name="category_other">その他</string>
+
+    <string name="strategy_snowball">スノーボール</string>
+    <string name="strategy_snowball_desc">少額残高から完済し達成感を優先</string>
+    <string name="strategy_avalanche">アバランチ</string>
+    <string name="strategy_avalanche_desc">高金利から返済し総利息を最小化</string>
+    <string name="strategy_custom">カスタム順</string>
+    <string name="strategy_custom_desc">手動で並べ替えた優先順位リスト</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">システム</string>
+    <string name="theme_light">フロストライト</string>
+    <string name="theme_dark">フィヨルドダーク</string>
+
+    <string name="plan_monthly_title">月額</string>
+    <string name="plan_monthly_cycle">毎月</string>
+    <string name="plan_yearly_title">年額</string>
+    <string name="plan_yearly_cycle">年間 ($2.08/月)</string>
+    <string name="plan_yearly_badge" formatted="false">48%お得</string>
+    <string name="plan_lifetime_title">買い切り</string>
+    <string name="plan_lifetime_cycle">1回限りの購入</string>
+    <string name="plan_lifetime_badge">最もお得</string>
+
+    <string name="duration_debt_free">完済</string>
+    <string name="duration_years_months">%1$d年%2$dヶ月</string>
+    <string name="duration_years">%1$d年</string>
+    <string name="duration_months">%1$dヶ月</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">最初の一歩</string>
+    <string name="milestone_ten_percent_title" formatted="false">10%返済達成</string>
+    <string name="milestone_quarter_thaw_title">25%到達</string>
+    <string name="milestone_first_cleared_title">1件目完済</string>
+    <string name="milestone_halfway_title">折り返し地点</string>
+    <string name="milestone_debt_free_title">完全完済</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">氷河融解ホライズンイラスト</string>
+    <string name="cd_payoff_horizon_chart">基準 %1$dヶ月 と %2$s %3$dヶ月 を比較する完済チャート</string>
+    <string name="chart_mo_date">%1$dヶ月目 (%2$s)</string>
+    <string name="chart_plan_vs_base">プラン: %1$s / 基準: %2$s</string>
+    <string name="chart_start_balance">開始: %1$s</string>
+    <string name="chart_drag_to_scrub">ドラッグで推移確認</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">最低額のみ (%1$s)</string>
+    <string name="chart_legend_shaved">短縮分</string>
+    <string name="cd_thaw_progress_ring">元本返済率 %1$s</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">%1$s を削除しますか？</string>
+    <string name="dialog_remove_debt_body">この債務アカウントと返済履歴をローカル台帳から削除します。</string>
+    <string name="ledger_accounts_header">債務アカウント (%1$d)</string>
+    <string name="ledger_min_per_month">最低/月 %1$s</string>
+    <string name="onboarding_title" formatted="false">銀行連携なし。100%オフライン。</string>
+    <string name="onboarding_body">残高はこの端末内にのみ保存。スノーボールとアバランチを比較して完済期間を短縮できます。</string>
+    <string name="action_add_debt">債務を追加</string>
+    <string name="action_try_sample">サンプルを試す</string>
+    <string name="ledger_remaining_principal">残存元本</string>
+    <string name="ledger_no_debts_yet">債務がありません</string>
+    <string name="ledger_debt_free_bang">無借金達成！</string>
+    <string name="metric_debt_free">完済予定</string>
+    <string name="metric_interest_saved">節約利息</string>
+    <string name="cd_unlocked">解除済み</string>
+    <string name="cd_empty_ledger_horizon">空の債務台帳</string>
+    <string name="empty_ledger_title">オフライン台帳を始めよう</string>
+    <string name="empty_ledger_body">カード、自動車ローン、奨学金、住宅ローンを銀行ログインなしで管理できます。</string>
+    <string name="action_add_first_debt">最初の債務を追加</string>
+    <string name="action_load_sample">サンプル読込</string>
+    <string name="ledger_category_apr">%1$s  •  年利 %2$s</string>
+    <string name="ledger_min_payment_short">最低 %1$s/月</string>
+    <string name="status_paid_off">完済済み</string>
+    <string name="action_log_payment">返済を記録</string>
+    <string name="cd_move_priority_up">優先度を上げる</string>
+    <string name="cd_move_priority_down">優先度を下げる</string>
+    <string name="cd_edit_debt">%1$s を編集</string>
+    <string name="cd_delete_debt">%1$s を削除</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">返済スケジュール表</string>
+    <string name="plan_total_months">全 %1$d ヶ月</string>
+    <string name="plan_empty_schedule_hint">台帳タブで債務を追加すると正確な返済表が生成されます。</string>
+    <string name="plan_schedule_truncated">全 %2$d ヶ月中 %1$d ヶ月目まで表示中。全期間はPDFまたはCSVで出力できます。</string>
+    <string name="plan_comparison_title">スノーボール vs アバランチ</string>
+    <string name="plan_snowball_subtitle">最小残高優先</string>
+    <string name="plan_avalanche_subtitle">最高金利優先</string>
+    <string name="plan_avalanche_saves_more">アバランチ方式はスノーボール方式より利息を %1$s 多く節約します。</string>
+    <string name="plan_snowball_saves_more">この構成ではスノーボール方式が利息を %1$s 多く節約します。</string>
+    <string name="plan_strategies_identical">現在の債務ではどちらの方式も総利息は同じです。</string>
+    <string name="plan_interest_amount">利息 %1$s</string>
+    <string name="action_export_pdf">PDF出力</string>
+    <string name="action_export_csv">CSV出力</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">残高 %1$s</string>
+    <string name="plan_row_principal">元本 %1$s</string>
+    <string name="plan_row_interest">利息 %1$s</string>
+    <string name="plan_row_paid_off">完済: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro アクセラレーター</string>
+    <string name="sim_pro_banner_body">追加返済スライダー、臨時返済、隔週返済、借り換え損益分岐点、PDF/CSV出力、AI戦略を解除します。</string>
+    <string name="action_compare_plans_unlock">プラン比較・解除</string>
+    <string name="sim_extra_monthly_title">毎月の追加返済</string>
+    <string name="sim_extra_monthly_value">+%1$s/月</string>
+    <string name="sim_metric_shaved">短縮</string>
+    <string name="sim_metric_saved">節約額</string>
+    <string name="sim_biweekly_title">住宅・自動車ローン隔週加速</string>
+    <string name="sim_biweekly_subtitle">年26回の半額払いをシミュレート（年間+1回分の追加返済）。</string>
+    <string name="sim_windfalls_header">臨時収入による繰上返済 (%1$d)</string>
+    <string name="action_add_windfall">臨時返済を追加</string>
+    <string name="sim_windfall_row_subtitle">%1$dヶ月目  •  %2$s</string>
+    <string name="cd_remove_windfall">臨時返済を削除</string>
+    <string name="sim_ai_title">AI 完済ストラテジスト</string>
+    <string name="sim_ai_generate">戦略プランを生成</string>
+    <string name="sim_ai_unlock">AI ストラテジストを解除 (Pro)</string>
+    <string name="sim_ai_next_step">次のステップ: %1$s</string>
+    <string name="sim_refinance_title">借り換え・残高移行 損益分岐点</string>
+    <string name="sim_refinance_unlock">Proを解除してカスタマイズ</string>
+    <string name="sim_breakeven_months">%1$dヶ月</string>
+    <string name="sim_no_breakeven">損益分岐なし</string>
+    <string name="sim_metric_monthly_delta">月額差額</string>
+    <string name="sim_metric_breakeven">分岐点</string>
+    <string name="sim_metric_net_lifetime">生涯純節約</string>
+    <string name="label_balance_dollars">残高 ($)</string>
+    <string name="label_new_apr_percent" formatted="false">新金利 %</string>
+    <string name="label_fees_dollars">手数料 ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">アカウント作成</string>
+    <string name="auth_title_sign_in">ログイン</string>
+    <string name="auth_error_forgot_email_required">パスワードをリセットするには上にメールアドレスを入力してください。</string>
+    <string name="action_continue_without_account">アカウントなしで続行 (オフライン)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw クラウド同期</string>
+    <string name="auth_hero_title">任意の暗号化クラウド同期</string>
+    <string name="auth_hero_body" formatted="false">端末間で債務台帳をバックアップ。DebtThawは銀行ログイン不要で常に100%オフラインで動作します。</string>
+    <string name="action_continue_with_google">Googleで続行</string>
+    <string name="auth_divider_or_email">またはメールで</string>
+    <string name="label_name_optional">名前（任意）</string>
+    <string name="label_email_address">メールアドレス</string>
+    <string name="label_password_min6">パスワード（6文字以上）</string>
+    <string name="label_password">パスワード</string>
+    <string name="cd_hide_password">パスワードを隠す</string>
+    <string name="cd_show_password">パスワードを表示</string>
+    <string name="action_create_cloud_account">クラウドアカウント作成</string>
+    <string name="action_sign_in_email">メールでログイン</string>
+    <string name="action_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_foss_title" formatted="false">100% オフライン版</string>
+    <string name="auth_foss_body">このオープンソース版は全データを端末内に保存します。移行には設定のAES-256-GCM暗号化バックアップをご利用ください。</string>
+    <string name="action_return_offline_ledger">オフライン台帳に戻る</string>
+    <string name="auth_err_invalid_email">有効なメールアドレスを入力してください。</string>
+    <string name="auth_err_empty_password">パスワードを入力してください。</string>
+    <string name="auth_err_short_password">パスワードは6文字以上にしてください。</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw プラン</string>
+    <string name="cta_pro_active">Pro 有効 — %1$s 選択中</string>
+    <string name="cta_upgrade_live">Proにアップグレード (%1$s)</string>
+    <string name="cta_unlock_pro">DebtThaw Pro を解除 (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro ホライズン</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw 無料</string>
+    <string name="plan_hero_pro_body">すべての試算ツール、臨時返済、借り換え分析、暗号化バックアップ、PDF/CSV出力が有効です（%1$s）。</string>
+    <string name="plan_hero_free_body">スノーボール・アバランチ管理はずっと無料。Proでは追加返済試算や暗号化エクスポートが使えます。</string>
+    <string name="subscription_choose_plan">プランを選択</string>
+    <string name="subscription_free_vs_pro">無料 vs Pro</string>
+    <string name="label_free">無料</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">無料プランに含まれる</string>
+    <string name="cd_not_in_free">無料プランには含まれない</string>
+    <string name="cd_included_pro">Proに含まれる</string>
+    <string name="sub_feat_unlimited_debts">無制限の債務アカウント（銀行連携不要）</string>
+    <string name="sub_feat_snowball_avalanche">スノーボール vs アバランチ＆完済チャート</string>
+    <string name="sub_feat_payment_logs">返済記録・マイルストーン＆Glanceウィジェット</string>
+    <string name="sub_feat_extra_slider">追加返済スライダー＆臨時返済</string>
+    <string name="sub_feat_biweekly">住宅・自動車ローン隔週加速</string>
+    <string name="sub_feat_refinance">借り換え・残高移行 損益分岐点計算</string>
+    <string name="sub_feat_custom_exports">カスタム並び替え＆PDF/CSV出力</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM 金庫＆AI ストラテジスト</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_manage_in_play">Playで管理</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">アプリ言語を選択</string>
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_signed_in_account_fallback">ログイン済みアカウント</string>
+    <string name="dialog_clear_cache_title">出力キャッシュを削除しますか？</string>
+    <string name="dialog_clear_cache_body">一時的なPDF・CSV・金庫ファイルをキャッシュから削除します。債務台帳はそのまま残ります。</string>
+    <string name="action_clear_cache">キャッシュ削除</string>
+    <string name="dialog_clear_local_title">ローカルの債務をすべて消去しますか？</string>
+    <string name="dialog_clear_local_body">この端末に保存されているすべての債務、返済記録、臨時返済を完全に消去します。</string>
+    <string name="action_erase_local_data">ローカルデータを消去</string>
+    <string name="settings_data_privacy_title">データとプライバシー</string>
+    <string name="settings_vault_subtitle">AES-256-GCM 暗号化ローカルバックアップ (PBKDF2-HMAC-SHA256)。</string>
+    <string name="label_vault_passphrase">金庫パスフレーズ（6文字以上）</string>
+    <string name="label_paste_backup_envelope">復元する DT1:... バックアップを貼り付け</string>
+    <string name="action_encrypt_export">暗号化して出力</string>
+    <string name="action_unlock_pro">Proを解除</string>
+    <string name="action_erase_local">ローカル消去</string>
+    <string name="settings_err_no_store">この端末にストアアプリがありません。</string>
+    <string name="settings_share_text">銀行ログイン不要のオフライン債務返済プランナー DebtThaw でプライバシーを守りながら完済計画を：https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — オフライン債務完済プランナー</string>
+    <string name="settings_share_chooser">DebtThaw を共有</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) フィードバック</string>
+    <string name="settings_err_no_email">メールアプリが見つかりません。GitHub Issuesよりご連絡ください。</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% オフラインローカル保存</string>
+    <string name="settings_foss_offline_body">このオープンソース版はネットワーク権限なしで完全にオフライン動作します。端末間の移行には下の暗号化バックアップをご利用ください。</string>
+    <string name="settings_account_cloud_title">アカウントとクラウド同期</string>
+    <string name="settings_account_cloud_body" formatted="false">任意の暗号化クラウドバックアップで複数端末に同期できます。台帳自体は常に100%オフラインで動作します。</string>
+    <string name="action_sign_in_create">ログイン / アカウント作成</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="action_log_out">ログアウト</string>
+    <string name="action_delete_account">アカウント削除</string>
+    <string name="sync_status_syncing">同期中…</string>
+    <string name="sync_status_last_synced">最終同期 %1$s (%2$d件)</string>
+    <string name="sync_status_ready">専用クラウド金庫へ同期可能</string>
+    <string name="settings_free_plan_title">DebtThaw 無料プラン</string>
+    <string name="settings_pro_plan_desc">すべての試算、借り換え分析、PDF/CSV、暗号化金庫が有効です。</string>
+    <string name="settings_free_plan_desc">アップグレードで追加返済試算、臨時返済、暗号化出力が使えます。</string>
+    <string name="action_manage_plan_features">プランと機能を管理</string>
+    <string name="settings_preferences_title">アプリ設定</string>
+    <string name="settings_theme_label">テーマ</string>
+    <string name="settings_default_strategy_label">既定の返済戦略</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">Nordic Ledger 配色を保つため既定ではオフです。</string>
+    <string name="settings_haptics_title">チャート操作時の触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">完済ホライズンをドラッグすると微細な振動で応答します。</string>
+    <string name="settings_about_title">アプリについて</string>
+    <string name="action_rate">評価する</string>
+    <string name="action_share">共有</string>
+    <string name="action_send_feedback">意見を送る</string>
+    <string name="action_licenses">ライセンス</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">銀行ログイン不要・広告なし・計測なし。Apache-2.0 オープンソース。</string>
+    <string name="settings_dev_preview_title">開発者・プランプレビュー</string>
+    <string name="cd_collapse">折りたたむ</string>
+    <string name="cd_expand">展開する</string>
+    <string name="settings_pro_preview_active">Pro プレビュー有効</string>
+    <string name="settings_free_tier_active">無料プラン有効</string>
+    <string name="settings_dev_preview_subtitle">QA確認用にローカルで無料版とPro版を切り替えます。</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">債務を追加</string>
+    <string name="sheet_edit_debt_title">債務を編集</string>
+    <string name="action_save_debt">保存</string>
+    <string name="label_account_name_hint">口座名（例: Visa プラチナ）</string>
+    <string name="label_current_balance_dollars">現在残高 ($)</string>
+    <string name="label_apr_percent" formatted="false">年利 (%)</string>
+    <string name="label_min_payment_dollars">最低返済額 ($)</string>
+    <string name="err_debt_name">口座名を入力してください。</string>
+    <string name="err_debt_balance">有効な正の残高を入力してください。</string>
+    <string name="err_debt_apr" formatted="false">年利は 0% 〜 100% の範囲で入力してください。</string>
+    <string name="err_debt_min_payment">有効な月間最低返済額を入力してください。</string>
+    <string name="sheet_log_payment_title">返済を記録 — %1$s</string>
+    <string name="sheet_current_balance_value">現在残高: %1$s</string>
+    <string name="label_payment_amount_dollars">返済額 ($)</string>
+    <string name="label_mark_extra_principal">追加元本返済として記録</string>
+    <string name="label_note_optional">メモ（任意）</string>
+    <string name="err_payment_amount">有効な正の返済額を入力してください。</string>
+    <string name="default_windfall_label">還付金</string>
+    <string name="err_windfall_label">この臨時返済のラベルを入力してください。</string>
+    <string name="err_windfall_amount">有効な正の金額を入力してください。</string>
+    <string name="err_windfall_month">1〜360の目標月を入力してください。</string>
+    <string name="sheet_add_windfall_title">臨時返済を予定</string>
+    <string name="label_windfall_hint">ラベル（例: ボーナス、還付金）</string>
+    <string name="label_amount_dollars">金額 ($)</string>
+    <string name="label_in_month_num">何ヶ月目 #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>
+    <string name="dialog_logout_body">債務・返済履歴・ローカルバックアップは端末に安全に保持されます。再ログインまでクラウド同期が一時停止します。</string>
+    <string name="dialog_delete_step1_title">クラウドアカウントを削除しますか？</string>
+    <string name="dialog_delete_step1_body">クラウドアカウント (%1$s) と分離データベース内のすべての同期済みバックアップ・設定を完全に削除します。</string>
+    <string name="dialog_delete_step1_local_note">ローカルデータを別途消去しない限り、端末内の台帳は保持されます。</string>
+    <string name="action_keep_account">アカウントを残す</string>
+    <string name="dialog_delete_step2_title">完全削除の確認</string>
+    <string name="dialog_delete_step2_body">この操作は取り消せません。クラウドアカウントを完全に消去するには下に DELETE と入力してください。</string>
+    <string name="label_type_delete">DELETE と入力</string>
+    <string name="action_deleting">削除中…</string>
+    <string name="action_delete_forever">完全に削除</string>
+    <string name="dialog_reauth_title">ログインの確認</string>
+    <string name="label_current_password">現在のパスワード</string>
+    <string name="action_verifying">確認中…</string>
+    <string name="action_verify_google">Googleで確認</string>
+    <string name="action_verify_delete">確認して削除</string>
+    <string name="legal_privacy_policy">プライバシーポリシー</string>
+    <string name="legal_terms_of_service">利用規約</string>
+    <string name="legal_open_source_licenses">オープンソースライセンス</string>
+
+    <string name="privacy_h1">1. オフライン優先・銀行ログイン不要</string>
+    <string name="privacy_b1">DebtThawは銀行の認証情報や口座番号、外部連携を一切要求しません。すべての債務・返済・臨時収入は端末内のSQLiteに保存されます。</string>
+    <string name="privacy_h2">2. 広告ゼロ・トラッカーゼロ</string>
+    <string name="privacy_b2">DebtThawには広告SDK、行動解析、テレメトリが一切含まれません。FOSS版はネットワーク権限を持ちません。</string>
+    <string name="privacy_h3">3. 任意のクラウド同期（Google Play版のみ）</string>
+    <string name="privacy_b3">Google Play版でGoogleまたはメールでログインすると、専用認証テナントに隔離され、暗号化スナップショットはFirestoreのあなたのID配下にのみ保存されます。</string>
+    <string name="privacy_h4">4. アカウントとデータの削除</string>
+    <string name="privacy_b4">いつでもログアウト（ローカルデータ保持）または 設定 -&gt; アカウント -&gt; アカウント削除 からクラウドデータを完全削除できます。</string>
+
+    <string name="terms_h1">1. 学習および計画目的</string>
+    <string name="terms_b1">DebtThawは個人計画のための返済計算、比較、借り換え試算を提供します。金融・税務・法律上の助言ではありません。</string>
+    <string name="terms_h2">2. 利用者の責任</string>
+    <string name="terms_b2">一括返済や借り換えを行う前に、正確な残高・金利・繰上返済条件を必ず金融機関へご確認ください。</string>
+    <string name="terms_h3">3. サブスクリプションと課金</string>
+    <string name="terms_b3">任意のDebtThaw Pro機能はGoogle Playで管理される月額・年額・買い切りプランで提供されます。Google Playの定期購入からいつでも復元・解約できます。</string>
+    <string name="terms_h4">4. オープンソースライセンス</string>
+    <string name="terms_b4">DebtThawは Apache License Version 2.0 に基づくオープンソースソフトウェアです。</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1（ローカル同梱）</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">債務を追加</string>
+    <string name="widget_debt_free_line">完済予定: %1$s</string>
+    <string name="widget_thawed_line">元本 %1$d%% 返済済み  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — 返済スケジュール表</string>
+    <string name="pdf_summary">戦略: %1$s  |  完済予定: %2$s  |  総利息: %3$s</string>
+    <string name="pdf_col_mo">月</string>
+    <string name="pdf_col_date">年月</string>
+    <string name="pdf_col_payment">返済額</string>
+    <string name="pdf_col_principal">元本</string>
+    <string name="pdf_col_interest">利息</string>
+    <string name="pdf_col_remaining">残高</string>
+    <string name="pdf_footer">%1$d / %2$d ページ — オフライン Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s を保存しました</string>
+    <string name="msg_debt_removed">債務を削除しました</string>
+    <string name="msg_logged_payment">%1$s の返済を記録しました</string>
+    <string name="msg_loaded_sample">サンプル債務3件をオフライン読込しました</string>
+    <string name="msg_added_windfall">臨時返済 %1$s を追加しました</string>
+    <string name="msg_export_failed">出力エラー: %1$s</string>
+    <string name="msg_signed_out">ログアウトしました。ローカルの債務は安全に保持されています。</string>
+    <string name="msg_backup_ready">AES-256-GCM 暗号化バックアップの準備完了</string>
+    <string name="msg_backup_failed">バックアップの暗号化に失敗しました</string>
+    <string name="msg_restored_debts">%1$d 件の債務を復元しました</string>
+    <string name="msg_restore_failed">復元失敗: パスフレーズ誤りまたは無効な金庫</string>
+    <string name="msg_pro_activated">DebtThaw Pro を有効化しました</string>
+    <string name="msg_switched_free">無料プランに切り替えました</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) を解除しました</string>
+    <string name="msg_checkout_failed">購入画面を開始できませんでした</string>
+    <string name="msg_pro_restored">Pro 権限を復元しました</string>
+    <string name="msg_no_pro_purchase">有効な Pro 購入が見つかりません</string>
+    <string name="msg_cleared_cache">一時エクスポートキャッシュを削除しました</string>
+    <string name="msg_clear_cache_failed">キャッシュを削除できませんでした</string>
+    <string name="msg_cleared_local_data">すべてのローカル債務を消去しました</string>
+    <string name="msg_signed_in_as">%1$s としてログインしました</string>
+    <string name="msg_sign_in_failed">現在ログインできません。</string>
+    <string name="msg_reset_sent">%1$s のアカウントが存在する場合、リセットリンクを送信しました。</string>
+    <string name="msg_reset_failed">パスワードリセットメールを送信できませんでした。</string>
+    <string name="msg_sign_in_to_sync">暗号化台帳をクラウド同期するにはログインしてください。</string>
+    <string name="msg_synced_to_cloud">%1$d 件の債務をクラウドに同期しました</string>
+    <string name="msg_cloud_sync_failed">クラウド同期に失敗しました</string>
+    <string name="msg_no_cloud_backup">このアカウントのクラウドバックアップはまだありません。</string>
+    <string name="msg_restored_from_cloud">クラウドから %1$d 件の債務を復元しました</string>
+    <string name="msg_cloud_restore_failed">クラウドバックアップを復元できませんでした</string>
+    <string name="msg_cloud_account_deleted">クラウドアカウントと同期データを削除しました。ローカルデータは保持されます。</string>
+    <string name="msg_verification_failed">確認に失敗しました。もう一度お試しください。</string>
+    <string name="msg_unlock_pro_ai">AI ストラテジストを使うには DebtThaw Pro を解除してください</string>
+    <string name="msg_generate_plan_failed">プランを生成できませんでした</string>
+    <string name="share_pdf_title">返済表 PDF を共有</string>
+    <string name="share_csv_title">返済表 CSV を共有</string>
+    <string name="share_vault_title">暗号化金庫を保存</string>
+    <string name="msg_exported_pdf">印刷用 PDF を出力しました</string>
+    <string name="msg_exported_csv">CSV スケジュールを出力しました</string>
+</resources>

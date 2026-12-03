@@ -1,0 +1,20 @@
+Reprenez le contrôle de votre liberté financière avec DebtThaw, le planificateur de remboursement de dettes hors ligne. Oubliez les traceurs cloud et les identifiants bancaires obligatoires : DebtThaw fonctionne 100 % localement sur votre appareil, sans publicité et en toute confidentialité.
+
+Qu'il s'agisse de cartes de crédit, de prêts étudiants, auto ou immobiliers, DebtThaw fournit des outils précis pour accélérer votre retour à zéro dette.
+
+### Fonctionnalités clés (Gratuit - 100 % hors ligne et sans pub)
+- **Zéro connexion bancaire** : Saisissez vos dettes manuellement et gardez vos données financières sur votre appareil.
+- **Stratégies Boule de Neige et Avalanche** : Comparez côte à côte le remboursement du plus petit solde (boule de neige) ou du taux le plus élevé (avalanche).
+- **Graphique d'horizon à double courbe** : Visualisez la trajectoire minimale face au plan accéléré avec tableaux d'amortissement mois par mois.
+- **Journal des paiements et anneaux de progrès** : Suivez chaque versement supplémentaire et franchissez vos paliers.
+- **Widget Glance sur l'écran d'accueil** : Gardez votre date sans dettes et votre progression sous les yeux.
+
+### Fonctionnalités DebtThaw Pro
+- **Simulateur de paiements extra et rentrées** : Testez des scénarios avec budget mensuel supplémentaire ou primes ponctuelles.
+- **Analyseur de refinancement** : Comparez les frais de dossier aux économies d'intérêts.
+- **Ordre personnalisé et accélérateur bimensuel** : Personnalisez vos priorités ou simulez des paiements toutes les deux semaines.
+- **Sauvegardes chiffrées AES-256-GCM** : Protégez vos données par mot de passe et exportez en CSV ou PDF.
+- **Stratège IA** : Obtenez des conseils d'allocation intelligents.
+
+### Confidentialité et Open Source
+Conçu pour une transparence totale : aucun SDK de suivi, aucune synchronisation imposée et 100 % open source sous licence Apache 2.0.

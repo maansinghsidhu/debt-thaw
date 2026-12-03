@@ -1,5 +1,6 @@
 package io.appfactory.debtthaw.ui.sheets
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,11 +33,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtCategory
 import io.appfactory.debtthaw.domain.model.DebtItem
@@ -68,6 +72,7 @@ fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtIt
         mutableStateOf(existing?.let { "%.2f".format(Locale.US, it.minimumPaymentCents / 100.0) }.orEmpty())
     }
     var errorText by rememberSaveable(existing?.id) { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -82,7 +87,10 @@ fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtIt
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = if (existing == null) "Add Debt Account" else "Edit Debt Account",
+                text =
+                stringResource(
+                    if (existing == null) R.string.sheet_add_debt_title else R.string.sheet_edit_debt_title,
+                ),
                 style = MaterialTheme.typography.titleLarge,
             )
             DebtFormFields(
@@ -107,16 +115,16 @@ fun AddEditDebtSheet(existing: DebtItem?, onDismiss: () -> Unit, onSave: (DebtIt
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).testTag("btn_cancel_debt")) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
                 Button(
                     onClick = {
                         val input = DebtFormInput(existing, name, category, balanceText, aprText, minPaymentText)
-                        validateAndBuildDebt(input).onSuccess(onSave).onFailure { errorText = it.message }
+                        validateAndBuildDebt(context, input).onSuccess(onSave).onFailure { errorText = it.message }
                     },
                     modifier = Modifier.weight(1f).testTag("btn_save_debt"),
                 ) {
-                    Text("Save Debt")
+                    Text(stringResource(R.string.action_save_debt))
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -142,21 +150,21 @@ private fun DebtFormFields(
             FilterChip(
                 selected = category == cat,
                 onClick = { onCategoryChange(cat) },
-                label = { Text(cat.displayName, maxLines = 1) },
+                label = { Text(stringResource(cat.labelRes), maxLines = 1) },
             )
         }
     }
     OutlinedTextField(
         value = name,
         onValueChange = onNameChange,
-        label = { Text("Account Name (e.g. Visa Platinum)") },
+        label = { Text(stringResource(R.string.label_account_name_hint)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("input_debt_name"),
     )
     OutlinedTextField(
         value = balanceText,
         onValueChange = onBalanceChange,
-        label = { Text("Current Balance ($)") },
+        label = { Text(stringResource(R.string.label_current_balance_dollars)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("input_debt_balance"),
@@ -165,7 +173,7 @@ private fun DebtFormFields(
         OutlinedTextField(
             value = aprText,
             onValueChange = onAprChange,
-            label = { Text("APR (%)") },
+            label = { Text(stringResource(R.string.label_apr_percent)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             modifier = Modifier.weight(1f).testTag("input_debt_apr"),
@@ -173,7 +181,7 @@ private fun DebtFormFields(
         OutlinedTextField(
             value = minPaymentText,
             onValueChange = onMinPaymentChange,
-            label = { Text("Min Payment ($)") },
+            label = { Text(stringResource(R.string.label_min_payment_dollars)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             modifier = Modifier.weight(1f).testTag("input_debt_min_payment"),
@@ -181,16 +189,17 @@ private fun DebtFormFields(
     }
 }
 
-private fun validateAndBuildDebt(input: DebtFormInput): Result<DebtItem> {
+private fun validateAndBuildDebt(context: Context, input: DebtFormInput): Result<DebtItem> {
     val bal = CurrencyFormat.parseDollarsToCents(input.balanceText)
     val apr = CurrencyFormat.parseAprToBasisPoints(input.aprText)
     val min = CurrencyFormat.parseDollarsToCents(input.minPaymentText)
     return when {
-        input.name.isBlank() -> Result.failure(IllegalArgumentException("Enter an account name."))
-        bal == null || bal <= 0L -> Result.failure(IllegalArgumentException("Enter a valid positive balance."))
-        apr == null -> Result.failure(IllegalArgumentException("Enter APR between 0% and 100%."))
+        input.name.isBlank() -> Result.failure(IllegalArgumentException(context.getString(R.string.err_debt_name)))
+        bal == null || bal <= 0L ->
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_debt_balance)))
+        apr == null -> Result.failure(IllegalArgumentException(context.getString(R.string.err_debt_apr)))
         min == null || min <= 0L ->
-            Result.failure(IllegalArgumentException("Enter a valid minimum monthly payment."))
+            Result.failure(IllegalArgumentException(context.getString(R.string.err_debt_min_payment)))
         else -> {
             val existing = input.existing
             Result.success(
@@ -226,6 +235,7 @@ fun LogPaymentSheet(
     var isExtra by rememberSaveable(debt.id) { mutableStateOf(false) }
     var note by rememberSaveable(debt.id) { mutableStateOf("") }
     var errorText by rememberSaveable(debt.id) { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         LogPaymentSheetContent(
@@ -246,7 +256,7 @@ fun LogPaymentSheet(
                 if (cents != null && cents > 0L) {
                     onConfirm(cents, isExtra, note)
                 } else {
-                    errorText = "Enter a valid positive payment amount."
+                    errorText = context.getString(R.string.err_payment_amount)
                 }
             },
         )
@@ -278,16 +288,20 @@ private fun LogPaymentSheetContent(
             .imePadding(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Log Payment — ${debt.name}", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.sheet_log_payment_title, debt.name), style = MaterialTheme.typography.titleLarge)
         Text(
-            text = "Current Balance: ${CurrencyFormat.formatCents(debt.currentBalanceCents)}",
+            text =
+            stringResource(
+                R.string.sheet_current_balance_value,
+                CurrencyFormat.formatCents(debt.currentBalanceCents),
+            ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         OutlinedTextField(
             value = amountText,
             onValueChange = onAmountChange,
-            label = { Text("Payment Amount ($)") },
+            label = { Text(stringResource(R.string.label_payment_amount_dollars)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("input_payment_amount"),
@@ -298,7 +312,7 @@ private fun LogPaymentSheetContent(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
-                text = "Mark as Extra Principal Payment",
+                text = stringResource(R.string.label_mark_extra_principal),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -307,7 +321,7 @@ private fun LogPaymentSheetContent(
         OutlinedTextField(
             value = note,
             onValueChange = onNoteChange,
-            label = { Text("Note (optional)") },
+            label = { Text(stringResource(R.string.label_note_optional)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -320,9 +334,11 @@ private fun LogPaymentSheetContent(
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.action_cancel))
+            }
             Button(onClick = onConfirmClick, modifier = Modifier.weight(1f).testTag("btn_confirm_payment")) {
-                Text("Confirm")
+                Text(stringResource(R.string.action_confirm))
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -333,10 +349,12 @@ private fun LogPaymentSheetContent(
 @Composable
 fun AddWindfallSheet(onDismiss: () -> Unit, onSave: (WindfallEvent) -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var label by rememberSaveable { mutableStateOf("Tax Refund") }
+    val defaultLabel = stringResource(R.string.default_windfall_label)
+    var label by rememberSaveable { mutableStateOf(defaultLabel) }
     var amountText by rememberSaveable { mutableStateOf("1000") }
     var monthText by rememberSaveable { mutableStateOf("3") }
     var errorText by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         AddWindfallSheetContent(
@@ -361,9 +379,9 @@ fun AddWindfallSheet(onDismiss: () -> Unit, onSave: (WindfallEvent) -> Unit) {
                 val cents = CurrencyFormat.parseDollarsToCents(amountText) ?: 0L
                 val month = monthText.trim().toIntOrNull()?.coerceIn(1, 360) ?: 0
                 when {
-                    label.isBlank() -> errorText = "Enter a label for this windfall."
-                    cents <= 0L -> errorText = "Enter a valid positive windfall amount."
-                    month <= 0 -> errorText = "Enter a target month between 1 and 360."
+                    label.isBlank() -> errorText = context.getString(R.string.err_windfall_label)
+                    cents <= 0L -> errorText = context.getString(R.string.err_windfall_amount)
+                    month <= 0 -> errorText = context.getString(R.string.err_windfall_month)
                     else -> {
                         val wf = WindfallEvent(label = label.trim(), amountCents = cents, monthOffset = month)
                         onSave(wf)
@@ -398,11 +416,11 @@ private fun AddWindfallSheetContent(
             .imePadding(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("Schedule Lump-Sum Windfall", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.sheet_add_windfall_title), style = MaterialTheme.typography.titleLarge)
         OutlinedTextField(
             value = label,
             onValueChange = onLabelChange,
-            label = { Text("Label (e.g. Tax Refund, Bonus)") },
+            label = { Text(stringResource(R.string.label_windfall_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("input_windfall_label"),
         )
@@ -410,7 +428,7 @@ private fun AddWindfallSheetContent(
             OutlinedTextField(
                 value = amountText,
                 onValueChange = onAmountChange,
-                label = { Text("Amount ($)") },
+                label = { Text(stringResource(R.string.label_amount_dollars)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.weight(1f).testTag("input_windfall_amount"),
@@ -418,7 +436,7 @@ private fun AddWindfallSheetContent(
             OutlinedTextField(
                 value = monthText,
                 onValueChange = onMonthChange,
-                label = { Text("In Month #") },
+                label = { Text(stringResource(R.string.label_in_month_num)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 modifier = Modifier.weight(1f).testTag("input_windfall_month"),
@@ -433,9 +451,11 @@ private fun AddWindfallSheetContent(
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Cancel") }
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.action_cancel))
+            }
             Button(onClick = onSaveClick, modifier = Modifier.weight(1f).testTag("btn_save_windfall")) {
-                Text("Add Windfall")
+                Text(stringResource(R.string.action_add_windfall))
             }
         }
         Spacer(modifier = Modifier.height(12.dp))

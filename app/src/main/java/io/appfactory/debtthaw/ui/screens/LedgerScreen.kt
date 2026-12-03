@@ -42,8 +42,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.MilestoneBadge
@@ -85,9 +87,9 @@ fun LedgerScreen(
 
     pendingDeleteDebt?.let { debt ->
         ConfirmDestructiveActionDialog(
-            title = "Remove ${debt.name}?",
-            body = "This removes the debt account and its payment history from your local ledger.",
-            confirmLabel = "Remove",
+            title = stringResource(R.string.dialog_remove_debt_title, debt.name),
+            body = stringResource(R.string.dialog_remove_debt_body),
+            confirmLabel = stringResource(R.string.action_remove),
             onDismiss = { pendingDeleteDebtId = null },
             onConfirm = {
                 pendingDeleteDebtId = null
@@ -158,13 +160,13 @@ private fun AccountsSectionHeader(count: Int, minMonthlyCents: Long) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Debt Accounts ($count)",
+            text = stringResource(R.string.ledger_accounts_header, count),
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = "Min/mo ${CurrencyFormat.formatCents(minMonthlyCents, false)}",
+            text = stringResource(R.string.ledger_min_per_month, CurrencyFormat.formatCents(minMonthlyCents, false)),
             style = TabularCaptionStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -189,7 +191,7 @@ private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: (
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
-                    text = "Zero Bank Logins. 100% Offline.",
+                    text = stringResource(R.string.onboarding_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     maxLines = 2,
@@ -197,7 +199,7 @@ private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: (
                 )
             }
             Text(
-                text = "Your balances stay on this device. Compare Snowball vs. Avalanche and watch years melt away.",
+                text = stringResource(R.string.onboarding_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
@@ -212,13 +214,13 @@ private fun FirstRunWelcomeCard(onAddDebtClick: () -> Unit, onLoadSampleClick: (
                     },
                     modifier = Modifier.testTag("btn_onboarding_add"),
                 ) {
-                    Text("Add Debt", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_add_debt), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onLoadSampleClick,
                     modifier = Modifier.testTag("btn_load_sample"),
                 ) {
-                    Text("Try Sample", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_try_sample), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -230,8 +232,8 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
     val thawedPct = (uiState.thawedFraction * 100f).toInt()
     val debtFreeText =
         when {
-            uiState.debts.isEmpty() -> "No debts yet"
-            uiState.debts.all { it.isPaidOff } -> "Debt-Free!"
+            uiState.debts.isEmpty() -> stringResource(R.string.ledger_no_debts_yet)
+            uiState.debts.all { it.isPaidOff } -> stringResource(R.string.ledger_debt_free_bang)
             else -> CurrencyFormat.formatYearMonth(uiState.comparison.activeSchedule.debtFreeDate)
         }
     Surface(
@@ -247,7 +249,7 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "REMAINING PRINCIPAL",
+                    text = stringResource(R.string.ledger_remaining_principal),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -263,9 +265,13 @@ private fun LedgerHeroCard(uiState: DebtThawUiState) {
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    HeroMetricPill(label = "Debt-Free", value = debtFreeText, modifier = Modifier.weight(1f))
                     HeroMetricPill(
-                        label = "Interest Saved",
+                        label = stringResource(R.string.metric_debt_free),
+                        value = debtFreeText,
+                        modifier = Modifier.weight(1f),
+                    )
+                    HeroMetricPill(
+                        label = stringResource(R.string.metric_interest_saved),
                         value = CurrencyFormat.formatCompactCents(uiState.comparison.interestSavedVsBaselineCents),
                         modifier = Modifier.weight(1f),
                     )
@@ -326,13 +332,14 @@ private fun MilestonesRow(milestones: List<MilestoneBadge>) {
                     if (badge.unlocked) {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = "Unlocked",
+                            contentDescription = stringResource(R.string.cd_unlocked),
                             tint = MaterialTheme.colorScheme.secondary,
                             modifier = Modifier.size(16.dp),
                         )
                     }
+                    val badgeTitle = milestoneTitleRes(badge.id)?.let { stringResource(it) } ?: badge.title
                     Text(
-                        text = badge.title,
+                        text = badgeTitle,
                         style = MaterialTheme.typography.labelMedium,
                         color = content,
                         maxLines = 1,
@@ -342,6 +349,16 @@ private fun MilestonesRow(milestones: List<MilestoneBadge>) {
             }
         }
     }
+}
+
+private fun milestoneTitleRes(id: String): Int? = when (id) {
+    "first_payment" -> R.string.milestone_first_payment_title
+    "ten_percent" -> R.string.milestone_ten_percent_title
+    "quarter_thaw" -> R.string.milestone_quarter_thaw_title
+    "first_cleared" -> R.string.milestone_first_cleared_title
+    "halfway" -> R.string.milestone_halfway_title
+    "debt_free" -> R.string.milestone_debt_free_title
+    else -> null
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -358,15 +375,18 @@ private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () ->
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            GlacierThawHeroCanvas(heightDp = 96, contentLabel = "Empty debt ledger horizon")
+            GlacierThawHeroCanvas(
+                heightDp = 96,
+                contentLabel = stringResource(R.string.cd_empty_ledger_horizon),
+            )
             Text(
-                text = "Start Your Offline Debt Ledger",
+                text = stringResource(R.string.empty_ledger_title),
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "Add credit cards, auto loans, student loans, or mortgages — no bank links required.",
+                text = stringResource(R.string.empty_ledger_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -377,10 +397,10 @@ private fun EmptyLedgerCard(onAddDebtClick: () -> Unit, onLoadSampleClick: () ->
                 Button(onClick = onAddDebtClick, modifier = Modifier.testTag("btn_empty_add_debt")) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Add First Debt", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_add_first_debt), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(onClick = onLoadSampleClick, modifier = Modifier.testTag("btn_empty_load_sample")) {
-                    Text("Load Sample", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_load_sample), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -424,8 +444,9 @@ private fun DebtAccountCard(
                             overflow = TextOverflow.Ellipsis,
                         )
                         val aprStr = CurrencyFormat.formatApr(debt.aprBasisPoints)
+                        val categoryLabel = stringResource(debt.category.labelRes)
                         Text(
-                            text = "${debt.category.displayName}  •  APR $aprStr",
+                            text = stringResource(R.string.ledger_category_apr, categoryLabel, aprStr),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -442,7 +463,11 @@ private fun DebtAccountCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "Min ${CurrencyFormat.formatCents(debt.minimumPaymentCents, false)}/mo",
+                        text =
+                        stringResource(
+                            R.string.ledger_min_payment_short,
+                            CurrencyFormat.formatCents(debt.minimumPaymentCents, false),
+                        ),
                         style = TabularCaptionStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -486,7 +511,7 @@ private fun DebtAccountActionsRow(
             Icon(Icons.Rounded.Payments, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (debt.isPaidOff) "Paid Off" else "Log Payment",
+                text = stringResource(if (debt.isPaidOff) R.string.status_paid_off else R.string.action_log_payment),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -494,17 +519,23 @@ private fun DebtAccountActionsRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (showReorderControls) {
                 IconButton(onClick = onMoveUp) {
-                    Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move priority up")
+                    Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.cd_move_priority_up))
                 }
                 IconButton(onClick = onMoveDown) {
-                    Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move priority down")
+                    Icon(
+                        Icons.Rounded.ArrowDownward,
+                        contentDescription = stringResource(R.string.cd_move_priority_down),
+                    )
                 }
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Rounded.Edit, contentDescription = "Edit ${debt.name}")
+                Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.cd_edit_debt, debt.name))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete ${debt.name}")
+                Icon(
+                    Icons.Rounded.DeleteOutline,
+                    contentDescription = stringResource(R.string.cd_delete_debt, debt.name),
+                )
             }
         }
     }

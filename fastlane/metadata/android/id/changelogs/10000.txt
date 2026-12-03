@@ -1,0 +1,1 @@
+Rilis awal v1.0.0: kalkulator snowball/avalanche offline, grafik kurva ganda, catatan bayar, dan widget Glance.

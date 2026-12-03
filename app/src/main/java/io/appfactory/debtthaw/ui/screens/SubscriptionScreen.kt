@@ -41,10 +41,12 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.ui.components.GlacierThawHeroCanvas
@@ -114,10 +116,12 @@ fun SubscriptionScreen(
 @Composable
 private fun SubscriptionTopBar(onBack: () -> Unit) {
     TopAppBar(
-        title = { Text("DebtThaw Plan", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        title = {
+            Text(stringResource(R.string.subscription_topbar_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
         navigationIcon = {
             IconButton(onClick = onBack, modifier = Modifier.testTag("btn_subscription_back")) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back))
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -137,11 +141,12 @@ private fun UpgradePlanButton(
     ) {
         Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(8.dp))
+        val planTitle = stringResource(selectedPlan.titleRes)
         val ctaLabel =
             when {
-                isPro -> "Pro Active — Selected ${selectedPlan.title}"
-                isBillingLive -> "Upgrade to Pro (${selectedPlan.priceLabel})"
-                else -> "Unlock DebtThaw Pro (${selectedPlan.title})"
+                isPro -> stringResource(R.string.cta_pro_active, planTitle)
+                isBillingLive -> stringResource(R.string.cta_upgrade_live, selectedPlan.priceLabel)
+                else -> stringResource(R.string.cta_unlock_pro, planTitle)
             }
         Text(ctaLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -161,14 +166,14 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
         modifier = Modifier.fillMaxWidth().testTag("card_plan_status"),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            GlacierThawHeroCanvas(heightDp = 96, contentLabel = "DebtThaw Pro Horizon")
+            GlacierThawHeroCanvas(heightDp = 96, contentLabel = stringResource(R.string.cd_pro_horizon))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (isPro) "DebtThaw Pro" else "DebtThaw Free",
+                    text = stringResource(if (isPro) R.string.brand_pro_title else R.string.brand_free_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color =
                     if (isPro) {
@@ -187,7 +192,7 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
                     shape = MaterialTheme.shapes.small,
                 ) {
                     Text(
-                        text = if (isPro) "ACTIVE" else "FREE PLAN",
+                        text = stringResource(if (isPro) R.string.badge_active else R.string.badge_free_plan),
                         style = MaterialTheme.typography.labelSmall,
                         color =
                         if (isPro) {
@@ -199,14 +204,13 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
                     )
                 }
             }
+            val planTitle = stringResource(selectedPlan.titleRes)
             Text(
                 text =
                 if (isPro) {
-                    "All acceleration simulators, windfalls, refinance breakeven, encrypted backups, " +
-                        "and PDF/CSV exports are unlocked (${selectedPlan.title})."
+                    stringResource(R.string.plan_hero_pro_body, planTitle)
                 } else {
-                    "Core Snowball & Avalanche payoff tracking is free forever. Upgrade for extra-payment " +
-                        "simulation, lump-sum windfalls, refinance math, and encrypted exports."
+                    stringResource(R.string.plan_hero_free_body)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color =
@@ -223,7 +227,7 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
 @Composable
 private fun PricingTierSelector(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Choose Your Plan", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.subscription_choose_plan), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
             val selected = option == selectedPlan
             Surface(
@@ -260,14 +264,14 @@ private fun PricingTierSelector(selectedPlan: BillingPlanOption, onSelectPlan: (
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(option.title, style = MaterialTheme.typography.titleMedium)
-                            option.badge?.let { badgeText ->
+                            Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleMedium)
+                            option.badgeRes?.let { badgeResId ->
                                 Surface(
                                     color = MaterialTheme.colorScheme.secondaryContainer,
                                     shape = MaterialTheme.shapes.extraSmall,
                                 ) {
                                     Text(
-                                        text = badgeText,
+                                        text = stringResource(badgeResId),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -276,7 +280,7 @@ private fun PricingTierSelector(selectedPlan: BillingPlanOption, onSelectPlan: (
                             }
                         }
                         Text(
-                            text = option.billingCycleLabel,
+                            text = stringResource(option.billingCycleRes),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -298,14 +302,14 @@ private data class FeatureComparisonRow(val feature: String, val freeIncluded: B
 private fun FeatureComparisonCard() {
     val rows =
         listOf(
-            FeatureComparisonRow("Unlimited Debt Accounts (Zero Bank Login)", freeIncluded = true),
-            FeatureComparisonRow("Snowball vs. Avalanche & Payoff Horizon Chart", freeIncluded = true),
-            FeatureComparisonRow("Payment Logs, Milestones & Glance Widget", freeIncluded = true),
-            FeatureComparisonRow("Extra-Payment Slider & Lump-Sum Windfalls", freeIncluded = false),
-            FeatureComparisonRow("Bi-Weekly Mortgage & Auto Accelerator", freeIncluded = false),
-            FeatureComparisonRow("Refinance & Balance-Transfer Breakeven", freeIncluded = false),
-            FeatureComparisonRow("Custom Debt Order, PDF & CSV Exports", freeIncluded = false),
-            FeatureComparisonRow("AES-256-GCM Vault & AI Debt Strategist", freeIncluded = false),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_unlimited_debts), freeIncluded = true),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_snowball_avalanche), freeIncluded = true),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_payment_logs), freeIncluded = true),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_extra_slider), freeIncluded = false),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_biweekly), freeIncluded = false),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_refinance), freeIncluded = false),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_custom_exports), freeIncluded = false),
+            FeatureComparisonRow(stringResource(R.string.sub_feat_vault_ai), freeIncluded = false),
         )
 
     Surface(
@@ -316,9 +320,13 @@ private fun FeatureComparisonCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Free vs. Pro", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Text(
-                    text = "Free",
+                    stringResource(R.string.subscription_free_vs_pro),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = stringResource(R.string.label_free),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -326,7 +334,7 @@ private fun FeatureComparisonCard() {
                     modifier = Modifier.width(56.dp),
                 )
                 Text(
-                    text = "Pro",
+                    text = stringResource(R.string.label_pro),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -345,7 +353,10 @@ private fun FeatureComparisonCard() {
                     Icon(
                         imageVector =
                         if (row.freeIncluded) Icons.Rounded.CheckCircle else Icons.Rounded.Remove,
-                        contentDescription = if (row.freeIncluded) "Included in Free" else "Not in Free",
+                        contentDescription =
+                        stringResource(
+                            if (row.freeIncluded) R.string.cd_included_free else R.string.cd_not_in_free,
+                        ),
                         tint =
                         if (row.freeIncluded) {
                             MaterialTheme.colorScheme.primary
@@ -356,7 +367,7 @@ private fun FeatureComparisonCard() {
                     )
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = "Included in Pro",
+                        contentDescription = stringResource(R.string.cd_included_pro),
                         tint = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.width(48.dp).size(18.dp),
                     )
@@ -380,14 +391,14 @@ private fun SubscriptionFooterActions(
                 onClick = onRestorePurchases,
                 modifier = Modifier.weight(1f).testTag("btn_restore_purchases"),
             ) {
-                Text("Restore Purchases", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.action_restore_purchases), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (!isFossBuild) {
                 OutlinedButton(
                     onClick = onManageSubscription,
                     modifier = Modifier.weight(1f).testTag("btn_manage_subscription"),
                 ) {
-                    Text("Manage in Play", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_manage_in_play), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -396,9 +407,9 @@ private fun SubscriptionFooterActions(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = onOpenTerms) { Text("Terms of Service") }
+            TextButton(onClick = onOpenTerms) { Text(stringResource(R.string.legal_terms_of_service)) }
             Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = onOpenPrivacy) { Text("Privacy Policy") }
+            TextButton(onClick = onOpenPrivacy) { Text(stringResource(R.string.legal_privacy_policy)) }
         }
     }
 }

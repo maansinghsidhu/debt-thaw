@@ -1,6 +1,8 @@
 package io.appfactory.debtthaw.ui.state
 
+import androidx.annotation.StringRes
 import io.appfactory.debtthaw.AppContainer
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.data.preferences.UserPreferences
 import io.appfactory.debtthaw.data.repository.exportEncryptedBackup
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
@@ -9,6 +11,7 @@ import io.appfactory.debtthaw.domain.model.PayoffSchedule
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.platform.AccountState
 import io.appfactory.debtthaw.platform.AdvisorPlan
+import io.appfactory.debtthaw.platform.AppLocaleManager
 import io.appfactory.debtthaw.platform.DeleteAccountResult
 import io.appfactory.debtthaw.platform.WidgetSnapshot
 import io.appfactory.debtthaw.platform.WidgetSnapshotStore
@@ -49,13 +52,13 @@ internal class DebtThawSideEffects(
                             isAuthBusy = false,
                             authErrorMessage = null,
                             authSuccessTick = localState.value.authSuccessTick + 1,
-                            statusMessage = "Signed in as ${account.displayName}",
+                            statusMessage = resString(R.string.msg_signed_in_as, account.displayName),
                         )
                 }.onFailure { err ->
                     localState.value =
                         localState.value.copy(
                             isAuthBusy = false,
-                            authErrorMessage = err.message ?: "Unable to sign in right now.",
+                            authErrorMessage = err.message ?: resString(R.string.msg_sign_in_failed),
                         )
                 }
         }
@@ -71,13 +74,13 @@ internal class DebtThawSideEffects(
                     localState.value =
                         localState.value.copy(
                             isAuthBusy = false,
-                            passwordResetMessage = "If an account exists for $email, a reset link has been sent.",
+                            passwordResetMessage = resString(R.string.msg_reset_sent, email),
                         )
                 }.onFailure { err ->
                     localState.value =
                         localState.value.copy(
                             isAuthBusy = false,
-                            authErrorMessage = err.message ?: "Could not send password reset email.",
+                            authErrorMessage = err.message ?: resString(R.string.msg_reset_failed),
                         )
                 }
         }
@@ -86,15 +89,15 @@ internal class DebtThawSideEffects(
     fun syncCloudNow(accountState: AccountState, prefs: UserPreferences) {
         val signedIn = accountState as? AccountState.SignedIn
         if (signedIn == null) {
-            postStatus("Sign in to sync your encrypted ledger to the cloud.")
+            postStatus(resString(R.string.msg_sign_in_to_sync))
             return
         }
         scope.launch(Dispatchers.IO) {
             val payload = container.repository.buildBackupPayload()
             container.cloudSyncRepository
                 .syncNow(signedIn.uid, payload, prefs)
-                .onSuccess { res -> postStatus("Synced ${res.itemCount} debt(s) to cloud") }
-                .onFailure { err -> postStatus(err.message ?: "Cloud sync failed") }
+                .onSuccess { res -> postStatus(resString(R.string.msg_synced_to_cloud, res.itemCount)) }
+                .onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_sync_failed)) }
         }
     }
 
@@ -105,12 +108,12 @@ internal class DebtThawSideEffects(
                 .restoreLatest(signedIn.uid)
                 .onSuccess { payload ->
                     if (payload == null) {
-                        postStatus("No cloud backup found for this account yet.")
+                        postStatus(resString(R.string.msg_no_cloud_backup))
                     } else {
                         val count = container.repository.restoreBackupPayload(payload)
-                        postStatus("Restored $count debt(s) from cloud backup")
+                        postStatus(resString(R.string.msg_restored_from_cloud, count))
                     }
-                }.onFailure { err -> postStatus(err.message ?: "Unable to restore cloud backup") }
+                }.onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_restore_failed)) }
         }
     }
 
@@ -130,7 +133,7 @@ internal class DebtThawSideEffects(
                         localState.value.copy(
                             isAuthBusy = false,
                             reauthPrompt = null,
-                            statusMessage = "Cloud account and synced data deleted. Local device data kept.",
+                            statusMessage = resString(R.string.msg_cloud_account_deleted),
                         )
                 }
                 is DeleteAccountResult.RequiresRecentLogin ->
@@ -156,7 +159,7 @@ internal class DebtThawSideEffects(
                     localState.value =
                         localState.value.copy(
                             isAuthBusy = false,
-                            authErrorMessage = err.message ?: "Verification failed. Please try again.",
+                            authErrorMessage = err.message ?: resString(R.string.msg_verification_failed),
                         )
                 }
         }
@@ -164,7 +167,7 @@ internal class DebtThawSideEffects(
 
     fun generateAiPlan(snapshot: DebtThawUiState) {
         if (!snapshot.isPro) {
-            postStatus("Unlock DebtThaw Pro to run AI Debt-Freedom Strategist")
+            postStatus(resString(R.string.msg_unlock_pro_ai))
             return
         }
         scope.launch {
@@ -185,7 +188,7 @@ internal class DebtThawSideEffects(
                     localState.value =
                         localState.value.copy(
                             isAdvisorLoading = false,
-                            statusMessage = err.message ?: "Unable to generate plan",
+                            statusMessage = err.message ?: resString(R.string.msg_generate_plan_failed),
                         )
                 }
         }
@@ -194,6 +197,9 @@ internal class DebtThawSideEffects(
     fun postStatus(message: String) {
         localState.value = localState.value.copy(statusMessage = message)
     }
+
+    private fun resString(@StringRes resId: Int, vararg args: Any): String =
+        AppLocaleManager.wrapContext(container.appContext).getString(resId, *args)
 }
 
 internal data class WidgetSnapshotInput(
@@ -205,13 +211,17 @@ internal data class WidgetSnapshotInput(
 )
 
 internal suspend fun refreshWidgetSnapshot(container: AppContainer, input: WidgetSnapshotInput) {
+    val localized = AppLocaleManager.wrapContext(container.appContext)
     val snapshot =
         if (input.debts.isEmpty()) {
-            WidgetSnapshot()
+            WidgetSnapshot(
+                debtFreeDateLabel = localized.getString(R.string.widget_add_a_debt),
+                strategyLabel = localized.getString(PayoffStrategy.AVALANCHE.labelRes),
+            )
         } else {
             val dateLabel =
                 if (input.debts.all { it.isPaidOff }) {
-                    "Debt-Free!"
+                    localized.getString(R.string.ledger_debt_free_bang)
                 } else {
                     CurrencyFormat.formatYearMonth(input.debtFreeDate)
                 }
@@ -219,7 +229,7 @@ internal suspend fun refreshWidgetSnapshot(container: AppContainer, input: Widge
                 debtFreeDateLabel = dateLabel,
                 thawedPercent = (input.thawedFraction * 100f).toInt(),
                 remainingBalanceLabel = CurrencyFormat.formatCents(input.totalCurrent, false),
-                strategyLabel = input.effectiveStrategy.displayName,
+                strategyLabel = localized.getString(input.effectiveStrategy.labelRes),
             )
         }
     WidgetSnapshotStore.save(container.appContext, snapshot)
@@ -231,6 +241,7 @@ internal suspend fun exportAndShareSchedule(
     schedule: PayoffSchedule,
     asPdf: Boolean,
 ): Result<String> = withContext(Dispatchers.IO) {
+    val localized = AppLocaleManager.wrapContext(container.appContext)
     val res =
         if (asPdf) {
             container.pdfScheduleExporter.exportSchedulePdf(schedule)
@@ -239,21 +250,22 @@ internal suspend fun exportAndShareSchedule(
         }
     res.map { file ->
         val mime = if (asPdf) "application/pdf" else "text/csv"
-        val title = if (asPdf) "Share Amortization PDF" else "Share Amortization CSV"
+        val title = localized.getString(if (asPdf) R.string.share_pdf_title else R.string.share_csv_title)
         withContext(Dispatchers.Main) { container.pdfScheduleExporter.shareFile(file, mime, title) }
-        if (asPdf) "Exported Printable PDF" else "Exported CSV Schedule"
+        localized.getString(if (asPdf) R.string.msg_exported_pdf else R.string.msg_exported_csv)
     }
 }
 
 internal suspend fun exportAndShareVault(container: AppContainer, passphrase: String): Result<String> =
     withContext(Dispatchers.IO) {
+        val localized = AppLocaleManager.wrapContext(container.appContext)
         container.repository.exportEncryptedBackup(passphrase).onSuccess { envelope ->
             container.pdfScheduleExporter.exportEncryptedBackupFile(envelope).onSuccess { file ->
                 withContext(Dispatchers.Main) {
                     container.pdfScheduleExporter.shareFile(
                         file,
                         "application/octet-stream",
-                        "Save Encrypted Vault",
+                        localized.getString(R.string.share_vault_title),
                     )
                 }
             }

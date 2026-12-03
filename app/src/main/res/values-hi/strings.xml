@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">डेटथॉ</string>
+    <string name="widget_name">DebtThaw ऋण-मुक्ति क्षितिज</string>
+    <string name="widget_description">अपनी ऋण-मुक्त तिथि और चुकाया गया मूलधन ऑफ़लाइन ट्रैक करें।</string>
+    <string name="shortcut_log_payment_short">भुगतान दर्ज करें</string>
+    <string name="shortcut_log_payment_long">ऋण भुगतान दर्ज करें</string>
+    <string name="shortcut_sim_short">अतिरिक्त भुगतान</string>
+    <string name="shortcut_sim_long">अतिरिक्त-भुगतान सिम्युलेटर खोलें</string>
+    <string name="shortcut_compare_short">स्नोबॉल तुलना</string>
+    <string name="shortcut_compare_long">स्नोबॉल बनाम एवलॉन्च तुलना करें</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_ledger">खाता</string>
+    <string name="nav_plan">योजना</string>
+    <string name="nav_simulator">सिमुलेट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="cd_add_debt">ऋण जोड़ें</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_offline">ऑफ़लाइन</string>
+    <string name="badge_free">मुफ़्त</string>
+    <string name="badge_active">सक्रिय</string>
+    <string name="badge_free_plan">मुफ़्त प्लान</string>
+
+    <!-- Common Actions -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_remove">हटाएं</string>
+    <string name="action_restore">पुनर्स्थापित करें</string>
+    <string name="action_unlock">अनलॉक करें</string>
+    <string name="action_offline">ऑफ़लाइन</string>
+
+    <!-- Domain Enums & Durations -->
+    <string name="category_mortgage">होम लोन</string>
+    <string name="category_auto_loan">ऑटो लोन</string>
+    <string name="category_student_loan">शिक्षा ऋण</string>
+    <string name="category_credit_card">क्रेडिट कार्ड</string>
+    <string name="category_personal_loan">पर्सनल लोन</string>
+    <string name="category_medical">चिकित्सा</string>
+    <string name="category_other">अन्य</string>
+
+    <string name="strategy_snowball">स्नोबॉल</string>
+    <string name="strategy_snowball_desc">तेज़ गति के लिए सबसे छोटा बकाया पहले</string>
+    <string name="strategy_avalanche">एवलॉन्च</string>
+    <string name="strategy_avalanche_desc">कुल ब्याज बचाने के लिए उच्चतम APR पहले</string>
+    <string name="strategy_custom">कस्टम क्रम</string>
+    <string name="strategy_custom_desc">आपकी व्यक्तिगत प्राथमिकता सूची</string>
+    <string name="strategy_pro_suffix">%1$s (Pro)</string>
+
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">फ्रॉस्ट लाइट</string>
+    <string name="theme_dark">फ्योर्ड डार्क</string>
+
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_cycle">प्रति माह</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_cycle">प्रति वर्ष ($2.08/माह)</string>
+    <string name="plan_yearly_badge" formatted="false">48% बचाएं</string>
+    <string name="plan_lifetime_title">आजीवन</string>
+    <string name="plan_lifetime_cycle">एक बार में अनलॉक</string>
+    <string name="plan_lifetime_badge">सर्वोत्तम मूल्य</string>
+
+    <string name="duration_debt_free">ऋण-मुक्त</string>
+    <string name="duration_years_months">%1$dव %2$dमा</string>
+    <string name="duration_years">%1$dव</string>
+    <string name="duration_months">%1$dमा</string>
+
+    <!-- Milestones -->
+    <string name="milestone_first_payment_title">पहली शुरुआत</string>
+    <string name="milestone_ten_percent_title" formatted="false">10% कम हुआ</string>
+    <string name="milestone_quarter_thaw_title">25% शिखर</string>
+    <string name="milestone_first_cleared_title">पहला खाता शून्य</string>
+    <string name="milestone_halfway_title">आधा सफ़र</string>
+    <string name="milestone_debt_free_title">पूर्णतः ऋण-मुक्त</string>
+
+    <!-- Artwork & Charts -->
+    <string name="cd_glacier_hero">ग्लेशियर थॉ क्षितिज चित्रण</string>
+    <string name="cd_payoff_horizon_chart">भुगतान चार्ट: आधार %1$d माह बनाम %2$s %3$d माह</string>
+    <string name="chart_mo_date">माह %1$d (%2$s)</string>
+    <string name="chart_plan_vs_base">योजना: %1$s बनाम आधार: %2$s</string>
+    <string name="chart_start_balance">प्रारंभ: %1$s</string>
+    <string name="chart_drag_to_scrub">देखने के लिए खींचें</string>
+    <string name="chart_legend_accelerated">%1$s (%2$s)</string>
+    <string name="chart_legend_baseline">केवल न्यूनतम (%1$s)</string>
+    <string name="chart_legend_shaved">बचत</string>
+    <string name="cd_thaw_progress_ring">%1$s मूलधन चुकाया गया</string>
+
+    <!-- Ledger Screen -->
+    <string name="dialog_remove_debt_title">%1$s हटाएं?</string>
+    <string name="dialog_remove_debt_body">यह आपके स्थानीय बहीखाते से ऋण खाते और उसके भुगतान इतिहास को हटा देता है।</string>
+    <string name="ledger_accounts_header">ऋण खाते (%1$d)</string>
+    <string name="ledger_min_per_month">न्यूनतम/माह %1$s</string>
+    <string name="onboarding_title" formatted="false">कोई बैंक लॉगिन नहीं। 100% ऑफ़लाइन।</string>
+    <string name="onboarding_body">आपका बकाया इसी डिवाइस पर रहता है। स्नोबॉल बनाम एवलॉन्च की तुलना करें और कई साल बचाएं।</string>
+    <string name="action_add_debt">ऋण जोड़ें</string>
+    <string name="action_try_sample">नमूना आज़माएं</string>
+    <string name="ledger_remaining_principal">शेष मूलधन</string>
+    <string name="ledger_no_debts_yet">अभी कोई ऋण नहीं</string>
+    <string name="ledger_debt_free_bang">ऋण-मुक्त!</string>
+    <string name="metric_debt_free">ऋण-मुक्त</string>
+    <string name="metric_interest_saved">ब्याज बचा</string>
+    <string name="cd_unlocked">अनलॉक</string>
+    <string name="cd_empty_ledger_horizon">खाली ऋण खाता क्षितिज</string>
+    <string name="empty_ledger_title">अपना ऑफ़लाइन बहीखाता शुरू करें</string>
+    <string name="empty_ledger_body">क्रेडिट कार्ड, ऑटो लोन, शिक्षा ऋण या होम लोन जोड़ें — बिना बैंक लिंक के।</string>
+    <string name="action_add_first_debt">पहला ऋण जोड़ें</string>
+    <string name="action_load_sample">नमूना लोड करें</string>
+    <string name="ledger_category_apr">%1$s  •  APR %2$s</string>
+    <string name="ledger_min_payment_short">न्यूनतम %1$s/माह</string>
+    <string name="status_paid_off">चुकता</string>
+    <string name="action_log_payment">भुगतान दर्ज करें</string>
+    <string name="cd_move_priority_up">प्राथमिकता ऊपर करें</string>
+    <string name="cd_move_priority_down">प्राथमिकता नीचे करें</string>
+    <string name="cd_edit_debt">%1$s संपादित करें</string>
+    <string name="cd_delete_debt">%1$s हटाएं</string>
+
+    <!-- Plan Screen -->
+    <string name="plan_amortization_header">परिशोधन अनुसूची</string>
+    <string name="plan_total_months">कुल %1$d माह</string>
+    <string name="plan_empty_schedule_hint">सटीक अनुसूची बनाने के लिए खाता टैब पर एक ऋण जोड़ें।</string>
+    <string name="plan_schedule_truncated">कुल %2$d माह में से पहले %1$d माह दिखाए जा रहे हैं। पूरी सूची के लिए PDF या CSV निर्यात करें।</string>
+    <string name="plan_comparison_title">स्नोबॉल बनाम एवलॉन्च</string>
+    <string name="plan_snowball_subtitle">सबसे कम बकाया</string>
+    <string name="plan_avalanche_subtitle">उच्चतम APR</string>
+    <string name="plan_avalanche_saves_more">एवलॉन्च स्नोबॉल की तुलना में %1$s अधिक ब्याज बचाता है।</string>
+    <string name="plan_snowball_saves_more">इस पोर्टफोलियो में स्नोबॉल %1$s अधिक ब्याज बचाता है।</string>
+    <string name="plan_strategies_identical">दोनों रणनीतियाँ आपके वर्तमान ऋणों पर समान कुल ब्याज देती हैं।</string>
+    <string name="plan_interest_amount">ब्याज %1$s</string>
+    <string name="action_export_pdf">PDF अनुसूची</string>
+    <string name="action_export_csv">CSV निर्यात</string>
+    <string name="plan_row_month_date">#%1$d  %2$s</string>
+    <string name="plan_row_balance">शेष %1$s</string>
+    <string name="plan_row_principal">मूलधन %1$s</string>
+    <string name="plan_row_interest">ब्याज %1$s</string>
+    <string name="plan_row_paid_off">चुकता: %1$s</string>
+
+    <!-- Simulator Screen -->
+    <string name="sim_pro_banner_title">DebtThaw Pro त्वरक</string>
+    <string name="sim_pro_banner_body">अतिरिक्त-भुगतान स्लाइडर, एकमुश्त भुगतान, पाक्षिक त्वरक, रिफाइनेंस ब्रेकईवन, PDF/CSV निर्यात और AI रणनीतिकार अनलॉक करें।</string>
+    <string name="action_compare_plans_unlock">प्लान तुलना और अनलॉक</string>
+    <string name="sim_extra_monthly_title">अतिरिक्त मासिक भुगतान</string>
+    <string name="sim_extra_monthly_value">+%1$s/माह</string>
+    <string name="sim_metric_shaved">कम समय</string>
+    <string name="sim_metric_saved">बचत</string>
+    <string name="sim_biweekly_title">पाक्षिक होम व ऑटो ऋण त्वरक</string>
+    <string name="sim_biweekly_subtitle">वर्ष में 26 आधे भुगतान सिमुलेट करता है (सालाना +1 अतिरिक्त पूर्ण भुगतान)।</string>
+    <string name="sim_windfalls_header">एकमुश्त अतिरिक्त राशि (%1$d)</string>
+    <string name="action_add_windfall">राशि जोड़ें</string>
+    <string name="sim_windfall_row_subtitle">माह %1$d  •  %2$s</string>
+    <string name="cd_remove_windfall">राशि हटाएं</string>
+    <string name="sim_ai_title">AI ऋण-मुक्ति रणनीतिकार</string>
+    <string name="sim_ai_generate">रणनीति योजना बनाएं</string>
+    <string name="sim_ai_unlock">AI रणनीतिकार अनलॉक करें (Pro)</string>
+    <string name="sim_ai_next_step">अगला कदम: %1$s</string>
+    <string name="sim_refinance_title">रिफाइनेंस और बैलेंस-ट्रांसफर ब्रेकईवन</string>
+    <string name="sim_refinance_unlock">अनुकूलित करने हेतु Pro अनलॉक करें</string>
+    <string name="sim_breakeven_months">%1$d माह</string>
+    <string name="sim_no_breakeven">कोई ब्रेकईवन नहीं</string>
+    <string name="sim_metric_monthly_delta">मासिक अंतर</string>
+    <string name="sim_metric_breakeven">ब्रेकईवन</string>
+    <string name="sim_metric_net_lifetime">कुल शुद्ध बचत</string>
+    <string name="label_balance_dollars">बकाया ($)</string>
+    <string name="label_new_apr_percent" formatted="false">नया APR %</string>
+    <string name="label_fees_dollars">शुल्क ($)</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title_create_account">खाता बनाएं</string>
+    <string name="auth_title_sign_in">साइन इन</string>
+    <string name="auth_error_forgot_email_required">पासवर्ड रीसेट करने के लिए पहले ऊपर अपना ईमेल पता दर्ज करें।</string>
+    <string name="action_continue_without_account">बिना खाते के जारी रखें (ऑफ़लाइन)</string>
+    <string name="cd_glacier_sync_hero">DebtThaw क्लाउड सिंक</string>
+    <string name="auth_hero_title">वैकल्पिक एन्क्रिप्टेड क्लाउड सिंक</string>
+    <string name="auth_hero_body" formatted="false">डिवाइसों के बीच अपना ऋण खाता बैकअप करें। DebtThaw बिना बैंक लॉगिन के हमेशा 100% ऑफ़लाइन काम करता है।</string>
+    <string name="action_continue_with_google">Google से जारी रखें</string>
+    <string name="auth_divider_or_email">या ईमेल से</string>
+    <string name="label_name_optional">नाम (वैकल्पिक)</string>
+    <string name="label_email_address">ईमेल पता</string>
+    <string name="label_password_min6">पासवर्ड (न्यूनतम 6 अक्षर)</string>
+    <string name="label_password">पासवर्ड</string>
+    <string name="cd_hide_password">पासवर्ड छिपाएं</string>
+    <string name="cd_show_password">पासवर्ड दिखाएं</string>
+    <string name="action_create_cloud_account">क्लाउड खाता बनाएं</string>
+    <string name="action_sign_in_email">ईमेल से साइन इन करें</string>
+    <string name="action_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_foss_title" formatted="false">100% ऑफ़लाइन संस्करण</string>
+    <string name="auth_foss_body">यह ओपन-सोर्स बिल्ड सब कुछ आपके डिवाइस पर रखता है। डेटा स्थानांतरण हेतु सेटिंग्स में AES-256-GCM एन्क्रिप्टेड बैकअप का उपयोग करें।</string>
+    <string name="action_return_offline_ledger">ऑफ़लाइन खाते पर लौटें</string>
+    <string name="auth_err_invalid_email">मान्य ईमेल पता दर्ज करें।</string>
+    <string name="auth_err_empty_password">अपना पासवर्ड दर्ज करें।</string>
+    <string name="auth_err_short_password">पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।</string>
+
+    <!-- Subscription Screen -->
+    <string name="subscription_topbar_title">DebtThaw प्लान</string>
+    <string name="cta_pro_active">Pro सक्रिय — %1$s चयनित</string>
+    <string name="cta_upgrade_live">Pro में अपग्रेड करें (%1$s)</string>
+    <string name="cta_unlock_pro">DebtThaw Pro अनलॉक करें (%1$s)</string>
+    <string name="cd_pro_horizon">DebtThaw Pro क्षितिज</string>
+    <string name="brand_pro_title">DebtThaw Pro</string>
+    <string name="brand_free_title">DebtThaw मुफ़्त</string>
+    <string name="plan_hero_pro_body">सभी सिम्युलेटर, अतिरिक्त भुगतान, रिफाइनेंस विश्लेषण, एन्क्रिप्टेड बैकअप और PDF/CSV निर्यात अनलॉक हैं (%1$s)।</string>
+    <string name="plan_hero_free_body">स्नोबॉल और एवलॉन्च ट्रैकिंग हमेशा मुफ़्त है। अतिरिक्त-भुगतान सिमुलेशन और एन्क्रिप्टेड निर्यात के लिए अपग्रेड करें।</string>
+    <string name="subscription_choose_plan">अपना प्लान चुनें</string>
+    <string name="subscription_free_vs_pro">मुफ़्त बनाम Pro</string>
+    <string name="label_free">मुफ़्त</string>
+    <string name="label_pro">Pro</string>
+    <string name="cd_included_free">मुफ़्त में शामिल</string>
+    <string name="cd_not_in_free">मुफ़्त में नहीं</string>
+    <string name="cd_included_pro">Pro में शामिल</string>
+    <string name="sub_feat_unlimited_debts">असीमित ऋण खाते (कोई बैंक लॉगिन नहीं)</string>
+    <string name="sub_feat_snowball_avalanche">स्नोबॉल बनाम एवलॉन्च और क्षितिज चार्ट</string>
+    <string name="sub_feat_payment_logs">भुगतान लॉग, मील के पत्थर और Glance विजेट</string>
+    <string name="sub_feat_extra_slider">अतिरिक्त-भुगतान स्लाइडर और एकमुश्त राशि</string>
+    <string name="sub_feat_biweekly">पाक्षिक होम व ऑटो ऋण त्वरक</string>
+    <string name="sub_feat_refinance">रिफाइनेंस और बैलेंस-ट्रांसफर ब्रेकईवन</string>
+    <string name="sub_feat_custom_exports">कस्टम क्रम, PDF और CSV निर्यात</string>
+    <string name="sub_feat_vault_ai">AES-256-GCM वॉल्ट और AI ऋण रणनीतिकार</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="action_manage_in_play">Play में प्रबंधित करें</string>
+
+    <!-- Settings Screen & Language Picker -->
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">ऐप की भाषा चुनें</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_signed_in_account_fallback">साइन-इन किया गया खाता</string>
+    <string name="dialog_clear_cache_title">निर्यात कैश साफ़ करें?</string>
+    <string name="dialog_clear_cache_body">ऐप कैश से अस्थायी PDF, CSV और वॉल्ट फ़ाइलें हटाता है। आपका ऋण खाता सुरक्षित रहेगा।</string>
+    <string name="action_clear_cache">कैश साफ़ करें</string>
+    <string name="dialog_clear_local_title">सभी स्थानीय ऋण मिटाएं?</string>
+    <string name="dialog_clear_local_body">इस डिवाइस पर सहेजे गए सभी ऋण, भुगतान रिकॉर्ड और अतिरिक्त राशियाँ स्थायी रूप से मिट जाती हैं।</string>
+    <string name="action_erase_local_data">स्थानीय डेटा मिटाएं</string>
+    <string name="settings_data_privacy_title">डेटा और गोपनीयता</string>
+    <string name="settings_vault_subtitle">AES-256-GCM एन्क्रिप्टेड स्थानीय बैकअप (PBKDF2-HMAC-SHA256)।</string>
+    <string name="label_vault_passphrase">वॉल्ट पासफ़्रेज़ (न्यूनतम 6 अक्षर)</string>
+    <string name="label_paste_backup_envelope">पुनर्स्थापना हेतु DT1:... बैकअप पेस्ट करें</string>
+    <string name="action_encrypt_export">एन्क्रिप्ट व निर्यात</string>
+    <string name="action_unlock_pro">Pro अनलॉक करें</string>
+    <string name="action_erase_local">स्थानीय मिटाएं</string>
+    <string name="settings_err_no_store">इस डिवाइस पर कोई स्टोर ऐप उपलब्ध नहीं है।</string>
+    <string name="settings_share_text">DebtThaw के साथ निजी तौर पर अपनी ऋण-मुक्ति की योजना बनाएं — बिना बैंक लॉगिन के ऑफ़लाइन स्नोबॉल और एवलॉन्च कैलकुलेटर: https://github.com/maansinghsidhu/debt-thaw</string>
+    <string name="settings_share_subject">DebtThaw — ऑफ़लाइन ऋण योजनाकार</string>
+    <string name="settings_share_chooser">DebtThaw साझा करें</string>
+    <string name="settings_email_subject">DebtThaw v%1$s (%2$s) फ़ीडबैक</string>
+    <string name="settings_err_no_email">कोई ईमेल ऐप नहीं मिला। GitHub Issues पर संपर्क करें।</string>
+
+    <string name="settings_foss_offline_title" formatted="false">100% ऑफ़लाइन स्थानीय संग्रहण</string>
+    <string name="settings_foss_offline_body">यह ओपन-सोर्स संस्करण बिना नेटवर्क अनुमतियों के पूरी तरह ऑफ़लाइन चलता है। डिवाइस बदलने के लिए नीचे एन्क्रिप्टेड वॉल्ट का उपयोग करें।</string>
+    <string name="settings_account_cloud_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_account_cloud_body" formatted="false">वैकल्पिक एन्क्रिप्टेड क्लाउड बैकअप आपके ऋणों को डिवाइसों के बीच सिंक रखता है। आपका खाता हमेशा 100% ऑफ़लाइन काम करता है।</string>
+    <string name="action_sign_in_create">साइन इन / खाता बनाएं</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="action_log_out">लॉग आउट</string>
+    <string name="action_delete_account">खाता हटाएं</string>
+    <string name="sync_status_syncing">सिंक हो रहा है…</string>
+    <string name="sync_status_last_synced">अंतिम सिंक %1$s (%2$d ऋण)</string>
+    <string name="sync_status_ready">पृथक क्लाउड वॉल्ट से सिंक के लिए तैयार</string>
+    <string name="settings_free_plan_title">DebtThaw मुफ़्त प्लान</string>
+    <string name="settings_pro_plan_desc">सभी सिम्युलेटर, रिफाइनेंस गणित, PDF/CSV व एन्क्रिप्टेड वॉल्ट सक्रिय।</string>
+    <string name="settings_free_plan_desc">अतिरिक्त-भुगतान सिम्युलेटर, अतिरिक्त राशि और एन्क्रिप्टेड निर्यात के लिए अपग्रेड करें।</string>
+    <string name="action_manage_plan_features">प्लान और सुविधाएं प्रबंधित करें</string>
+    <string name="settings_preferences_title">ऐप प्राथमिकताएं</string>
+    <string name="settings_theme_label">थीम</string>
+    <string name="settings_default_strategy_label">डिफ़ॉल्ट भुगतान रणनीति</string>
+    <string name="settings_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">Nordic Ledger पैलेट बनाए रखने के लिए डिफ़ॉल्ट रूप से बंद।</string>
+    <string name="settings_haptics_title">चार्ट स्पर्श हैप्टिक्स</string>
+    <string name="settings_haptics_subtitle">भुगतान क्षितिज चार्ट स्क्रब करते समय हल्का कंपन।</string>
+    <string name="settings_about_title">जानकारी और विकास</string>
+    <string name="action_rate">रेट करें</string>
+    <string name="action_share">साझा करें</string>
+    <string name="action_send_feedback">फ़ीडबैक भेजें</string>
+    <string name="action_licenses">लाइसेंस</string>
+    <string name="about_version_channel">DebtThaw v%1$s • %2$s</string>
+    <string name="about_open_source_tagline">कोई बैंक लॉगिन नहीं, कोई विज्ञापन नहीं, कोई टेलीमेट्री नहीं। Apache-2.0 के तहत ओपन-सोर्स।</string>
+    <string name="settings_dev_preview_title">डेवलपर और टियर पूर्वावलोकन</string>
+    <string name="cd_collapse">समेटें</string>
+    <string name="cd_expand">फैलाएं</string>
+    <string name="settings_pro_preview_active">Pro पूर्वावलोकन सक्रिय</string>
+    <string name="settings_free_tier_active">मुफ़्त टियर सक्रिय</string>
+    <string name="settings_dev_preview_subtitle">QA सत्यापन के लिए स्थानीय रूप से मुफ़्त और Pro टियर बदलें।</string>
+
+    <!-- Bottom Sheets -->
+    <string name="sheet_add_debt_title">ऋण खाता जोड़ें</string>
+    <string name="sheet_edit_debt_title">ऋण खाता संपादित करें</string>
+    <string name="action_save_debt">सहेजें</string>
+    <string name="label_account_name_hint">खाता नाम (जैसे Visa Platinum)</string>
+    <string name="label_current_balance_dollars">वर्तमान शेष ($)</string>
+    <string name="label_apr_percent" formatted="false">APR (%)</string>
+    <string name="label_min_payment_dollars">न्यूनतम भुगतान ($)</string>
+    <string name="err_debt_name">खाते का नाम दर्ज करें।</string>
+    <string name="err_debt_balance">मान्य धनात्मक शेष राशि दर्ज करें।</string>
+    <string name="err_debt_apr" formatted="false">0% और 100% के बीच APR दर्ज करें।</string>
+    <string name="err_debt_min_payment">मान्य न्यूनतम मासिक भुगतान दर्ज करें।</string>
+    <string name="sheet_log_payment_title">भुगतान दर्ज करें — %1$s</string>
+    <string name="sheet_current_balance_value">वर्तमान शेष: %1$s</string>
+    <string name="label_payment_amount_dollars">भुगतान राशि ($)</string>
+    <string name="label_mark_extra_principal">अतिरिक्त मूलधन भुगतान के रूप में चिह्नित करें</string>
+    <string name="label_note_optional">नोट (वैकल्पिक)</string>
+    <string name="err_payment_amount">मान्य धनात्मक भुगतान राशि दर्ज करें।</string>
+    <string name="default_windfall_label">टैक्स रिफंड</string>
+    <string name="err_windfall_label">इस राशि के लिए एक लेबल दर्ज करें।</string>
+    <string name="err_windfall_amount">मान्य धनात्मक राशि दर्ज करें।</string>
+    <string name="err_windfall_month">1 और 360 के बीच लक्ष्य माह दर्ज करें।</string>
+    <string name="sheet_add_windfall_title">एकमुश्त राशि शेड्यूल करें</string>
+    <string name="label_windfall_hint">लेबल (जैसे बोनस, रिफंड)</string>
+    <string name="label_amount_dollars">राशि ($)</string>
+    <string name="label_in_month_num">माह संख्या #</string>
+
+    <!-- Legal & Account Dialogs -->
+    <string name="dialog_logout_title">क्लाउड सिंक से लॉग आउट करें?</string>
+    <string name="dialog_logout_body">आपके ऋण, भुगतान इतिहास और स्थानीय बैकअप इस डिवाइस पर सुरक्षित रहते हैं। पुनः साइन इन करने तक क्लाउड सिंक रुका रहेगा।</string>
+    <string name="dialog_delete_step1_title">क्लाउड खाता हटाएं?</string>
+    <string name="dialog_delete_step1_body">यह आपके DebtThaw क्लाउड खाते (%1$s) को स्थायी रूप से हटा देता है और हमारे पृथक डेटाबेस से सभी सिंक किए गए बैकअप हटा देता है।</string>
+    <string name="dialog_delete_step1_local_note">जब तक आप स्थानीय डेटा अलग से नहीं हटाते, आपका स्थानीय खाता सुरक्षित रहेगा।</string>
+    <string name="action_keep_account">खाता रखें</string>
+    <string name="dialog_delete_step2_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="dialog_delete_step2_body">यह क्रिया पूर्ववत नहीं की जा सकती। अपना क्लाउड खाता स्थायी रूप से मिटाने के लिए नीचे DELETE लिखें।</string>
+    <string name="label_type_delete">DELETE लिखें</string>
+    <string name="action_deleting">हटाया जा रहा है…</string>
+    <string name="action_delete_forever">हमेशा के लिए हटाएं</string>
+    <string name="dialog_reauth_title">साइन-इन सत्यापित करें</string>
+    <string name="label_current_password">वर्तमान पासवर्ड</string>
+    <string name="action_verifying">सत्यापन हो रहा है…</string>
+    <string name="action_verify_google">Google से सत्यापित करें</string>
+    <string name="action_verify_delete">सत्यापित करें और हटाएं</string>
+    <string name="legal_privacy_policy">गोपनीयता नीति</string>
+    <string name="legal_terms_of_service">सेवा की शर्तें</string>
+    <string name="legal_open_source_licenses">ओपन-सोर्स लाइसेंस</string>
+
+    <string name="privacy_h1">1. ऑफ़लाइन-प्रथम व शून्य बैंक लॉगिन</string>
+    <string name="privacy_b1">DebtThaw कभी बैंक क्रेडेंशियल, खाता संख्या या तृतीय-पक्ष एग्रीगेटर लॉगिन नहीं मांगता। सभी ऋण, भुगतान और राशियाँ आपके डिवाइस पर SQLite में संग्रहीत होती हैं।</string>
+    <string name="privacy_h2">2. शून्य विज्ञापन और शून्य ट्रैकर</string>
+    <string name="privacy_b2">DebtThaw में कोई विज्ञापन SDK, व्यवहार विश्लेषण या टेलीमेट्री नहीं है। FOSS बिल्ड में कोई नेटवर्क अनुमति नहीं है।</string>
+    <string name="privacy_h3">3. वैकल्पिक क्लाउड सिंक (केवल Google Play)</string>
+    <string name="privacy_b3">यदि आप Google Play संस्करण में Google या ईमेल से साइन इन करते हैं, तो आपका खाता DebtThaw के समर्पित टेनेंट में पृथक रहता है और एन्क्रिप्टेड स्नैपशॉट Firestore में केवल आपकी ID के अंतर्गत सहेजे जाते हैं।</string>
+    <string name="privacy_h4">4. खाता और डेटा हटाना</string>
+    <string name="privacy_b4">आप कभी भी लॉग आउट कर सकते हैं (स्थानीय डेटा सुरक्षित रखकर) या सेटिंग्स -&gt; खाता -&gt; खाता हटाएं से अपना क्लाउड खाता और डेटा स्थायी रूप से हटा सकते हैं।</string>
+
+    <string name="terms_h1">1. शैक्षिक और योजना उद्देश्य</string>
+    <string name="terms_b1">DebtThaw केवल व्यक्तिगत योजना के लिए गणितीय परिशोधन अनुसूची, स्नोबॉल/एवलॉन्च तुलना और रिफाइनेंस अनुमान प्रदान करता है। यह वित्तीय, कर या कानूनी सलाह नहीं है।</string>
+    <string name="terms_h2">2. उपयोगकर्ता की ज़िम्मेदारी</string>
+    <string name="terms_b2">एकमुश्त भुगतान या रिफाइनेंस करने से पहले हमेशा अपने ऋणदाताओं से सटीक भुगतान राशि, APR और पूर्वभुगतान शर्तों की पुष्टि करें।</string>
+    <string name="terms_h3">3. सदस्यता और बिलिंग</string>
+    <string name="terms_b3">वैकल्पिक DebtThaw Pro सुविधाएं Google Play के माध्यम से मासिक, वार्षिक या आजीवन प्लान में उपलब्ध हैं। आप Google Play सदस्यताओं से कभी भी पुनर्स्थापित या रद्द कर सकते हैं।</string>
+    <string name="terms_h4">4. ओपन-सोर्स लाइसेंस</string>
+    <string name="terms_b4">DebtThaw Apache License, Version 2.0 के अंतर्गत लाइसेंस प्राप्त ओपन-सोर्स सॉफ़्टवेयर है।</string>
+
+    <string name="license_debtthaw_body">Apache License 2.0 — Copyright (c) App Factory Contributors</string>
+    <string name="license_jetpack_title">Jetpack Compose, Room, DataStore &amp; Glance</string>
+    <string name="license_jetpack_body">Apache License 2.0 — The Android Open Source Project</string>
+    <string name="license_kotlin_title">Kotlin &amp; kotlinx.coroutines / kotlinx.serialization</string>
+    <string name="license_kotlin_body">Apache License 2.0 — JetBrains s.r.o.</string>
+    <string name="license_fonts_title">Plus Jakarta Sans &amp; JetBrains Mono</string>
+    <string name="license_fonts_body">SIL Open Font License 1.1 (स्थानीय रूप से बंडल)</string>
+
+    <!-- Widget & PDF Export -->
+    <string name="widget_brand_header">DEBTTHAW</string>
+    <string name="widget_add_a_debt">ऋण जोड़ें</string>
+    <string name="widget_debt_free_line">ऋण-मुक्त: %1$s</string>
+    <string name="widget_thawed_line">%1$d%% मूलधन चुकाया  |  %2$s</string>
+
+    <string name="pdf_title">DebtThaw — परिशोधन अनुसूची</string>
+    <string name="pdf_summary">रणनीति: %1$s  |  ऋण-मुक्त: %2$s  |  कुल ब्याज: %3$s</string>
+    <string name="pdf_col_mo">माह</string>
+    <string name="pdf_col_date">तिथि</string>
+    <string name="pdf_col_payment">भुगतान</string>
+    <string name="pdf_col_principal">मूलधन</string>
+    <string name="pdf_col_interest">ब्याज</string>
+    <string name="pdf_col_remaining">शेष</string>
+    <string name="pdf_footer">पृष्ठ %1$d / %2$d — ऑफ़लाइन Nordic Ledger</string>
+
+    <!-- ViewModel Status & Helper Messages -->
+    <string name="msg_saved_debt">%1$s सहेजा गया</string>
+    <string name="msg_debt_removed">ऋण हटाया गया</string>
+    <string name="msg_logged_payment">%1$s भुगतान दर्ज किया गया</string>
+    <string name="msg_loaded_sample">3 नमूना ऋण ऑफ़लाइन लोड किए गए</string>
+    <string name="msg_added_windfall">%1$s अतिरिक्त राशि जोड़ी गई</string>
+    <string name="msg_export_failed">निर्यात विफल: %1$s</string>
+    <string name="msg_signed_out">लॉग आउट हो गया। स्थानीय ऋण इस डिवाइस पर सुरक्षित हैं।</string>
+    <string name="msg_backup_ready">AES-256-GCM एन्क्रिप्टेड बैकअप तैयार</string>
+    <string name="msg_backup_failed">बैकअप एन्क्रिप्शन विफल</string>
+    <string name="msg_restored_debts">%1$d ऋण खाते पुनर्स्थापित हुए</string>
+    <string name="msg_restore_failed">पुनर्स्थापना विफल: गलत पासफ़्रेज़ या अमान्य वॉल्ट</string>
+    <string name="msg_pro_activated">DebtThaw Pro सक्रिय</string>
+    <string name="msg_switched_free">मुफ़्त प्लान पर स्विच किया गया</string>
+    <string name="msg_pro_plan_unlocked">DebtThaw Pro (%1$s) अनलॉक</string>
+    <string name="msg_checkout_failed">चेकआउट शुरू नहीं हो सका</string>
+    <string name="msg_pro_restored">Pro अधिकार पुनर्स्थापित</string>
+    <string name="msg_no_pro_purchase">कोई सक्रिय Pro खरीदारी नहीं मिली</string>
+    <string name="msg_cleared_cache">अस्थायी निर्यात कैश साफ़ किया गया</string>
+    <string name="msg_clear_cache_failed">निर्यात कैश साफ़ नहीं हो सका</string>
+    <string name="msg_cleared_local_data">सभी स्थानीय ऋण खाते साफ़ किए गए</string>
+    <string name="msg_signed_in_as">%1$s के रूप में साइन इन</string>
+    <string name="msg_sign_in_failed">अभी साइन इन नहीं हो सका।</string>
+    <string name="msg_reset_sent">यदि %1$s का खाता है, तो रीसेट लिंक भेज दिया गया है।</string>
+    <string name="msg_reset_failed">पासवर्ड रीसेट ईमेल नहीं भेजा जा सका।</string>
+    <string name="msg_sign_in_to_sync">एन्क्रिप्टेड खाता क्लाउड में सिंक करने के लिए साइन इन करें।</string>
+    <string name="msg_synced_to_cloud">%1$d ऋण क्लाउड में सिंक हुए</string>
+    <string name="msg_cloud_sync_failed">क्लाउड सिंक विफल</string>
+    <string name="msg_no_cloud_backup">इस खाते का अभी कोई क्लाउड बैकअप नहीं मिला।</string>
+    <string name="msg_restored_from_cloud">क्लाउड से %1$d ऋण पुनर्स्थापित</string>
+    <string name="msg_cloud_restore_failed">क्लाउड बैकअप पुनर्स्थापित नहीं हो सका</string>
+    <string name="msg_cloud_account_deleted">क्लाउड खाता व सिंक डेटा हटाया गया। स्थानीय डेटा सुरक्षित।</string>
+    <string name="msg_verification_failed">सत्यापन विफल। कृपया पुनः प्रयास करें।</string>
+    <string name="msg_unlock_pro_ai">AI रणनीतिकार चलाने के लिए DebtThaw Pro अनलॉक करें</string>
+    <string name="msg_generate_plan_failed">योजना नहीं बन सकी</string>
+    <string name="share_pdf_title">परिशोधन PDF साझा करें</string>
+    <string name="share_csv_title">परिशोधन CSV साझा करें</string>
+    <string name="share_vault_title">एन्क्रिप्टेड वॉल्ट सहेजें</string>
+    <string name="msg_exported_pdf">प्रिंट करने योग्य PDF निर्यात हुआ</string>
+    <string name="msg_exported_csv">CSV अनुसूची निर्यात हुई</string>
+</resources>

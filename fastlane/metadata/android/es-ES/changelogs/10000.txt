@@ -1,0 +1,1 @@
+Lanzamiento inicial v1.0.0: calculadora offline bola de nieve/avalancha, gráfico dual, registro de pagos y widget Glance.

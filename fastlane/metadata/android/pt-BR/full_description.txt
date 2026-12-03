@@ -1,0 +1,20 @@
+Assuma o controle total da sua liberdade financeira com o DebtThaw, o planejador de quitação de dívidas offline. Diga adeus a rastreadores na nuvem e logins bancários forçados — o DebtThaw funciona 100% localmente no seu aparelho, sem anúncios e com total privacidade.
+
+Seja para quitar cartões de crédito, financiamentos estudantis, de veículos ou imóveis, o DebtThaw oferece ferramentas precisas para acelerar sua jornada rumo à vida sem dívidas.
+
+### Recursos principais (Plano Grátis - 100% offline e sem anúncios)
+- **Zero login bancário**: Insira suas dívidas manualmente e mantenha seus dados financeiros estritamente privados no dispositivo.
+- **Estratégias Bola de Neve e Avalanche**: Compare lado a lado se quitar primeiro o menor saldo (bola de neve) ou os maiores juros (avalanche) economiza mais dinheiro e tempo.
+- **Gráfico de horizonte de curva dupla**: Visualize sua linha base vs. linha acelerada com gráficos interativos e tabelas de amortização mês a mês.
+- **Registro de pagamentos e marcos**: Acompanhe cada amortização extra, celebre metas e veja seu saldo diminuir em tempo real.
+- **Widget Glance na tela inicial**: Acompanhe sua data livre de dívidas e percentual quitado direto na tela inicial.
+
+### Recursos DebtThaw Pro
+- **Simulador de pagamento extra e aportes**: Teste cenários com orçamento mensal extra ou aportes extraordinários.
+- **Analisador de refinanciamento e portabilidade**: Compare taxas e custos frente à economia de juros.
+- **Ordem personalizada e acelerador quinzenal**: Ajuste sua prioridade de quitação ou simule parcelas quinzenais.
+- **Backups criptografados AES-256-GCM**: Proteja seus dados com senha e exporte planilhas em CSV ou PDF.
+- **Estrategista IA**: Receba recomendações inteligentes de alocação para quitar mais rápido.
+
+### Garantia de privacidade e código aberto
+O DebtThaw foi criado para máxima transparência e privacidade. Sem SDKs de rastreamento, sem nuvem obrigatória e 100% código aberto sob licença Apache 2.0.

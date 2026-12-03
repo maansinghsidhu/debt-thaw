@@ -1,0 +1,1 @@
+Sortie initiale v1.0.0 : calculateur hors ligne boule de neige/avalanche, graphique double courbe, suivi et widget Glance.
