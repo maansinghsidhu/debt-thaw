@@ -239,13 +239,15 @@ private fun SettingsLazyList(
                 onOpenLicenses = { onOpenLegalSheet(LegalSheetType.OPEN_SOURCE_LICENSES) },
             )
         }
-        item(key = "developer_preview_card") {
-            CollapsibleDeveloperSection(
-                expanded = devSectionExpanded,
-                tier = uiState.tier,
-                onToggleExpanded = onToggleDevSection,
-                onToggleProPreview = { enabled -> onSetPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE) },
-            )
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item(key = "developer_preview_card") {
+                CollapsibleDeveloperSection(
+                    expanded = devSectionExpanded,
+                    tier = uiState.tier,
+                    onToggleExpanded = onToggleDevSection,
+                    onToggleProPreview = { enabled -> onSetPreviewTier(if (enabled) AppTier.PRO else AppTier.FREE) },
+                )
+            }
         }
     }
 }

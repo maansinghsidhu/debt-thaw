@@ -1,5 +1,7 @@
 # DebtThaw
 
+![DebtThaw Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 > **Zero-bank-login offline debt snowball, avalanche & mortgage extra-payment payoff planner.**
 
 > **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
@@ -7,6 +9,9 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%20(API%2026%2B)-green.svg)]()
 [![FOSS](https://img.shields.io/badge/FOSS-100%25%20Open%20Source-orange.svg)](https://github.com/maansinghsidhu/debt-thaw)
+[![Releases](https://img.shields.io/github/v/release/maansinghsidhu/debt-thaw?label=GitHub%20Releases)](https://github.com/maansinghsidhu/debt-thaw/releases)
+
+**[App Landing Page](https://maansinghsidhu.github.io/northfield-software-ltd/apps/debt-thaw.html)** • **[Download APK (GitHub Releases)](https://github.com/maansinghsidhu/debt-thaw/releases)**
 
 DebtThaw is a privacy-first, offline-first Android personal finance application engineered to help you conquer debt using proven snowball and avalanche payoff strategies.
 
