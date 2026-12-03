@@ -17,4 +17,6 @@ object FlavorPlatformFactory {
         context.applicationContext
         return PlatformAiAdvisorRepository()
     }
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

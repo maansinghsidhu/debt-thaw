@@ -11,4 +11,6 @@ object FlavorPlatformFactory {
 
     fun createAiAdvisorRepository(context: Context): AiAdvisorRepository =
         PlatformAiAdvisorRepository(context.applicationContext)
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

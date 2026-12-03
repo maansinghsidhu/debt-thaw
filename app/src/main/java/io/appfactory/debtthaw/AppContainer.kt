@@ -9,6 +9,7 @@ import io.appfactory.debtthaw.platform.AiAdvisorRepository
 import io.appfactory.debtthaw.platform.CloudSyncRepository
 import io.appfactory.debtthaw.platform.EntitlementRepository
 import io.appfactory.debtthaw.platform.FlavorPlatformFactory
+import io.appfactory.debtthaw.platform.InAppReviewHelper
 import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
 import io.appfactory.debtthaw.platform.PdfScheduleExporter
 
@@ -25,6 +26,9 @@ class AppContainer(val appContext: Context) {
     }
     val aiAdvisorRepository: AiAdvisorRepository by lazy {
         FlavorPlatformFactory.createAiAdvisorRepository(appContext)
+    }
+    val inAppReviewHelper: InAppReviewHelper by lazy {
+        FlavorPlatformFactory.createInAppReviewHelper()
     }
     val pdfScheduleExporter: PdfScheduleExporter by lazy { PdfScheduleExporter(appContext) }
 }
