@@ -63,8 +63,14 @@ class LocalizationTest {
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
-            assertTrue("Missing widget pct for ${locale.languageTag}", widgetLine.contains("42") || widgetLine.contains("٤٢"))
-            assertTrue("Missing chart months for ${locale.languageTag}", chartDesc.contains("24") || chartDesc.contains("٢٤"))
+            assertTrue(
+                "Missing widget pct for ${locale.languageTag}",
+                widgetLine.contains("42") || widgetLine.contains("٤٢"),
+            )
+            assertTrue(
+                "Missing chart months for ${locale.languageTag}",
+                chartDesc.contains("24") || chartDesc.contains("٢٤"),
+            )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
         }
     }
