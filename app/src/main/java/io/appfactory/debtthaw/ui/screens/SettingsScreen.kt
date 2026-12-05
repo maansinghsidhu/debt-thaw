@@ -543,7 +543,7 @@ private fun openFeedbackEmail(context: Context, onNotify: (String) -> Unit) {
     val subject = Uri.encode(rawSubject)
     val intent =
         Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse("mailto:support@appfactory.io?subject=$subject")
+            data = Uri.parse("mailto:maanindersinghsidhu@gmail.com?subject=$subject")
         }
     runCatching { context.startActivity(intent) }
         .onFailure { onNotify(context.getString(R.string.settings_err_no_email)) }

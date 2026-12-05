@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.debtthaw.BuildConfig
 import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.BillingPlanOption
@@ -91,8 +92,10 @@ fun SubscriptionScreen(
                 onSelectPlan = onSelectPlan,
             )
 
-            UpgradePlanButton(isPro = isPro, isBillingLive = isBillingLive, selectedPlan = selectedPlan) {
-                onUpgradePlan(selectedPlan)
+            if (isBillingLive || BuildConfig.DEBUG) {
+                UpgradePlanButton(isPro = isPro, isBillingLive = isBillingLive, selectedPlan = selectedPlan) {
+                    onUpgradePlan(selectedPlan)
+                }
             }
 
             FeatureComparisonCard()
