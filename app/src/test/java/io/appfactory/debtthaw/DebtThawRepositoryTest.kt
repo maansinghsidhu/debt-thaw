@@ -169,12 +169,7 @@ class DebtThawRepositoryTest {
         assertEquals(existingId, remainingDebts.single().id)
     }
 
-    private fun sampleDebt(
-        id: Long = 0L,
-        name: String,
-        balanceCents: Long,
-        customOrder: Int = 0,
-    ): DebtItem = DebtItem(
+    private fun sampleDebt(id: Long = 0L, name: String, balanceCents: Long, customOrder: Int = 0): DebtItem = DebtItem(
         id = id,
         name = name,
         category = DebtCategory.CREDIT_CARD,

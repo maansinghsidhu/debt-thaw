@@ -479,11 +479,7 @@ class DebtThawViewModel(
         }
     }
 
-    private fun runIo(
-        successMsg: String?,
-        fallbackError: String? = null,
-        block: suspend () -> Unit,
-    ) {
+    private fun runIo(successMsg: String?, fallbackError: String? = null, block: suspend () -> Unit) {
         viewModelScope.launch(Dispatchers.IO) {
             runSafeResult { block() }
                 .onSuccess { if (successMsg != null) effects.postStatus(successMsg) }
