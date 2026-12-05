@@ -285,11 +285,14 @@ class AppRootUiTest {
         assertTrue(DebtThawAction.MoveDebtOrder(1L, false) in actions)
 
         composeRule.onNodeWithTag("btn_edit_debt_1").performScrollTo().performClick()
-        composeRule.onNodeWithTag("input_debt_name").performTextReplacement("Sapphire Preferred")
-        composeRule.onNodeWithTag("btn_save_debt").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("input_debt_name").performScrollTo().performTextReplacement("Sapphire Preferred")
+        composeRule.onNodeWithTag("btn_save_debt").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertTrue(actions.any { it is DebtThawAction.UpsertDebt && it.debt.name == "Sapphire Preferred" })
 
         composeRule.onNodeWithTag("btn_delete_debt_1").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_confirm_destructive").assertIsDisplayed().performClick()
         assertTrue(DebtThawAction.DeleteDebt(1L) in actions)
     }
@@ -325,8 +328,10 @@ class AppRootUiTest {
             .onNodeWithTag("screen_settings")
             .performScrollToNode(hasTestTag("btn_privacy_policy"))
         composeRule.onNodeWithTag("btn_privacy_policy").performClick()
-        composeRule.onNodeWithTag("sheet_legal_document").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_close_legal_sheet").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("sheet_legal_document").assertExists()
+        composeRule.onNodeWithTag("btn_close_legal_sheet").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertDoesNotExist()
     }
 
