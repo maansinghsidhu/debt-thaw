@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">已导出可打印 PDF</string>
     <string name="msg_exported_csv">已导出 CSV 计划表</string>
     <string name="msg_action_failed">无法完成操作</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">离线智能启发式引擎 (FOSS)</string>
+    <string name="ai_engine_play_gemini">基于 Firebase AI Logic 的 Gemini</string>
+    <string name="ai_engine_play_fallback">本地策略预览 (离线备用)</string>
+    <string name="ai_engine_play_gemini_model">基于 Firebase AI Logic 的 Gemini (%1$s)</string>
+    <string name="ai_plan_empty_headline">当前无有效余额 — 您的账本已清零。</string>
+    <string name="ai_plan_empty_bullet">添加房贷、车贷、助学贷款或信用卡即可生成还款计划。</string>
+    <string name="ai_plan_empty_tip">进行额外提前还款前，请确保留有充足的应急备用金。</string>
+    <string name="ai_plan_empty_next">请从“账本”标签页添加您的第一笔债务账户。</string>
+    <string name="ai_plan_headline_avalanche">雪崩法比雪球法多节省 %1$s</string>
+    <string name="ai_plan_headline_snowball">雪球法以极小利息差快速清零 %1$s</string>
+    <string name="ai_plan_next_avalanche">优先将额外资金还入 %1$s，随后将其 %2$s 最低月供滚入下一笔。</string>
+    <string name="ai_plan_next_snowball">先清零 %1$s，释放每月 %2$s 的雪球还款动力。</string>
+    <string name="ai_plan_bullet_highest_apr">最高年利率目标：%1$s，利率 %2$s（剩余 %3$s）。</string>
+    <string name="ai_plan_bullet_quick_win">最快清零项：%1$s（剩余 %2$s）。</string>
+    <string name="ai_plan_bullet_shaves">当前计划可缩短 %1$s 还款期并节省 %2$s 利息。</string>
+    <string name="ai_plan_bullet_extra_hint">即使每月仅多还 +$100，第一年的本金消融速度也会显著加快。</string>
+    <string name="ai_plan_tip_windfall_empty">将退税或奖金用于 %1$s（%2$s），即可获得稳健无风险回报。</string>
+    <string name="ai_plan_tip_windfall_scheduled">已安排的 %1$d 笔共 %2$s 意外之财正在加速您的还清进度。</string>
+    <string name="ai_plan_tip_biweekly">对 %1$s 启用双周供，相当于每年多还一整期本金。</string>
 </resources>

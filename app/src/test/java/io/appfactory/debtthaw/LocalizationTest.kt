@@ -3,7 +3,13 @@ package io.appfactory.debtthaw
 import android.content.Context
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.debtthaw.domain.engine.AmortizationEngine
+import io.appfactory.debtthaw.domain.model.DebtCategory
+import io.appfactory.debtthaw.domain.model.DebtItem
+import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.platform.AppLocaleManager
+import io.appfactory.debtthaw.platform.OfflineDebtStrategist
+import io.appfactory.debtthaw.platform.StrategistInput
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -12,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.time.YearMonth
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [31])
@@ -72,6 +79,57 @@ class LocalizationTest {
                 chartDesc.contains("24") || chartDesc.contains("٢٤"),
             )
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
+        }
+    }
+
+    @Test
+    fun offlineDebtStrategist_localizesAiPlanAcrossAllSupportedLocales() {
+        val debts =
+            listOf(
+                DebtItem(
+                    id = 1L,
+                    name = "Rewards Card",
+                    category = DebtCategory.CREDIT_CARD,
+                    originalBalanceCents = 400_000L,
+                    currentBalanceCents = 350_000L,
+                    aprBasisPoints = 2299,
+                    minimumPaymentCents = 12_000L,
+                ),
+            )
+        val comparison =
+            AmortizationEngine.compareStrategies(
+                debts = debts,
+                config = SimulationConfig(startYearMonth = YearMonth.of(2026, 1)),
+            )
+        val enContext = AppLocaleManager.createLocalizedContext(appContext, "en")
+        val enPlan =
+            OfflineDebtStrategist.buildPlan(
+                StrategistInput(
+                    debts = debts,
+                    comparison = comparison,
+                    extraMonthlyCents = 0L,
+                    windfalls = emptyList(),
+                    engineLabel = enContext.getString(R.string.ai_engine_foss),
+                    context = enContext,
+                ),
+            )
+
+        for (locale in AppLocaleManager.supportedLocales.filter { it.languageTag != "en" }) {
+            val localized = AppLocaleManager.createLocalizedContext(appContext, locale.languageTag)
+            val plan =
+                OfflineDebtStrategist.buildPlan(
+                    StrategistInput(
+                        debts = debts,
+                        comparison = comparison,
+                        extraMonthlyCents = 0L,
+                        windfalls = emptyList(),
+                        engineLabel = localized.getString(R.string.ai_engine_foss),
+                        context = localized,
+                    ),
+                )
+            assertTrue("Blank headline for ${locale.languageTag}", plan.headline.isNotBlank())
+            assertNotEquals("Untranslated AI headline for ${locale.languageTag}", enPlan.headline, plan.headline)
+            assertNotEquals("Untranslated AI nextAction for ${locale.languageTag}", enPlan.nextAction, plan.nextAction)
         }
     }
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.StrategyComparison
@@ -19,12 +20,14 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
         get() = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 
     override val engineDescription: String
-        get() =
-            if (isFirebaseReady) {
-                "Gemini via Firebase AI Logic"
+        get() {
+            val localized = AppLocaleManager.wrapContext(context)
+            return if (isFirebaseReady) {
+                localized.getString(R.string.ai_engine_play_gemini)
             } else {
-                "Local Strategist Preview (Offline Fallback)"
+                localized.getString(R.string.ai_engine_play_fallback)
             }
+        }
 
     override suspend fun generateStrategyPlan(
         debts: List<DebtItem>,
@@ -32,13 +35,18 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
         extraMonthlyCents: Long,
         windfalls: List<WindfallEvent>,
     ): Result<AdvisorPlan> {
+        val localized = AppLocaleManager.wrapContext(context)
+        val fallbackLabel = localized.getString(R.string.ai_engine_play_fallback)
         val fallback =
             OfflineDebtStrategist.buildPlan(
-                debts = debts,
-                comparison = comparison,
-                extraMonthlyCents = extraMonthlyCents,
-                windfalls = windfalls,
-                engineLabel = "Local Strategist Preview (Offline Fallback)",
+                StrategistInput(
+                    debts = debts,
+                    comparison = comparison,
+                    extraMonthlyCents = extraMonthlyCents,
+                    windfalls = windfalls,
+                    engineLabel = fallbackLabel,
+                    context = localized,
+                ),
             )
         if (!isFirebaseReady || debts.none { !it.isPaidOff }) {
             return Result.success(fallback)
@@ -66,7 +74,7 @@ class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepos
                     headline = lines.firstOrNull()?.take(110) ?: fallback.headline,
                     rationaleBullets = lines.drop(1).take(3).ifEmpty { fallback.rationaleBullets },
                     nextAction = lines.lastOrNull()?.take(140) ?: fallback.nextAction,
-                    engineLabel = "Gemini ($MODEL_NAME) via Firebase AI Logic",
+                    engineLabel = localized.getString(R.string.ai_engine_play_gemini_model, MODEL_NAME),
                 )
             }
         }.recover { fallback }

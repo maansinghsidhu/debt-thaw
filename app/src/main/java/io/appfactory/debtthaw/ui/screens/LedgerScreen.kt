@@ -164,6 +164,7 @@ private fun AccountsSectionHeader(count: Int, minMonthlyCents: Long) {
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         Text(
             text = stringResource(R.string.ledger_min_per_month, CurrencyFormat.formatCents(minMonthlyCents, false)),
@@ -454,6 +455,7 @@ private fun DebtAccountCard(
                         )
                     }
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
                         text = CurrencyFormat.formatCents(debt.currentBalanceCents),
@@ -518,20 +520,20 @@ private fun DebtAccountActionsRow(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (showReorderControls) {
-                IconButton(onClick = onMoveUp) {
+                IconButton(onClick = onMoveUp, modifier = Modifier.testTag("btn_move_up_${debt.id}")) {
                     Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.cd_move_priority_up))
                 }
-                IconButton(onClick = onMoveDown) {
+                IconButton(onClick = onMoveDown, modifier = Modifier.testTag("btn_move_down_${debt.id}")) {
                     Icon(
                         Icons.Rounded.ArrowDownward,
                         contentDescription = stringResource(R.string.cd_move_priority_down),
                     )
                 }
             }
-            IconButton(onClick = onEdit) {
+            IconButton(onClick = onEdit, modifier = Modifier.testTag("btn_edit_debt_${debt.id}")) {
                 Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.cd_edit_debt, debt.name))
             }
-            IconButton(onClick = onDelete) {
+            IconButton(onClick = onDelete, modifier = Modifier.testTag("btn_delete_debt_${debt.id}")) {
                 Icon(
                     Icons.Rounded.DeleteOutline,
                     contentDescription = stringResource(R.string.cd_delete_debt, debt.name),

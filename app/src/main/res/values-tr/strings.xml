@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">Yazdırılabilir PDF dışa aktarıldı</string>
     <string name="msg_exported_csv">CSV Tablosu dışa aktarıldı</string>
     <string name="msg_action_failed">İşlem tamamlanamadı</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Çevrimdışı Akıllı Sezgisel Motor (FOSS)</string>
+    <string name="ai_engine_play_gemini">Firebase AI Logic ile Gemini</string>
+    <string name="ai_engine_play_fallback">Yerel Strateji Önizlemesi (Çevrimdışı Yedek)</string>
+    <string name="ai_engine_play_gemini_model">Firebase AI Logic ile Gemini (%1$s)</string>
+    <string name="ai_plan_empty_headline">Aktif bakiye sıfır — defteriniz tamamen temiz.</string>
+    <string name="ai_plan_empty_bullet">Plan oluşturmak için konut, taşıt, öğrenim kredisi veya kredi kartı ekleyin.</string>
+    <string name="ai_plan_empty_tip">Ekstra anapara ödemesi yapmadan önce acil durum rezervinizi likit tutun.</string>
+    <string name="ai_plan_empty_next">Defter sekmesinden ilk borç hesabınızı ekleyin.</string>
+    <string name="ai_plan_headline_avalanche">Çığ, Kartopu’na göre %1$s tasarruf sağlar</string>
+    <string name="ai_plan_headline_snowball">Kartopu, minimum faiz farkıyla %1$s borcunu hızla kapatır</string>
+    <string name="ai_plan_next_avalanche">Ekstra ödemeleri önce %1$s borcuna yönlendirin, ardından %2$s asgarisini aktarın.</string>
+    <string name="ai_plan_next_snowball">Aylık %2$s kartopu ivmesi açmak için önce %1$s borcunu kapatın.</string>
+    <string name="ai_plan_bullet_highest_apr">En yüksek faiz hedefi: %2$s ile %1$s (kalan %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">En hızlı kazanım: %2$s kalan tutarla %1$s.</string>
+    <string name="ai_plan_bullet_shaves">Aktif plan süreyi %1$s kısaltır ve %2$s faiz tasarrufu sağlar.</string>
+    <string name="ai_plan_bullet_extra_hint">Aylık +$100 ek ödeme bile ilk yılda anapara erimesini belirgin şekilde hızlandırır.</string>
+    <string name="ai_plan_tip_windfall_empty">Risksiz kesin getiri için vergi iadesi veya primleri %1$s (%2$s) borcuna yönlendirin.</string>
+    <string name="ai_plan_tip_windfall_scheduled">Toplam %2$s tutarındaki %1$d planlı ek gelir ödeme ufkunuzu hızlandırıyor.</string>
+    <string name="ai_plan_tip_biweekly">%1$s için iki haftada bir ödeme, yılda bir tam ek anapara taksiti sağlar.</string>
 </resources>

@@ -61,12 +61,12 @@ object AppLocaleManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val localeManager = activity.getSystemService(LocaleManager::class.java)
             if (localeManager != null) {
-                localeManager.applicationLocales =
-                    if (normalized.isEmpty()) {
-                        LocaleList.getEmptyLocaleList()
-                    } else {
-                        LocaleList.forLanguageTags(normalized)
-                    }
+                if (normalized.isEmpty()) {
+                    localeManager.applicationLocales = LocaleList.getEmptyLocaleList()
+                } else {
+                    Locale.setDefault(Locale.forLanguageTag(normalized))
+                    localeManager.applicationLocales = LocaleList.forLanguageTags(normalized)
+                }
                 return
             }
         }
@@ -75,6 +75,21 @@ object AppLocaleManager {
 
     fun wrapContext(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val localeManager = base.getSystemService(LocaleManager::class.java)
+            val appLocales = localeManager?.applicationLocales
+            if (appLocales != null && !appLocales.isEmpty) {
+                val tag = normalizeSupportedTag(appLocales[0].toLanguageTag())
+                if (tag.isNotEmpty()) {
+                    val activeLocale = Locale.forLanguageTag(tag)
+                    if (Locale.getDefault() != activeLocale) {
+                        Locale.setDefault(activeLocale)
+                    }
+                    val currentConfigLocale = base.resources.configuration.locales[0]
+                    if (!currentConfigLocale.toLanguageTag().equals(activeLocale.toLanguageTag(), ignoreCase = true)) {
+                        return createLocalizedContext(base, tag)
+                    }
+                }
+            }
             return base
         }
         val tag =

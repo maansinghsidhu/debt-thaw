@@ -151,6 +151,7 @@ private fun DebtFormFields(
                 selected = category == cat,
                 onClick = { onCategoryChange(cat) },
                 label = { Text(stringResource(cat.labelRes), maxLines = 1) },
+                modifier = Modifier.testTag("chip_category_${cat.name.lowercase()}"),
             )
         }
     }
@@ -316,14 +317,18 @@ private fun LogPaymentSheetContent(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
-            Switch(checked = isExtra, onCheckedChange = onExtraChange)
+            Switch(
+                checked = isExtra,
+                onCheckedChange = onExtraChange,
+                modifier = Modifier.testTag("switch_payment_extra"),
+            )
         }
         OutlinedTextField(
             value = note,
             onValueChange = onNoteChange,
             label = { Text(stringResource(R.string.label_note_optional)) },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("input_payment_note"),
         )
         if (errorText != null) {
             Text(
@@ -334,7 +339,7 @@ private fun LogPaymentSheetContent(
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).testTag("btn_cancel_payment")) {
                 Text(stringResource(R.string.action_cancel))
             }
             Button(onClick = onConfirmClick, modifier = Modifier.weight(1f).testTag("btn_confirm_payment")) {
@@ -451,7 +456,7 @@ private fun AddWindfallSheetContent(
             )
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).testTag("btn_cancel_windfall")) {
                 Text(stringResource(R.string.action_cancel))
             }
             Button(onClick = onSaveClick, modifier = Modifier.weight(1f).testTag("btn_save_windfall")) {

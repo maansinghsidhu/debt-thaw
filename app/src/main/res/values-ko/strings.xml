@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">인쇄용 PDF 내보내기 완료</string>
     <string name="msg_exported_csv">CSV 스케줄 내보내기 완료</string>
     <string name="msg_action_failed">작업을 완료할 수 없습니다</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">오프라인 스마트 휴리스틱 엔진 (FOSS)</string>
+    <string name="ai_engine_play_gemini">Firebase AI Logic 기반 Gemini</string>
+    <string name="ai_engine_play_fallback">로컬 전략가 미리보기 (오프라인 대체)</string>
+    <string name="ai_engine_play_gemini_model">Firebase AI Logic 기반 Gemini (%1$s)</string>
+    <string name="ai_plan_empty_headline">남은 부채 잔액이 없습니다 — 장부가 비어 있습니다.</string>
+    <string name="ai_plan_empty_bullet">주택담보, 자동차, 학자금 또는 신용카드 부채를 추가해 계획을 생성하세요.</string>
+    <string name="ai_plan_empty_tip">추가 원금 상환 전에 비상 자금 유동성을 먼저 확보하세요.</string>
+    <string name="ai_plan_empty_next">장부 탭에서 첫 부채 계좌를 추가하세요.</string>
+    <string name="ai_plan_headline_avalanche">애벌랜치 방식이 스노우볼보다 %1$s 절약</string>
+    <string name="ai_plan_headline_snowball">스노우볼 방식으로 최소 이자 차이로 %1$s 빠르게 상환</string>
+    <string name="ai_plan_next_avalanche">추가 상환금을 %1$s에 먼저 투입한 뒤 최소 납입금 %2$s을 다음으로 넘기세요.</string>
+    <string name="ai_plan_next_snowball">먼저 %1$s을 상환해 월 %2$s의 상환 동력을 확보하세요.</string>
+    <string name="ai_plan_bullet_highest_apr">최고 금리 대상: %1$s (%2$s, 잔액 %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">가장 빠른 완납: %1$s (잔액 %2$s).</string>
+    <string name="ai_plan_bullet_shaves">현재 계획으로 %1$s 기간 단축 및 %2$s 이자 절감.</string>
+    <string name="ai_plan_bullet_extra_hint">월 +$100 추가 상환만으로도 첫해 원금 감소 속도가 크게 빨라집니다.</string>
+    <string name="ai_plan_tip_windfall_empty">세금 환급금이나 보너스를 %1$s (%2$s)에 투입하면 확실한 무위험 수익을 얻습니다.</string>
+    <string name="ai_plan_tip_windfall_scheduled">총 %2$s 규모의 예정된 목돈 상환 %1$d건이 완납 시점을 앞당깁니다.</string>
+    <string name="ai_plan_tip_biweekly">%1$s 격주 상환은 연간 1회분의 추가 원금 상환 효과를 냅니다.</string>
 </resources>

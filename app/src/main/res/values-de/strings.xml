@@ -79,7 +79,7 @@
     <!-- Artwork & Charts -->
     <string name="cd_glacier_hero">Illustration des Gletscher-Horizonts</string>
     <string name="cd_payoff_horizon_chart">Tilgungsdiagramm: Basis %1$d Monate gegen %2$s %3$d Monate</string>
-    <string name="chart_mo_date">Mo %1$d (%2$s)</string>
+    <string name="chart_mo_date">Mon. %1$d (%2$s)</string>
     <string name="chart_plan_vs_base">Plan: %1$s vs Basis: %2$s</string>
     <string name="chart_start_balance">Start: %1$s</string>
     <string name="chart_drag_to_scrub">Ziehen zum Prüfen</string>
@@ -160,7 +160,7 @@
     <string name="sim_breakeven_months">%1$d Mo</string>
     <string name="sim_no_breakeven">Kein Breakeven</string>
     <string name="sim_metric_monthly_delta">Monatsdifferenz</string>
-    <string name="sim_metric_breakeven">Breakeven</string>
+    <string name="sim_metric_breakeven">Amortisation</string>
     <string name="sim_metric_net_lifetime">Netto-Ersparnis</string>
     <string name="label_balance_dollars">Saldo ($)</string>
     <string name="label_new_apr_percent" formatted="false">Neuer Zins %</string>
@@ -193,7 +193,7 @@
     <string name="auth_err_short_password">Passwort muss mindestens 6 Zeichen haben.</string>
 
     <!-- Subscription Screen -->
-    <string name="subscription_topbar_title">DebtThaw Plan</string>
+    <string name="subscription_topbar_title">DebtThaw-Plan</string>
     <string name="cta_pro_active">Pro aktiv — %1$s gewählt</string>
     <string name="cta_upgrade_live">Auf Pro upgraden (%1$s)</string>
     <string name="cta_unlock_pro">DebtThaw Pro freischalten (%1$s)</string>
@@ -366,7 +366,7 @@
 
     <string name="pdf_title">DebtThaw — Tilgungsplan</string>
     <string name="pdf_summary">Strategie: %1$s  |  Schuldenfrei: %2$s  |  Zinsen gesamt: %3$s</string>
-    <string name="pdf_col_mo">Mo</string>
+    <string name="pdf_col_mo">Mon.</string>
     <string name="pdf_col_date">Datum</string>
     <string name="pdf_col_payment">Rate</string>
     <string name="pdf_col_principal">Tilgung</string>
@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">Druckbares PDF exportiert</string>
     <string name="msg_exported_csv">CSV-Tabelle exportiert</string>
     <string name="msg_action_failed">Aktion konnte nicht ausgeführt werden</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Offline-Heuristik-Strategie-Engine (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini über Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Lokale Strategievorschau (Offline-Fallback)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) über Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Keine offenen Salden — Ihr Schuldenbuch ist frei.</string>
+    <string name="ai_plan_empty_bullet">Fügen Sie einen Kredit oder eine Karte hinzu, um einen Plan zu erstellen.</string>
+    <string name="ai_plan_empty_tip">Halten Sie vor Sondertilgungen eine liquide Notfallreserve bereit.</string>
+    <string name="ai_plan_empty_next">Fügen Sie Ihr erstes Konto im Tab Schuldenbuch hinzu.</string>
+    <string name="ai_plan_headline_avalanche">Lawine spart %1$s gegenüber Schneeball</string>
+    <string name="ai_plan_headline_snowball">Schneeball tilgt %1$s schnell bei minimalen Mehrkosten</string>
+    <string name="ai_plan_next_avalanche">Sondertilgungen zuerst auf %1$s, dann %2$s Mindestrate übertragen.</string>
+    <string name="ai_plan_next_snowball">Erst %1$s tilgen, um %2$s/Mon. für den Schneeball freizusetzen.</string>
+    <string name="ai_plan_bullet_highest_apr">Höchster Zinssatz: %1$s mit %2$s (Rest %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Schnellster Erfolg: %1$s mit %2$s Restsaldo.</string>
+    <string name="ai_plan_bullet_shaves">Der Plan spart %1$s Laufzeit und %2$s Zinsen.</string>
+    <string name="ai_plan_bullet_extra_hint">Schon +$100/Mon. extra beschleunigen den Schuldenabbau im ersten Jahr deutlich.</string>
+    <string name="ai_plan_tip_windfall_empty">Steuerrückzahlungen oder Boni auf %1$s (%2$s) bringen sichere Zinsersparnis.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d geplante Sonderzahlung(en) über %2$s verkürzen Ihren Horizont.</string>
+    <string name="ai_plan_tip_biweekly">Zweiwöchentliche Zahlung für %1$s ergibt eine volle Extrarate pro Jahr.</string>
 </resources>

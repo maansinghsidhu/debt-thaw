@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">PDF siap cetak diekspor</string>
     <string name="msg_exported_csv">Jadwal CSV diekspor</string>
     <string name="msg_action_failed">Tidak dapat menyelesaikan tindakan</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Mesin Heuristik Cerdas Offline (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini via Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Pratinjau Ahli Strategi Lokal (Cadangan Offline)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) via Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Saldo aktif nol — catatan utang Anda bersih.</string>
+    <string name="ai_plan_empty_bullet">Tambahkan KPR, kredit mobil, pinjaman pendidikan, atau kartu kredit untuk membuat rencana.</string>
+    <string name="ai_plan_empty_tip">Pastikan dana darurat tetap likuid sebelum melakukan pelunasan pokok ekstra.</string>
+    <string name="ai_plan_empty_next">Tambahkan akun utang pertama Anda dari tab Catatan.</string>
+    <string name="ai_plan_headline_avalanche">Avalanche menghemat %1$s dibanding Snowball</string>
+    <string name="ai_plan_headline_snowball">Snowball melunasi %1$s cepat dengan selisih bunga minimal</string>
+    <string name="ai_plan_next_avalanche">Arahkan pembayaran ekstra ke %1$s dulu, lalu gulirkan minimum %2$s.</string>
+    <string name="ai_plan_next_snowball">Lunasi %1$s dulu untuk membuka momentum %2$s/bln.</string>
+    <string name="ai_plan_bullet_highest_apr">Target APR tertinggi: %1$s sebesar %2$s (sisa %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Kemenangan tercepat: %1$s dengan sisa %2$s.</string>
+    <string name="ai_plan_bullet_shaves">Rencana aktif memangkas %1$s dan menghemat bunga %2$s.</string>
+    <string name="ai_plan_bullet_extra_hint">Tambahan +$100/bln saja sudah mempercepat pelunasan pokok di tahun pertama.</string>
+    <string name="ai_plan_tip_windfall_empty">Arahkan bonus atau pengembalian pajak ke %1$s (%2$s) untuk hasil pasti bebas risiko.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d dana tak terduga senilai %2$s mempercepat target bebas utang Anda.</string>
+    <string name="ai_plan_tip_biweekly">Akselerasi dua mingguan pada %1$s menambah satu pembayaran pokok penuh per tahun.</string>
 </resources>

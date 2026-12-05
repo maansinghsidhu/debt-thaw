@@ -1,5 +1,8 @@
 package io.appfactory.debtthaw.platform
 
+import android.content.Context
+import androidx.annotation.StringRes
+import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
@@ -32,6 +35,15 @@ interface AiAdvisorRepository {
     ): Result<AdvisorPlan>
 }
 
+data class StrategistInput(
+    val debts: List<DebtItem>,
+    val comparison: StrategyComparison,
+    val extraMonthlyCents: Long,
+    val windfalls: List<WindfallEvent>,
+    val engineLabel: String,
+    val context: Context? = null,
+)
+
 /**
  * Deterministic 100% offline rule-based strategist used directly in FOSS builds
  * and as an instant offline/unprovisioned fallback in Play builds.
@@ -43,96 +55,211 @@ object OfflineDebtStrategist {
         extraMonthlyCents: Long,
         windfalls: List<WindfallEvent>,
         engineLabel: String,
-    ): AdvisorPlan {
-        val active = debts.filter { !it.isPaidOff }
+    ): AdvisorPlan = buildPlan(
+        StrategistInput(
+            debts = debts,
+            comparison = comparison,
+            extraMonthlyCents = extraMonthlyCents,
+            windfalls = windfalls,
+            engineLabel = engineLabel,
+        ),
+    )
+
+    fun buildPlan(input: StrategistInput): AdvisorPlan {
+        val localized = input.context?.let { AppLocaleManager.wrapContext(it) }
+        val active = input.debts.filter { !it.isPaidOff }
         if (active.isEmpty()) {
-            return AdvisorPlan(
-                headline = "Zero active balances — your ledger is clear.",
-                recommendedStrategy = PayoffStrategy.AVALANCHE,
-                rationaleBullets =
-                listOf("Add a mortgage, auto loan, student loan, or credit card to generate a plan."),
-                windfallAllocationTips =
-                listOf("Keep emergency reserves liquid before making extra principal prepayments."),
-                nextAction = "Add your first debt account from the Ledger tab.",
-                engineLabel = engineLabel,
-            )
+            return buildEmptyPlan(localized, input.engineLabel)
         }
 
         val highestApr = active.maxBy { it.aprBasisPoints }
         val smallestBalance = active.minBy { it.currentBalanceCents }
-        val avDeltaCents = comparison.avalancheVsSnowballInterestDeltaCents
+        val avDeltaCents = input.comparison.avalancheVsSnowballInterestDeltaCents
         val recommendAvalanche = avDeltaCents >= 15_000L || highestApr.aprBasisPoints >= 1500
         val recommended = if (recommendAvalanche) PayoffStrategy.AVALANCHE else PayoffStrategy.SNOWBALL
 
         val headline =
             if (recommendAvalanche) {
-                "Avalanche saves ${CurrencyFormat.formatCents(avDeltaCents.coerceAtLeast(0L))} vs. Snowball"
+                str(
+                    localized,
+                    R.string.ai_plan_headline_avalanche,
+                    "Avalanche saves %1\$s vs. Snowball",
+                    CurrencyFormat.formatCents(avDeltaCents.coerceAtLeast(0L)),
+                )
             } else {
-                "Snowball clears ${smallestBalance.name} fast with minimal interest tradeoff"
+                str(
+                    localized,
+                    R.string.ai_plan_headline_snowball,
+                    "Snowball clears %1\$s fast with minimal interest tradeoff",
+                    smallestBalance.name,
+                )
             }
         val nextAction =
             if (recommendAvalanche) {
-                "Route extra payments to ${highestApr.name} first, then roll its " +
-                    "${CurrencyFormat.formatCents(highestApr.minimumPaymentCents)} minimum forward."
+                str(
+                    localized,
+                    R.string.ai_plan_next_avalanche,
+                    "Route extra payments to %1\$s first, then roll its %2\$s minimum forward.",
+                    highestApr.name,
+                    CurrencyFormat.formatCents(highestApr.minimumPaymentCents),
+                )
             } else {
-                "Clear ${smallestBalance.name} first to unlock " +
-                    "${CurrencyFormat.formatCents(smallestBalance.minimumPaymentCents)}/mo of snowball momentum."
+                str(
+                    localized,
+                    R.string.ai_plan_next_snowball,
+                    "Clear %1\$s first to unlock %2\$s/mo of snowball momentum.",
+                    smallestBalance.name,
+                    CurrencyFormat.formatCents(smallestBalance.minimumPaymentCents),
+                )
             }
 
         return AdvisorPlan(
             headline = headline,
             recommendedStrategy = recommended,
-            rationaleBullets = buildRationaleBullets(highestApr, smallestBalance, comparison, extraMonthlyCents),
-            windfallAllocationTips = buildWindfallTips(active, highestApr, windfalls),
+            rationaleBullets = buildRationaleBullets(
+                localized = localized,
+                highestApr = highestApr,
+                smallestBalance = smallestBalance,
+                comparison = input.comparison,
+                extraMonthlyCents = input.extraMonthlyCents,
+            ),
+            windfallAllocationTips = buildWindfallTips(localized, active, highestApr, input.windfalls),
             nextAction = nextAction,
-            engineLabel = engineLabel,
+            engineLabel = input.engineLabel,
         )
     }
 
+    private fun buildEmptyPlan(localized: Context?, engineLabel: String): AdvisorPlan = AdvisorPlan(
+        headline = str(
+            localized,
+            R.string.ai_plan_empty_headline,
+            "Zero active balances — your ledger is clear.",
+        ),
+        recommendedStrategy = PayoffStrategy.AVALANCHE,
+        rationaleBullets =
+        listOf(
+            str(
+                localized,
+                R.string.ai_plan_empty_bullet,
+                "Add a mortgage, auto loan, student loan, or credit card to generate a plan.",
+            ),
+        ),
+        windfallAllocationTips =
+        listOf(
+            str(
+                localized,
+                R.string.ai_plan_empty_tip,
+                "Keep emergency reserves liquid before making extra principal prepayments.",
+            ),
+        ),
+        nextAction = str(
+            localized,
+            R.string.ai_plan_empty_next,
+            "Add your first debt account from the Ledger tab.",
+        ),
+        engineLabel = engineLabel,
+    )
+
     private fun buildRationaleBullets(
+        localized: Context?,
         highestApr: DebtItem,
         smallestBalance: DebtItem,
         comparison: StrategyComparison,
         extraMonthlyCents: Long,
     ): List<String> = buildList {
         add(
-            "Highest APR target: ${highestApr.name} at ${CurrencyFormat.formatApr(highestApr.aprBasisPoints)} " +
-                "(${CurrencyFormat.formatCents(highestApr.currentBalanceCents)} remaining).",
+            str(
+                localized,
+                R.string.ai_plan_bullet_highest_apr,
+                "Highest APR target: %1\$s at %2\$s (%3\$s remaining).",
+                highestApr.name,
+                CurrencyFormat.formatApr(highestApr.aprBasisPoints),
+                CurrencyFormat.formatCents(highestApr.currentBalanceCents),
+            ),
         )
         add(
-            "Fastest quick win: ${smallestBalance.name} with " +
-                "${CurrencyFormat.formatCents(smallestBalance.currentBalanceCents)} left.",
+            str(
+                localized,
+                R.string.ai_plan_bullet_quick_win,
+                "Fastest quick win: %1\$s with %2\$s left.",
+                smallestBalance.name,
+                CurrencyFormat.formatCents(smallestBalance.currentBalanceCents),
+            ),
         )
         if (comparison.interestSavedVsBaselineCents > 0L) {
             add(
-                "Active plan shaves ${CurrencyFormat.formatMonthsDuration(comparison.monthsShavedVsBaseline)} " +
-                    "and ${CurrencyFormat.formatCents(comparison.interestSavedVsBaselineCents)} in interest.",
+                str(
+                    localized,
+                    R.string.ai_plan_bullet_shaves,
+                    "Active plan shaves %1\$s and %2\$s in interest.",
+                    localizedDuration(localized, comparison.monthsShavedVsBaseline),
+                    CurrencyFormat.formatCents(comparison.interestSavedVsBaselineCents),
+                ),
             )
         }
         if (extraMonthlyCents == 0L) {
-            add("Even +$100/mo in extra rollover accelerates principal thaw meaningfully in year one.")
+            add(
+                str(
+                    localized,
+                    R.string.ai_plan_bullet_extra_hint,
+                    "Even +\$100/mo in extra rollover accelerates principal thaw meaningfully in year one.",
+                ),
+            )
         }
     }
 
     private fun buildWindfallTips(
+        localized: Context?,
         active: List<DebtItem>,
         highestApr: DebtItem,
         windfalls: List<WindfallEvent>,
     ): List<String> = buildList {
         if (windfalls.isEmpty()) {
             add(
-                "Direct tax refunds or bonuses to ${highestApr.name} " +
-                    "(${CurrencyFormat.formatApr(highestApr.aprBasisPoints)}) for guaranteed risk-free return.",
+                str(
+                    localized,
+                    R.string.ai_plan_tip_windfall_empty,
+                    "Direct tax refunds or bonuses to %1\$s (%2\$s) for guaranteed risk-free return.",
+                    highestApr.name,
+                    CurrencyFormat.formatApr(highestApr.aprBasisPoints),
+                ),
             )
         } else {
             val totalWf = windfalls.sumOf { it.amountCents }
             add(
-                "${windfalls.size} scheduled windfall(s) totaling ${CurrencyFormat.formatCents(totalWf)} " +
-                    "are compounding into your payoff horizon.",
+                str(
+                    localized,
+                    R.string.ai_plan_tip_windfall_scheduled,
+                    "%1\$d scheduled windfall(s) totaling %2\$s are compounding into your payoff horizon.",
+                    windfalls.size,
+                    CurrencyFormat.formatCents(totalWf),
+                ),
             )
         }
         active.firstOrNull { it.category.supportsBiweeklyDefault }?.let { loan ->
-            add("Bi-weekly acceleration on ${loan.name} adds one full extra principal payment per year.")
+            add(
+                str(
+                    localized,
+                    R.string.ai_plan_tip_biweekly,
+                    "Bi-weekly acceleration on %1\$s adds one full extra principal payment per year.",
+                    loan.name,
+                ),
+            )
         }
     }
+
+    private fun localizedDuration(localized: Context?, months: Int): String {
+        if (localized == null) return CurrencyFormat.formatMonthsDuration(months)
+        if (months <= 0) return localized.getString(R.string.duration_debt_free)
+        val years = months / 12
+        val remMonths = months % 12
+        return when {
+            years > 0 && remMonths > 0 -> localized.getString(R.string.duration_years_months, years, remMonths)
+            years > 0 -> localized.getString(R.string.duration_years, years)
+            else -> localized.getString(R.string.duration_months, remMonths)
+        }
+    }
+
+    private fun str(context: Context?, @StringRes resId: Int, fallback: String, vararg args: Any): String =
+        context?.getString(resId, *args) ?: fallback.format(java.util.Locale.US, *args)
 }

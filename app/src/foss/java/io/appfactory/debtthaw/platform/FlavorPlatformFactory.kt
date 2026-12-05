@@ -13,10 +13,8 @@ object FlavorPlatformFactory {
         return PlatformCloudSyncRepository()
     }
 
-    fun createAiAdvisorRepository(context: Context): AiAdvisorRepository {
-        context.applicationContext
-        return PlatformAiAdvisorRepository()
-    }
+    fun createAiAdvisorRepository(context: Context): AiAdvisorRepository =
+        PlatformAiAdvisorRepository(context.applicationContext)
 
     fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }

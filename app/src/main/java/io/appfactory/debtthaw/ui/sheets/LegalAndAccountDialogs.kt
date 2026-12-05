@@ -31,10 +31,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -219,6 +222,7 @@ fun ReauthenticateForDeletionDialog(
     )
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ConfirmDestructiveActionDialog(
     title: String,
@@ -229,6 +233,7 @@ fun ConfirmDestructiveActionDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("dialog_confirm_destructive"),
         title = { Text(title) },
         text = { Text(body) },
         confirmButton = {
@@ -239,12 +244,15 @@ fun ConfirmDestructiveActionDialog(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
                 ),
+                modifier = Modifier.testTag("btn_confirm_destructive"),
             ) {
                 Text(confirmLabel)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_destructive")) {
+                Text(stringResource(R.string.action_cancel))
+            }
         },
     )
 }
@@ -255,7 +263,7 @@ enum class LegalSheetType {
     OPEN_SOURCE_LICENSES,
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -277,6 +285,8 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
             modifier =
             Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
+                .testTag("sheet_legal_document")
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp)
                 .navigationBarsPadding()
@@ -308,7 +318,10 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
                 PrivacyPolicyExternalLinks()
             }
             Row(modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth().testTag("btn_close_legal_sheet"),
+                ) {
                     Text(stringResource(R.string.action_close))
                 }
             }

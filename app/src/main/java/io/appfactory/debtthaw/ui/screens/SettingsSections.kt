@@ -425,6 +425,7 @@ internal fun PreferencesCard(
                         label = {
                             Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         },
+                        modifier = Modifier.testTag("chip_theme_${mode.name.lowercase()}"),
                     )
                 }
             }
@@ -451,6 +452,7 @@ internal fun PreferencesCard(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
+                        modifier = Modifier.testTag("chip_settings_strategy_${strategy.name.lowercase()}"),
                     )
                 }
             }
@@ -495,7 +497,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {

@@ -41,11 +41,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -331,6 +334,7 @@ private fun SettingsDialogsHost(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun LanguagePickerDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -341,17 +345,19 @@ private fun LanguagePickerDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.testTag("dialog_language_picker"),
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("dialog_language_picker"),
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 for ((tag, label) in options) {
                     val selected = currentTag.equals(tag, ignoreCase = true)
+                    val optionTestTag = "lang_option_${tag.ifEmpty { "system" }}"
                     Row(
                         modifier =
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
+                            .testTag(optionTestTag)
                             .selectable(
                                 selected = selected,
                                 role = Role.RadioButton,
@@ -372,7 +378,10 @@ private fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_cancel_language"),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
@@ -437,7 +446,7 @@ private fun DataPrivacyCard(
                     onValueChange = { restorePayload = it },
                     label = { Text(stringResource(R.string.label_paste_backup_envelope)) },
                     maxLines = 3,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("input_vault_restore_payload"),
                 )
             }
             HorizontalDivider()

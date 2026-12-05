@@ -1,0 +1,114 @@
+appId: io.appfactory.debtthaw
+---
+- launchApp:
+    clearState: true
+- assertVisible: "DebtThaw"
+- tapOn:
+    id: "btn_load_sample"
+- assertVisible: "Sapphire Rewards Card"
+- tapOn:
+    id: "nav_simulator"
+- assertVisible:
+    id: "banner_pro_preview"
+- takeScreenshot: "maestro-artifacts/buttons/17_sim_free_locked"
+- scrollUntilVisible:
+    element:
+      id: "btn_unlock_refinance"
+    direction: DOWN
+- tapOn:
+    id: "btn_unlock_refinance"
+- assertVisible:
+    id: "screen_subscription"
+- tapOn:
+    id: "btn_subscription_back"
+- scrollUntilVisible:
+    element:
+      id: "btn_enable_pro_from_sim"
+    direction: UP
+- tapOn:
+    id: "btn_enable_pro_from_sim"
+- assertVisible:
+    id: "screen_subscription"
+- scrollUntilVisible:
+    element:
+      id: "plan_card_lifetime"
+    direction: DOWN
+- tapOn:
+    id: "plan_card_lifetime"
+- scrollUntilVisible:
+    element:
+      id: "btn_upgrade_pro"
+    direction: DOWN
+- tapOn:
+    id: "btn_upgrade_pro"
+- tapOn:
+    id: "btn_subscription_back"
+- assertVisible:
+    id: "card_extra_payment_sim"
+- tapOn:
+    id: "chip_extra_500"
+- assertVisible:
+    id: "txt_extra_monthly_value"
+- takeScreenshot: "maestro-artifacts/buttons/18_sim_extra_500"
+- scrollUntilVisible:
+    element:
+      id: "switch_biweekly"
+    direction: DOWN
+- tapOn:
+    id: "switch_biweekly"
+- takeScreenshot: "maestro-artifacts/buttons/19_sim_biweekly_on"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_windfall"
+    direction: DOWN
+- tapOn:
+    id: "btn_add_windfall"
+- assertVisible:
+    id: "btn_cancel_windfall"
+- tapOn:
+    id: "btn_cancel_windfall"
+- tapOn:
+    id: "btn_add_windfall"
+- tapOn:
+    id: "input_windfall_label"
+- eraseText: 20
+- inputText: "Year-End Bonus"
+- tapOn:
+    id: "input_windfall_amount"
+- eraseText: 10
+- inputText: "2500"
+- tapOn:
+    id: "input_windfall_month"
+- eraseText: 5
+- inputText: "4"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_windfall"
+- assertVisible: "Year-End Bonus"
+- takeScreenshot: "maestro-artifacts/buttons/20_sim_windfall_added"
+- tapOn:
+    id: "btn_delete_windfall_1"
+- assertNotVisible: "Year-End Bonus"
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_ai_plan"
+    direction: DOWN
+- tapOn:
+    id: "btn_generate_ai_plan"
+- scrollUntilVisible:
+    element:
+      id: "txt_ai_headline"
+    direction: DOWN
+- assertVisible:
+    id: "txt_ai_headline"
+- takeScreenshot: "maestro-artifacts/buttons/21_sim_ai_plan"
+- scrollUntilVisible:
+    element:
+      id: "input_refinance_apr"
+    direction: DOWN
+- tapOn:
+    id: "input_refinance_apr"
+- eraseText: 8
+- inputText: "4.95"
+- hideKeyboard
+- takeScreenshot: "maestro-artifacts/buttons/22_sim_refinance_updated"
