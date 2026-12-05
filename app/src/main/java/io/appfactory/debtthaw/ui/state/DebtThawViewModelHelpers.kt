@@ -1,5 +1,7 @@
 package io.appfactory.debtthaw.ui.state
 
+import android.content.ActivityNotFoundException
+import android.database.sqlite.SQLiteException
 import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import io.appfactory.debtthaw.AppContainer
@@ -23,14 +25,39 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.io.IOException
+import java.security.GeneralSecurityException
 import java.time.YearMonth
 
 private const val KEY_REFINANCE_INPUT = "state_refinance_input"
 private const val KEY_REAUTH_PROMPT = "state_reauth_prompt"
 private val savedStateJson = Json { ignoreUnknownKeys = true }
+
+internal suspend inline fun <T> runSafeResult(crossinline block: suspend () -> T): Result<T> = try {
+    Result.success(block())
+} catch (e: CancellationException) {
+    throw e
+} catch (e: IOException) {
+    Result.failure(e)
+} catch (e: SQLiteException) {
+    Result.failure(e)
+} catch (e: SerializationException) {
+    Result.failure(e)
+} catch (e: GeneralSecurityException) {
+    Result.failure(e)
+} catch (e: SecurityException) {
+    Result.failure(e)
+} catch (e: ActivityNotFoundException) {
+    Result.failure(e)
+} catch (e: IllegalArgumentException) {
+    Result.failure(e)
+} catch (e: IllegalStateException) {
+    Result.failure(e)
+}
 
 internal fun restoreRefinanceInput(savedStateHandle: SavedStateHandle): RefinanceInput {
     val raw = savedStateHandle.get<String>(KEY_REFINANCE_INPUT) ?: return defaultRefinanceInput()
@@ -77,32 +104,23 @@ internal class DebtThawSideEffects(
         scope.launch {
             localState.value =
                 localState.value.copy(isAuthBusy = true, authErrorMessage = null, passwordResetMessage = null)
-            try {
-                block()
-                    .onSuccess { account ->
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                authErrorMessage = null,
-                                authSuccessTick = localState.value.authSuccessTick + 1,
-                                statusMessage = resString(R.string.msg_signed_in_as, account.displayName),
-                            )
-                    }.onFailure { err ->
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                authErrorMessage = err.message ?: resString(R.string.msg_sign_in_failed),
-                            )
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                localState.value =
-                    localState.value.copy(
-                        isAuthBusy = false,
-                        authErrorMessage = e.message ?: resString(R.string.msg_sign_in_failed),
-                    )
-            }
+            val result = runSafeResult { block() }.getOrElse { Result.failure(it) }
+            result
+                .onSuccess { account ->
+                    localState.value =
+                        localState.value.copy(
+                            isAuthBusy = false,
+                            authErrorMessage = null,
+                            authSuccessTick = localState.value.authSuccessTick + 1,
+                            statusMessage = resString(R.string.msg_signed_in_as, account.displayName),
+                        )
+                }.onFailure { err ->
+                    localState.value =
+                        localState.value.copy(
+                            isAuthBusy = false,
+                            authErrorMessage = err.message ?: resString(R.string.msg_sign_in_failed),
+                        )
+                }
         }
     }
 
@@ -110,31 +128,23 @@ internal class DebtThawSideEffects(
         scope.launch {
             localState.value =
                 localState.value.copy(isAuthBusy = true, authErrorMessage = null, passwordResetMessage = null)
-            try {
-                container.accountAuthRepository
-                    .sendPasswordReset(email)
-                    .onSuccess {
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                passwordResetMessage = resString(R.string.msg_reset_sent, email),
-                            )
-                    }.onFailure { err ->
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                authErrorMessage = err.message ?: resString(R.string.msg_reset_failed),
-                            )
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                localState.value =
-                    localState.value.copy(
-                        isAuthBusy = false,
-                        authErrorMessage = e.message ?: resString(R.string.msg_reset_failed),
-                    )
-            }
+            val result =
+                runSafeResult { container.accountAuthRepository.sendPasswordReset(email) }
+                    .getOrElse { Result.failure(it) }
+            result
+                .onSuccess {
+                    localState.value =
+                        localState.value.copy(
+                            isAuthBusy = false,
+                            passwordResetMessage = resString(R.string.msg_reset_sent, email),
+                        )
+                }.onFailure { err ->
+                    localState.value =
+                        localState.value.copy(
+                            isAuthBusy = false,
+                            authErrorMessage = err.message ?: resString(R.string.msg_reset_failed),
+                        )
+                }
         }
     }
 
@@ -145,113 +155,101 @@ internal class DebtThawSideEffects(
             return
         }
         scope.launch(Dispatchers.IO) {
-            try {
-                val payload = container.repository.buildBackupPayload()
-                container.cloudSyncRepository
-                    .syncNow(signedIn.uid, payload, prefs)
-                    .onSuccess { res -> postStatus(resString(R.string.msg_synced_to_cloud, res.itemCount)) }
-                    .onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_sync_failed)) }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                postStatus(e.message ?: resString(R.string.msg_cloud_sync_failed))
-            }
+            val result =
+                runSafeResult {
+                    val payload = container.repository.buildBackupPayload()
+                    container.cloudSyncRepository.syncNow(signedIn.uid, payload, prefs)
+                }.getOrElse { Result.failure(it) }
+            result
+                .onSuccess { res -> postStatus(resString(R.string.msg_synced_to_cloud, res.itemCount)) }
+                .onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_sync_failed)) }
         }
     }
 
     fun restoreFromCloud(accountState: AccountState) {
         val signedIn = accountState as? AccountState.SignedIn ?: return
         scope.launch(Dispatchers.IO) {
-            try {
-                container.cloudSyncRepository
-                    .restoreLatest(signedIn.uid)
-                    .onSuccess { payload ->
-                        if (payload == null) {
-                            postStatus(resString(R.string.msg_no_cloud_backup))
-                        } else {
-                            runCatching { container.repository.restoreBackupPayload(payload) }
-                                .onSuccess { count ->
-                                    postStatus(resString(R.string.msg_restored_from_cloud, count))
-                                }.onFailure { err ->
-                                    if (err is CancellationException) throw err
-                                    postStatus(err.message ?: resString(R.string.msg_cloud_restore_failed))
-                                }
-                        }
-                    }.onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_restore_failed)) }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                postStatus(e.message ?: resString(R.string.msg_cloud_restore_failed))
-            }
+            val fetchResult =
+                runSafeResult { container.cloudSyncRepository.restoreLatest(signedIn.uid) }
+                    .getOrElse { Result.failure(it) }
+            fetchResult
+                .onSuccess { payload ->
+                    if (payload == null) {
+                        postStatus(resString(R.string.msg_no_cloud_backup))
+                    } else {
+                        runSafeResult { container.repository.restoreBackupPayload(payload) }
+                            .onSuccess { count -> postStatus(resString(R.string.msg_restored_from_cloud, count)) }
+                            .onFailure { err ->
+                                postStatus(err.message ?: resString(R.string.msg_cloud_restore_failed))
+                            }
+                    }
+                }.onFailure { err -> postStatus(err.message ?: resString(R.string.msg_cloud_restore_failed)) }
         }
     }
 
     fun performDeleteAccount() {
         scope.launch {
             localState.value = localState.value.copy(isAuthBusy = true, authErrorMessage = null)
-            try {
+            runSafeResult {
                 val result =
                     withContext(Dispatchers.IO) {
                         container.accountAuthRepository.deleteAccount { uid ->
                             container.cloudSyncRepository.deleteCloudUserData(uid)
                         }
                     }
-                when (result) {
-                    DeleteAccountResult.Success -> {
-                        container.cloudSyncRepository.resetLocalSyncState()
-                        persistReauthPrompt(savedStateHandle, null)
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                reauthPrompt = null,
-                                statusMessage = resString(R.string.msg_cloud_account_deleted),
-                            )
-                    }
-                    is DeleteAccountResult.RequiresRecentLogin -> {
-                        val prompt = ReauthPromptState(result.providerKind, result.email, result.message)
-                        persistReauthPrompt(savedStateHandle, prompt)
-                        localState.value = localState.value.copy(isAuthBusy = false, reauthPrompt = prompt)
-                    }
-                    is DeleteAccountResult.Failure ->
-                        localState.value = localState.value.copy(isAuthBusy = false, statusMessage = result.message)
+                if (result == DeleteAccountResult.Success) {
+                    container.cloudSyncRepository.resetLocalSyncState()
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
+                result
+            }.onSuccess { result ->
+                applyDeleteAccountResult(result)
+            }.onFailure { err ->
                 localState.value =
                     localState.value.copy(
                         isAuthBusy = false,
-                        statusMessage = e.message ?: resString(R.string.msg_action_failed),
+                        statusMessage = err.message ?: resString(R.string.msg_action_failed),
                     )
             }
+        }
+    }
+
+    private fun applyDeleteAccountResult(result: DeleteAccountResult) {
+        when (result) {
+            DeleteAccountResult.Success -> {
+                persistReauthPrompt(savedStateHandle, null)
+                localState.value =
+                    localState.value.copy(
+                        isAuthBusy = false,
+                        reauthPrompt = null,
+                        statusMessage = resString(R.string.msg_cloud_account_deleted),
+                    )
+            }
+            is DeleteAccountResult.RequiresRecentLogin -> {
+                val prompt = ReauthPromptState(result.providerKind, result.email, result.message)
+                persistReauthPrompt(savedStateHandle, prompt)
+                localState.value = localState.value.copy(isAuthBusy = false, reauthPrompt = prompt)
+            }
+            is DeleteAccountResult.Failure ->
+                localState.value = localState.value.copy(isAuthBusy = false, statusMessage = result.message)
         }
     }
 
     fun reauthAndDelete(reauthBlock: suspend () -> Result<Unit>) {
         scope.launch {
             localState.value = localState.value.copy(isAuthBusy = true, authErrorMessage = null)
-            try {
-                reauthBlock()
-                    .onSuccess {
-                        persistReauthPrompt(savedStateHandle, null)
-                        localState.value = localState.value.copy(reauthPrompt = null)
-                        performDeleteAccount()
-                    }.onFailure { err ->
-                        localState.value =
-                            localState.value.copy(
-                                isAuthBusy = false,
-                                authErrorMessage = err.message ?: resString(R.string.msg_verification_failed),
-                            )
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                localState.value =
-                    localState.value.copy(
-                        isAuthBusy = false,
-                        authErrorMessage = e.message ?: resString(R.string.msg_verification_failed),
-                    )
-            }
+            val result = runSafeResult { reauthBlock() }.getOrElse { Result.failure(it) }
+            result
+                .onSuccess {
+                    persistReauthPrompt(savedStateHandle, null)
+                    localState.value = localState.value.copy(reauthPrompt = null)
+                    performDeleteAccount()
+                }.onFailure { err ->
+                    localState.value =
+                        localState.value.copy(
+                            isAuthBusy = false,
+                            authErrorMessage = err.message ?: resString(R.string.msg_verification_failed),
+                        )
+                }
         }
     }
 
@@ -262,8 +260,8 @@ internal class DebtThawSideEffects(
         }
         scope.launch {
             localState.value = localState.value.copy(isAdvisorLoading = true)
-            try {
-                val result =
+            val result =
+                runSafeResult {
                     withContext(Dispatchers.IO) {
                         container.aiAdvisorRepository.generateStrategyPlan(
                             debts = snapshot.debts,
@@ -272,25 +270,17 @@ internal class DebtThawSideEffects(
                             windfalls = snapshot.windfalls,
                         )
                     }
-                result
-                    .onSuccess { plan ->
-                        localState.value = localState.value.copy(advisorPlan = plan, isAdvisorLoading = false)
-                    }.onFailure { err ->
-                        localState.value =
-                            localState.value.copy(
-                                isAdvisorLoading = false,
-                                statusMessage = err.message ?: resString(R.string.msg_generate_plan_failed),
-                            )
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                localState.value =
-                    localState.value.copy(
-                        isAdvisorLoading = false,
-                        statusMessage = e.message ?: resString(R.string.msg_generate_plan_failed),
-                    )
-            }
+                }.getOrElse { Result.failure(it) }
+            result
+                .onSuccess { plan ->
+                    localState.value = localState.value.copy(advisorPlan = plan, isAdvisorLoading = false)
+                }.onFailure { err ->
+                    localState.value =
+                        localState.value.copy(
+                            isAdvisorLoading = false,
+                            statusMessage = err.message ?: resString(R.string.msg_generate_plan_failed),
+                        )
+                }
         }
     }
 
@@ -373,11 +363,8 @@ internal suspend fun exportAndShareVault(container: AppContainer, passphrase: St
     }
 
 internal suspend fun clearExportCacheFiles(container: AppContainer): Boolean = withContext(Dispatchers.IO) {
-    runCatching {
+    runSafeResult {
         val exportDir = File(container.appContext.cacheDir, "exports")
         if (exportDir.exists()) exportDir.deleteRecursively() else true
-    }.getOrElse { err ->
-        if (err is CancellationException) throw err
-        false
-    }
+    }.getOrDefault(false)
 }

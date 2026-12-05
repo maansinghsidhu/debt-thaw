@@ -12,6 +12,18 @@ import java.math.RoundingMode
 
 private data class MutableDebtState(val item: DebtItem, var balanceCents: Long, var paidOff: Boolean = false)
 
+internal fun safeAdd(a: Long, b: Long): Long = when {
+    b > 0L && a > Long.MAX_VALUE - b -> Long.MAX_VALUE
+    b < 0L && a < Long.MIN_VALUE - b -> Long.MIN_VALUE
+    else -> a + b
+}
+
+internal fun safeSubtract(a: Long, b: Long): Long = when {
+    b < 0L && a > Long.MAX_VALUE + b -> Long.MAX_VALUE
+    b > 0L && a < Long.MIN_VALUE + b -> Long.MIN_VALUE
+    else -> a - b
+}
+
 /**
  * Pure-Kotlin BigDecimal multi-debt amortization engine.
  * Computes exact penny-accurate monthly compounding, Snowball/Avalanche/Custom rollover,
@@ -23,18 +35,6 @@ object AmortizationEngine {
     const val MAX_APR_BASIS_POINTS: Int = 10_000
     private val basisDivisor = BigDecimal(120_000)
     private val mathContext = MathContext.DECIMAL128
-
-    fun safeAdd(a: Long, b: Long): Long {
-        if (b > 0L && a > Long.MAX_VALUE - b) return Long.MAX_VALUE
-        if (b < 0L && a < Long.MIN_VALUE - b) return Long.MIN_VALUE
-        return a + b
-    }
-
-    fun safeSubtract(a: Long, b: Long): Long {
-        if (b < 0L && a > Long.MAX_VALUE + b) return Long.MAX_VALUE
-        if (b > 0L && a < Long.MIN_VALUE + b) return Long.MIN_VALUE
-        return a - b
-    }
 
     private data class MonthAccumulator(
         var interest: Long = 0L,
@@ -310,6 +310,6 @@ private fun effectiveMinimumCents(item: DebtItem, globalBiweeklyBoost: Boolean):
         baseMin
     } else {
         val boost = BigDecimal(baseMin).divide(BigDecimal(12), 0, RoundingMode.HALF_EVEN).longValueExact()
-        AmortizationEngine.safeAdd(baseMin, boost).coerceAtMost(AmortizationEngine.MAX_BALANCE_CENTS)
+        safeAdd(baseMin, boost).coerceAtMost(AmortizationEngine.MAX_BALANCE_CENTS)
     }
 }

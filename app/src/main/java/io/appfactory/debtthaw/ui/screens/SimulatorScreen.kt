@@ -498,25 +498,15 @@ private fun RefinanceBreakevenCard(
     var closingText by rememberSaveable {
         mutableStateOf((input.closingCostsCents / 100L).toString())
     }
-    LaunchedEffect(input.currentBalanceCents) {
-        if (CurrencyFormat.parseDollarsToCents(balanceText) != input.currentBalanceCents) {
-            balanceText = formatWholeOrDecimalDollars(input.currentBalanceCents)
-        }
-    }
-    LaunchedEffect(input.newAprBasisPoints) {
-        if (CurrencyFormat.parseAprToBasisPoints(newAprText) != input.newAprBasisPoints) {
-            newAprText = "%.2f".format(java.util.Locale.US, input.newAprBasisPoints / 100.0)
-        }
-    }
-    LaunchedEffect(input.closingCostsCents) {
-        val parsed = if (closingText.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(closingText)
-        if (parsed != input.closingCostsCents) {
-            closingText = formatWholeOrDecimalDollars(input.closingCostsCents)
-        }
-    }
-    val balanceError = CurrencyFormat.parseDollarsToCents(balanceText)?.let { it <= 0L } ?: true
-    val aprError = CurrencyFormat.parseAprToBasisPoints(newAprText) == null
-    val closingError = closingText.isNotBlank() && CurrencyFormat.parseDollarsToCents(closingText) == null
+    SyncRefinanceInputsEffect(
+        input = input,
+        balanceText = balanceText,
+        newAprText = newAprText,
+        closingText = closingText,
+        onBalanceSynced = { balanceText = it },
+        onAprSynced = { newAprText = it },
+        onClosingSynced = { closingText = it },
+    )
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -536,9 +526,9 @@ private fun RefinanceBreakevenCard(
                 balanceText = balanceText,
                 newAprText = newAprText,
                 closingText = closingText,
-                balanceError = balanceError,
-                aprError = aprError,
-                closingError = closingError,
+                balanceError = CurrencyFormat.parseDollarsToCents(balanceText)?.let { it <= 0L } ?: true,
+                aprError = CurrencyFormat.parseAprToBasisPoints(newAprText) == null,
+                closingError = closingText.isNotBlank() && CurrencyFormat.parseDollarsToCents(closingText) == null,
                 onBalanceChange = { v ->
                     balanceText = v
                     CurrencyFormat.parseDollarsToCents(v)
@@ -560,21 +550,54 @@ private fun RefinanceBreakevenCard(
                     Text(stringResource(R.string.sim_refinance_unlock), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            val breakevenLabel =
-                analysis.breakevenMonths?.let { stringResource(R.string.sim_breakeven_months, it) }
-                    ?: stringResource(R.string.sim_no_breakeven)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                SimMetric(
-                    stringResource(R.string.sim_metric_monthly_delta),
-                    CurrencyFormat.formatCents(analysis.monthlySavingsCents, false),
-                )
-                SimMetric(stringResource(R.string.sim_metric_breakeven), breakevenLabel)
-                SimMetric(
-                    stringResource(R.string.sim_metric_net_lifetime),
-                    CurrencyFormat.formatCompactCents(analysis.lifetimeNetSavingsCents),
-                )
-            }
+            RefinanceMetricsRow(analysis = analysis)
         }
+    }
+}
+
+@Composable
+private fun SyncRefinanceInputsEffect(
+    input: RefinanceInput,
+    balanceText: String,
+    newAprText: String,
+    closingText: String,
+    onBalanceSynced: (String) -> Unit,
+    onAprSynced: (String) -> Unit,
+    onClosingSynced: (String) -> Unit,
+) {
+    LaunchedEffect(input.currentBalanceCents) {
+        if (CurrencyFormat.parseDollarsToCents(balanceText) != input.currentBalanceCents) {
+            onBalanceSynced(formatWholeOrDecimalDollars(input.currentBalanceCents))
+        }
+    }
+    LaunchedEffect(input.newAprBasisPoints) {
+        if (CurrencyFormat.parseAprToBasisPoints(newAprText) != input.newAprBasisPoints) {
+            onAprSynced("%.2f".format(java.util.Locale.US, input.newAprBasisPoints / 100.0))
+        }
+    }
+    LaunchedEffect(input.closingCostsCents) {
+        val parsed = if (closingText.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(closingText)
+        if (parsed != input.closingCostsCents) {
+            onClosingSynced(formatWholeOrDecimalDollars(input.closingCostsCents))
+        }
+    }
+}
+
+@Composable
+private fun RefinanceMetricsRow(analysis: RefinanceAnalysis) {
+    val breakevenLabel =
+        analysis.breakevenMonths?.let { stringResource(R.string.sim_breakeven_months, it) }
+            ?: stringResource(R.string.sim_no_breakeven)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        SimMetric(
+            stringResource(R.string.sim_metric_monthly_delta),
+            CurrencyFormat.formatCents(analysis.monthlySavingsCents, false),
+        )
+        SimMetric(stringResource(R.string.sim_metric_breakeven), breakevenLabel)
+        SimMetric(
+            stringResource(R.string.sim_metric_net_lifetime),
+            CurrencyFormat.formatCompactCents(analysis.lifetimeNetSavingsCents),
+        )
     }
 }
 

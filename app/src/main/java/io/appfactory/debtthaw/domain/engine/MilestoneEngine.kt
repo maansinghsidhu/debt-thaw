@@ -11,17 +11,17 @@ object MilestoneEngine {
                 val clampedCurrent = item.currentBalanceCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
                 val clampedOriginal =
                     item.originalBalanceCents.coerceIn(clampedCurrent, AmortizationEngine.MAX_BALANCE_CENTS)
-                AmortizationEngine.safeAdd(sum, clampedOriginal)
+                safeAdd(sum, clampedOriginal)
             }
         val totalCurrent =
             debts.fold(0L) { sum, item ->
-                AmortizationEngine.safeAdd(
+                safeAdd(
                     sum,
                     item.currentBalanceCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS),
                 )
             }
         if (totalOriginal <= 0L) return 0f
-        val paid = AmortizationEngine.safeSubtract(totalOriginal, totalCurrent).coerceAtLeast(0L)
+        val paid = safeSubtract(totalOriginal, totalCurrent).coerceAtLeast(0L)
         return (paid.toDouble() / totalOriginal.toDouble()).toFloat().coerceIn(0f, 1f)
     }
 

@@ -16,6 +16,7 @@ import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.engine.MilestoneEngine
 import io.appfactory.debtthaw.domain.engine.RefinanceAnalyzer
+import io.appfactory.debtthaw.domain.engine.safeAdd
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.MilestoneBadge
 import io.appfactory.debtthaw.domain.model.PaymentRecord
@@ -31,7 +32,6 @@ import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -215,20 +215,14 @@ class DebtThawViewModel(
                     )
                 }.distinctUntilChanged()
                 .collect { input ->
-                    try {
-                        refreshWidgetSnapshot(container, input)
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (_: Exception) {
-                        // Widget refresh is best-effort
-                    }
+                    runSafeResult { refreshWidgetSnapshot(container, input) }
                 }
         }
     }
 
     val uiState: StateFlow<DebtThawUiState> =
         combine(computedPortfolioFlow, platformFlow, localState) { portfolio, platform, transient ->
-            buildUiState(portfolio, platform, transient)
+            buildUiState(container, portfolio, platform, transient)
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
@@ -242,104 +236,6 @@ class DebtThawViewModel(
                 reauthPrompt = localState.value.reauthPrompt,
             ),
         )
-
-    private fun computePortfolio(core: CoreBundle, tier: AppTier): ComputedPortfolio {
-        val isPro = tier == AppTier.PRO
-        val effectiveStrategy =
-            if (!isPro && core.prefs.selectedStrategy == PayoffStrategy.CUSTOM) {
-                PayoffStrategy.AVALANCHE
-            } else {
-                core.prefs.selectedStrategy
-            }
-        val effectiveExtra = if (isPro) core.prefs.extraMonthlyCents else 0L
-        val effectiveBiweekly = isPro && core.prefs.biweeklyBoostEnabled
-        val effectiveWindfalls = if (isPro) core.windfalls else emptyList()
-
-        val comparison =
-            AmortizationEngine.compareStrategies(
-                debts = core.debts,
-                config =
-                SimulationConfig(
-                    strategy = effectiveStrategy,
-                    extraMonthlyCents = effectiveExtra,
-                    windfalls = effectiveWindfalls,
-                    biweeklyBoostEnabled = effectiveBiweekly,
-                ),
-            )
-        val thawedFraction = MilestoneEngine.computeThawedFraction(core.debts)
-        val totalCurrent =
-            core.debts.fold(0L) { sum, item ->
-                AmortizationEngine.safeAdd(sum, item.currentBalanceCents.coerceAtLeast(0L))
-            }
-        val totalOriginal =
-            core.debts.fold(0L) { sum, item ->
-                val clampedOriginal = item.originalBalanceCents.coerceAtLeast(item.currentBalanceCents)
-                AmortizationEngine.safeAdd(sum, clampedOriginal.coerceAtLeast(0L))
-            }
-        val totalMin =
-            core.debts
-                .filter { !it.isPaidOff }
-                .fold(0L) { sum, item -> AmortizationEngine.safeAdd(sum, item.minimumPaymentCents.coerceAtLeast(0L)) }
-
-        return ComputedPortfolio(
-            debts = core.debts,
-            payments = core.payments,
-            windfalls = core.windfalls,
-            prefs = core.prefs,
-            tier = tier,
-            comparison = comparison,
-            milestones = MilestoneEngine.computeMilestones(core.debts, core.payments),
-            totalOriginalCents = totalOriginal,
-            totalCurrentCents = totalCurrent,
-            totalMinimumCents = totalMin,
-            thawedFraction = thawedFraction,
-            effectiveStrategy = effectiveStrategy,
-            effectiveExtraMonthlyCents = effectiveExtra,
-            effectiveBiweeklyBoost = effectiveBiweekly,
-        )
-    }
-
-    private fun buildUiState(
-        portfolio: ComputedPortfolio,
-        platform: PlatformBundle,
-        transient: LocalTransientState,
-    ): DebtThawUiState {
-        val isPro = platform.tier == AppTier.PRO
-        return DebtThawUiState(
-            debts = portfolio.debts,
-            payments = portfolio.payments,
-            windfalls = portfolio.windfalls,
-            preferences = portfolio.prefs,
-            tier = platform.tier,
-            entitlementSource = platform.source,
-            selectedBillingPlan = platform.selectedPlan,
-            isBillingLive = container.entitlementRepository.isBillingLive,
-            accountState = platform.account,
-            authCapabilities = container.accountAuthRepository.capabilities,
-            cloudSyncStatus = platform.syncStatus,
-            isAuthBusy = transient.isAuthBusy,
-            authErrorMessage = transient.authErrorMessage,
-            authSuccessTick = transient.authSuccessTick,
-            passwordResetMessage = transient.passwordResetMessage,
-            reauthPrompt = transient.reauthPrompt,
-            comparison = portfolio.comparison,
-            milestones = portfolio.milestones,
-            totalOriginalCents = portfolio.totalOriginalCents,
-            totalCurrentCents = portfolio.totalCurrentCents,
-            totalMinimumCents = portfolio.totalMinimumCents,
-            thawedFraction = portfolio.thawedFraction,
-            effectiveStrategy = portfolio.effectiveStrategy,
-            effectiveExtraMonthlyCents = portfolio.effectiveExtraMonthlyCents,
-            effectiveBiweeklyBoost = portfolio.effectiveBiweeklyBoost,
-            advisorPlan = if (isPro) transient.advisorPlan else null,
-            isAdvisorLoading = transient.isAdvisorLoading,
-            advisorEngineDescription = container.aiAdvisorRepository.engineDescription,
-            refinanceInput = transient.refinanceInput,
-            refinanceAnalysis = RefinanceAnalyzer.analyze(transient.refinanceInput),
-            lastEncryptedBackup = transient.lastEncryptedBackup,
-            statusMessage = transient.statusMessage,
-        )
-    }
 
     fun onAction(action: DebtThawAction) {
         val handled =
@@ -577,12 +473,8 @@ class DebtThawViewModel(
 
     private fun launchSafe(fallbackError: String? = null, block: suspend () -> Unit) {
         viewModelScope.launch {
-            try {
-                block()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                effects.postStatus(fallbackError ?: e.message ?: resString(R.string.msg_action_failed))
+            runSafeResult { block() }.onFailure { err ->
+                effects.postStatus(fallbackError ?: err.message ?: resString(R.string.msg_action_failed))
             }
         }
     }
@@ -593,14 +485,11 @@ class DebtThawViewModel(
         block: suspend () -> Unit,
     ) {
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                block()
-                if (successMsg != null) effects.postStatus(successMsg)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                effects.postStatus(e.message ?: fallbackError ?: resString(R.string.msg_action_failed))
-            }
+            runSafeResult { block() }
+                .onSuccess { if (successMsg != null) effects.postStatus(successMsg) }
+                .onFailure { err ->
+                    effects.postStatus(err.message ?: fallbackError ?: resString(R.string.msg_action_failed))
+                }
         }
     }
 
@@ -613,4 +502,103 @@ class DebtThawViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
             DebtThawViewModel(container, SavedStateHandle()) as T
     }
+}
+
+private fun computePortfolio(core: CoreBundle, tier: AppTier): ComputedPortfolio {
+    val isPro = tier == AppTier.PRO
+    val effectiveStrategy =
+        if (!isPro && core.prefs.selectedStrategy == PayoffStrategy.CUSTOM) {
+            PayoffStrategy.AVALANCHE
+        } else {
+            core.prefs.selectedStrategy
+        }
+    val effectiveExtra = if (isPro) core.prefs.extraMonthlyCents else 0L
+    val effectiveBiweekly = isPro && core.prefs.biweeklyBoostEnabled
+    val effectiveWindfalls = if (isPro) core.windfalls else emptyList()
+
+    val comparison =
+        AmortizationEngine.compareStrategies(
+            debts = core.debts,
+            config =
+            SimulationConfig(
+                strategy = effectiveStrategy,
+                extraMonthlyCents = effectiveExtra,
+                windfalls = effectiveWindfalls,
+                biweeklyBoostEnabled = effectiveBiweekly,
+            ),
+        )
+    val thawedFraction = MilestoneEngine.computeThawedFraction(core.debts)
+    val totalCurrent =
+        core.debts.fold(0L) { sum, item ->
+            safeAdd(sum, item.currentBalanceCents.coerceAtLeast(0L))
+        }
+    val totalOriginal =
+        core.debts.fold(0L) { sum, item ->
+            val clampedOriginal = item.originalBalanceCents.coerceAtLeast(item.currentBalanceCents)
+            safeAdd(sum, clampedOriginal.coerceAtLeast(0L))
+        }
+    val totalMin =
+        core.debts
+            .filter { !it.isPaidOff }
+            .fold(0L) { sum, item -> safeAdd(sum, item.minimumPaymentCents.coerceAtLeast(0L)) }
+
+    return ComputedPortfolio(
+        debts = core.debts,
+        payments = core.payments,
+        windfalls = core.windfalls,
+        prefs = core.prefs,
+        tier = tier,
+        comparison = comparison,
+        milestones = MilestoneEngine.computeMilestones(core.debts, core.payments),
+        totalOriginalCents = totalOriginal,
+        totalCurrentCents = totalCurrent,
+        totalMinimumCents = totalMin,
+        thawedFraction = thawedFraction,
+        effectiveStrategy = effectiveStrategy,
+        effectiveExtraMonthlyCents = effectiveExtra,
+        effectiveBiweeklyBoost = effectiveBiweekly,
+    )
+}
+
+private fun buildUiState(
+    container: AppContainer,
+    portfolio: ComputedPortfolio,
+    platform: PlatformBundle,
+    transient: LocalTransientState,
+): DebtThawUiState {
+    val isPro = platform.tier == AppTier.PRO
+    return DebtThawUiState(
+        debts = portfolio.debts,
+        payments = portfolio.payments,
+        windfalls = portfolio.windfalls,
+        preferences = portfolio.prefs,
+        tier = platform.tier,
+        entitlementSource = platform.source,
+        selectedBillingPlan = platform.selectedPlan,
+        isBillingLive = container.entitlementRepository.isBillingLive,
+        accountState = platform.account,
+        authCapabilities = container.accountAuthRepository.capabilities,
+        cloudSyncStatus = platform.syncStatus,
+        isAuthBusy = transient.isAuthBusy,
+        authErrorMessage = transient.authErrorMessage,
+        authSuccessTick = transient.authSuccessTick,
+        passwordResetMessage = transient.passwordResetMessage,
+        reauthPrompt = transient.reauthPrompt,
+        comparison = portfolio.comparison,
+        milestones = portfolio.milestones,
+        totalOriginalCents = portfolio.totalOriginalCents,
+        totalCurrentCents = portfolio.totalCurrentCents,
+        totalMinimumCents = portfolio.totalMinimumCents,
+        thawedFraction = portfolio.thawedFraction,
+        effectiveStrategy = portfolio.effectiveStrategy,
+        effectiveExtraMonthlyCents = portfolio.effectiveExtraMonthlyCents,
+        effectiveBiweeklyBoost = portfolio.effectiveBiweeklyBoost,
+        advisorPlan = if (isPro) transient.advisorPlan else null,
+        isAdvisorLoading = transient.isAdvisorLoading,
+        advisorEngineDescription = container.aiAdvisorRepository.engineDescription,
+        refinanceInput = transient.refinanceInput,
+        refinanceAnalysis = RefinanceAnalyzer.analyze(transient.refinanceInput),
+        lastEncryptedBackup = transient.lastEncryptedBackup,
+        statusMessage = transient.statusMessage,
+    )
 }

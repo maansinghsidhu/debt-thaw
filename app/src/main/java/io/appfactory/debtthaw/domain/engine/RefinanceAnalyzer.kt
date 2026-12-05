@@ -24,16 +24,16 @@ object RefinanceAnalyzer {
 
         val currentMonthly = calculateMonthlyPaymentCents(balance, currentApr, currentMonths)
         val newMonthly = calculateMonthlyPaymentCents(balance, newApr, newMonths)
-        val monthlySavings = AmortizationEngine.safeSubtract(currentMonthly, newMonthly)
+        val monthlySavings = safeSubtract(currentMonthly, newMonthly)
 
         val currentTotalPaid = currentMonthly * currentMonths.toLong()
         val newTotalPaid = newMonthly * newMonths.toLong()
-        val currentInterest = AmortizationEngine.safeSubtract(currentTotalPaid, balance).coerceAtLeast(0L)
-        val newInterest = AmortizationEngine.safeSubtract(newTotalPaid, balance).coerceAtLeast(0L)
+        val currentInterest = safeSubtract(currentTotalPaid, balance).coerceAtLeast(0L)
+        val newInterest = safeSubtract(newTotalPaid, balance).coerceAtLeast(0L)
 
         val lifetimeNetSavings =
-            AmortizationEngine.safeSubtract(
-                AmortizationEngine.safeSubtract(currentInterest, newInterest),
+            safeSubtract(
+                safeSubtract(currentInterest, newInterest),
                 closingCosts,
             )
         val breakevenMonths =
