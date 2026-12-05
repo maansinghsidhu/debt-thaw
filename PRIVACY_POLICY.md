@@ -14,7 +14,9 @@ DebtThaw contains **no advertising SDKs**, **no behavioral analytics**, and **no
 The open-source `foss` build (distributed on F-Droid, IzzyOnDroid, and GitHub Releases) declares **zero `INTERNET` permission**. Your debt ledger, simulation settings, and AES-256-GCM encrypted vault backups stay strictly on your device.
 
 ## 4. Optional Cloud Sync (`play` Flavor)
-Account sign-in is strictly optional. If you choose to sign in with Google or Email in the Google Play build, your account is isolated to DebtThaw's dedicated authentication tenant (`debt-thaw-68ldq`) and your ledger backups are stored only under your user ID in DebtThaw's isolated Firestore database (`debt-thaw`). You can log out with one tap or permanently delete your cloud account and synced data anytime from **Settings**.
+Account sign-in is strictly optional. If you choose to sign in with Google or Email in the Google Play build, your account is isolated to DebtThaw's dedicated authentication tenant (`debt-thaw-68ldq`) and your ledger backups (encrypted in transit and at rest) are stored only under your user ID in DebtThaw's isolated Firestore database (`debt-thaw`). You can log out with one tap or permanently delete your cloud account and synced data anytime from **Settings** or via the [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw).
+
+For full legal disclosures, see the [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw).
 
 ## 5. Local Storage Control & Data Portability
 You retain full ownership of your data at all times:

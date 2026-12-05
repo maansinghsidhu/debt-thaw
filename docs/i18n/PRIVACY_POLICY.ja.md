@@ -14,7 +14,9 @@ DebtThaw には **広告 SDK**、**行動分析**、**サードパーティ製�
 オープンソース版 `foss` ビルド（F-Droid、IzzyOnDroid、GitHub Releases で配布）は **`INTERNET` 権限を一切宣言しません**。債務台帳、シミュレーション設定、AES-256-GCM 暗号化バックアップは厳密に端末内のみに保存されます。
 
 ## 4. 任意のクラウド同期（`play` フレーバー）
-アカウントログインは完全に任意です。Google Play 版で Google またはメールでサインインした場合、アカウントは専用認証テナント (`debt-thaw-68ldq`) に隔離され、バックアップは専用 Firestore データベース (`debt-thaw`) のユーザー ID 配下にのみ保存されます。**設定** からワンタップでログアウトしたり、クラウドアカウントと同期データを完全に削除したりできます。
+アカウントログインは完全に任意です。Google Play 版で Google またはメールでサインインした場合、アカウントは専用認証テナント (`debt-thaw-68ldq`) に隔離され、バックアップ（通信時および保存時に暗号化）は専用 Firestore データベース (`debt-thaw`) のユーザー ID 配下にのみ保存されます。**設定** からワンタップでログアウトしたり、[Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw) またはアプリ内の設定からクラウドアカウントと同期データを完全に削除したりできます。
+
+詳細な法的開示については [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw) をご覧ください。
 
 ## 5. ローカルストレージ管理とデータポータビリティ
 データは常にユーザーご自身の管理下にあります：

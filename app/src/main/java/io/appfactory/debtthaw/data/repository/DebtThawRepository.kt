@@ -3,6 +3,7 @@ package io.appfactory.debtthaw.data.repository
 import androidx.room.withTransaction
 import io.appfactory.debtthaw.data.local.DebtThawDatabase
 import io.appfactory.debtthaw.data.local.PaymentEntity
+import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.engine.ExportFormatter
 import io.appfactory.debtthaw.domain.engine.VaultCryptoEngine
 import io.appfactory.debtthaw.domain.model.DebtCategory
@@ -36,20 +37,22 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
         note: String = "",
         paidAtEpochDay: Long = LocalDate.now().toEpochDay(),
     ) {
-        val safeAmount = amountCents.coerceAtLeast(0L)
+        val safeAmount = amountCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
         if (safeAmount == 0L) return
-        val existing = debtDao.getById(debtId) ?: return
-        paymentDao.insert(
-            PaymentEntity(
-                debtId = debtId,
-                amountCents = safeAmount,
-                isExtraPayment = isExtraPayment,
-                paidAtEpochDay = paidAtEpochDay,
-                note = note.trim(),
-            ),
-        )
-        val updatedBalance = (existing.currentBalanceCents - safeAmount).coerceAtLeast(0L)
-        debtDao.update(existing.copy(currentBalanceCents = updatedBalance))
+        database.withTransaction {
+            val existing = debtDao.getById(debtId) ?: return@withTransaction
+            paymentDao.insert(
+                PaymentEntity(
+                    debtId = debtId,
+                    amountCents = safeAmount,
+                    isExtraPayment = isExtraPayment,
+                    paidAtEpochDay = paidAtEpochDay,
+                    note = note.trim(),
+                ),
+            )
+            val updatedBalance = (existing.currentBalanceCents - safeAmount).coerceAtLeast(0L)
+            debtDao.update(existing.copy(currentBalanceCents = updatedBalance))
+        }
     }
 
     suspend fun upsertWindfall(windfall: WindfallEvent): Long = windfallDao.upsert(windfall.toEntity())
@@ -59,14 +62,16 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
     }
 
     suspend fun moveDebtOrder(debtId: Long, moveUp: Boolean) {
-        val current = debtDao.getAll().toMutableList()
-        val index = current.indexOfFirst { it.id == debtId }
-        if (index == -1) return
-        val targetIndex = if (moveUp) index - 1 else index + 1
-        if (targetIndex !in current.indices) return
-        val moved = current.removeAt(index)
-        current.add(targetIndex, moved)
-        debtDao.upsertAll(current.mapIndexed { idx, entity -> entity.copy(customOrder = idx) })
+        database.withTransaction {
+            val current = debtDao.getAll().toMutableList()
+            val index = current.indexOfFirst { it.id == debtId }
+            if (index == -1) return@withTransaction
+            val targetIndex = if (moveUp) index - 1 else index + 1
+            if (targetIndex !in current.indices) return@withTransaction
+            val moved = current.removeAt(index)
+            current.add(targetIndex, moved)
+            debtDao.upsertAll(current.mapIndexed { idx, entity -> entity.copy(customOrder = idx) })
+        }
     }
 
     suspend fun loadSamplePortfolio() {
@@ -123,13 +128,50 @@ class DebtThawRepository(private val database: DebtThawDatabase) {
     )
 
     suspend fun restoreBackupPayload(payload: DebtThawBackupPayload): Int {
+        require(payload.schemaVersion == 1) {
+            "Unsupported backup schema version: ${payload.schemaVersion}"
+        }
         database.withTransaction {
             paymentDao.deleteAll()
             windfallDao.deleteAll()
             debtDao.deleteAll()
-            debtDao.upsertAll(payload.debts.map { it.toEntity() })
-            paymentDao.insertAll(payload.payments.map { it.toEntity() })
-            windfallDao.upsertAll(payload.windfalls.map { it.toEntity() })
+            val idMap = mutableMapOf<Long, Long>()
+            val validDebtIds = mutableSetOf<Long>()
+            for (debt in payload.debts) {
+                val originalId = debt.id
+                val entity = debt.toEntity()
+                val insertedId = debtDao.upsert(entity)
+                val resolvedId = if (insertedId > 0L) insertedId else entity.id
+                if (resolvedId > 0L) {
+                    validDebtIds.add(resolvedId)
+                    if (originalId > 0L) {
+                        idMap[originalId] = resolvedId
+                    }
+                }
+            }
+            val validPayments =
+                payload.payments.mapNotNull { payment ->
+                    val mappedDebtId = idMap[payment.debtId] ?: payment.debtId.takeIf { it in validDebtIds }
+                    if (mappedDebtId == null || mappedDebtId !in validDebtIds) {
+                        null
+                    } else {
+                        payment.copy(id = payment.id.coerceAtLeast(0L), debtId = mappedDebtId).toEntity()
+                    }
+                }
+            if (validPayments.isNotEmpty()) {
+                paymentDao.insertAll(validPayments)
+            }
+            val sanitizedWindfalls =
+                payload.windfalls.map { wf ->
+                    val mappedTarget =
+                        wf.targetDebtId?.let { target ->
+                            idMap[target] ?: target.takeIf { it in validDebtIds }
+                        }
+                    wf.copy(id = wf.id.coerceAtLeast(0L), targetDebtId = mappedTarget).toEntity()
+                }
+            if (sanitizedWindfalls.isNotEmpty()) {
+                windfallDao.upsertAll(sanitizedWindfalls)
+            }
         }
         return payload.debts.size
     }

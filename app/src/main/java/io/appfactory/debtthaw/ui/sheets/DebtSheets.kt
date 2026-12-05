@@ -377,11 +377,11 @@ fun AddWindfallSheet(onDismiss: () -> Unit, onSave: (WindfallEvent) -> Unit) {
             onDismiss = onDismiss,
             onSaveClick = {
                 val cents = CurrencyFormat.parseDollarsToCents(amountText) ?: 0L
-                val month = monthText.trim().toIntOrNull()?.coerceIn(1, 360) ?: 0
+                val month = monthText.trim().toIntOrNull()
                 when {
                     label.isBlank() -> errorText = context.getString(R.string.err_windfall_label)
                     cents <= 0L -> errorText = context.getString(R.string.err_windfall_amount)
-                    month <= 0 -> errorText = context.getString(R.string.err_windfall_month)
+                    month == null || month !in 1..360 -> errorText = context.getString(R.string.err_windfall_month)
                     else -> {
                         val wf = WindfallEvent(label = label.trim(), amountCents = cents, monthOffset = month)
                         onSave(wf)

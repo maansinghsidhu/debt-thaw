@@ -2,9 +2,11 @@ package io.appfactory.debtthaw
 
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.engine.CurrencyFormat
+import io.appfactory.debtthaw.domain.engine.RefinanceAnalyzer
 import io.appfactory.debtthaw.domain.model.DebtCategory
 import io.appfactory.debtthaw.domain.model.DebtItem
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
+import io.appfactory.debtthaw.domain.model.RefinanceInput
 import io.appfactory.debtthaw.domain.model.SimulationConfig
 import io.appfactory.debtthaw.domain.model.WindfallEvent
 import org.junit.Assert.assertEquals
@@ -231,6 +233,84 @@ class AmortizationEngineTest {
         assertNull(CurrencyFormat.parseAprToBasisPoints("-1.5"))
         assertNull(CurrencyFormat.parseAprToBasisPoints("105"))
         assertNull(CurrencyFormat.parseAprToBasisPoints("abc"))
+    }
+
+    @Test
+    fun amortizationAndRefinanceAndCurrencyFormat_handleExtremeOverflowInputsSafely() {
+        val extremeInterest =
+            AmortizationEngine.computeMonthlyInterestCents(
+                balanceCents = Long.MAX_VALUE,
+                aprBasisPoints = Int.MAX_VALUE,
+            )
+        assertTrue(extremeInterest in 0L..AmortizationEngine.MAX_BALANCE_CENTS)
+
+        val extremeDebts =
+            listOf(
+                sampleDebt(
+                    id = 1L,
+                    name = "Extreme Loan A",
+                    category = DebtCategory.MORTGAGE,
+                    balanceCents = Long.MAX_VALUE,
+                    aprBasisPoints = Int.MAX_VALUE,
+                    minPaymentCents = Long.MAX_VALUE,
+                ),
+                sampleDebt(
+                    id = 2L,
+                    name = "Extreme Loan B",
+                    category = DebtCategory.CREDIT_CARD,
+                    balanceCents = Long.MAX_VALUE,
+                    aprBasisPoints = 50_000,
+                    minPaymentCents = Long.MAX_VALUE,
+                ),
+            )
+        val comparison =
+            AmortizationEngine.compareStrategies(
+                debts = extremeDebts,
+                config =
+                SimulationConfig(
+                    strategy = PayoffStrategy.AVALANCHE,
+                    extraMonthlyCents = Long.MAX_VALUE,
+                    windfalls =
+                    listOf(
+                        WindfallEvent(
+                            id = 1L,
+                            label = "Max Windfall",
+                            amountCents = Long.MAX_VALUE,
+                            monthOffset = 1,
+                            targetDebtId = 1L,
+                        ),
+                    ),
+                    biweeklyBoostEnabled = true,
+                    startYearMonth = fixedStart,
+                ),
+            )
+        assertTrue(comparison.activeSchedule.totalPaidCents >= 0L)
+        assertTrue(comparison.activeSchedule.totalInterestCents >= 0L)
+
+        val refinance =
+            RefinanceAnalyzer.analyze(
+                RefinanceInput(
+                    currentBalanceCents = Long.MAX_VALUE,
+                    currentAprBasisPoints = Int.MAX_VALUE,
+                    remainingMonths = Int.MAX_VALUE,
+                    newAprBasisPoints = Int.MAX_VALUE,
+                    newTermMonths = Int.MAX_VALUE,
+                    closingCostsCents = Long.MAX_VALUE,
+                ),
+            )
+        assertTrue(refinance.currentMonthlyPaymentCents >= 0L)
+        assertTrue(refinance.newMonthlyPaymentCents >= 0L)
+
+        val minFormatted = CurrencyFormat.formatCents(Long.MIN_VALUE)
+        assertTrue(minFormatted.startsWith("-$"))
+        assertFalse(minFormatted.startsWith("--"))
+
+        val compactMin = CurrencyFormat.formatCompactCents(Long.MIN_VALUE)
+        assertTrue(compactMin.startsWith("-$"))
+        assertTrue(compactMin.endsWith("M"))
+
+        val maxFormatted = CurrencyFormat.formatCents(Long.MAX_VALUE)
+        assertTrue(maxFormatted.startsWith("$"))
     }
 
     @Suppress("LongParameterList")

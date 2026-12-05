@@ -24,11 +24,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
-        buildConfigField(
-            "String",
-            "GOOGLE_WEB_CLIENT_ID",
-            "\"${project.findProperty("GOOGLE_WEB_CLIENT_ID") ?: ""}\"",
-        )
     }
 
     // Reproducible F-Droid builds: omit encrypted Google dependency block
@@ -53,6 +48,11 @@ android {
                 "String",
                 "FIRESTORE_DATABASE_ID",
                 "\"${project.findProperty("FIRESTORE_DATABASE_ID") ?: "debt-thaw"}\"",
+            )
+            buildConfigField(
+                "String",
+                "GOOGLE_WEB_CLIENT_ID",
+                "\"${project.findProperty("GOOGLE_WEB_CLIENT_ID") ?: ""}\"",
             )
         }
     }

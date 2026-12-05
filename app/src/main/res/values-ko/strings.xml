@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">비밀번호를 재설정하려면 먼저 위에 이메일을 입력하세요.</string>
     <string name="action_continue_without_account">계정 없이 계속 (오프라인 모드)</string>
     <string name="cd_glacier_sync_hero">DebtThaw 클라우드 동기화</string>
-    <string name="auth_hero_title">선택적 암호화 클라우드 동기화</string>
+    <string name="auth_hero_title">선택적 클라우드 동기화</string>
     <string name="auth_hero_body" formatted="false">기기 간 부채 장부를 백업하세요. DebtThaw는 은행 로그인 없이 항상 100% 오프라인으로 작동합니다.</string>
     <string name="action_continue_with_google">Google로 계속</string>
     <string name="auth_divider_or_email">또는 이메일로</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% 오프라인 로컬 저장소</string>
     <string name="settings_foss_offline_body">이 오픈소스 에디션은 네트워크 권한 없이 완전히 오프라인으로 실행됩니다. 기기 간 이동은 아래 암호화 백업 금고를 이용하세요.</string>
     <string name="settings_account_cloud_title">계정 및 클라우드 동기화</string>
-    <string name="settings_account_cloud_body" formatted="false">선택적 암호화 클라우드 백업으로 기기 간 부채와 플랜을 동기화합니다. 장부는 항상 100% 오프라인으로 작동합니다.</string>
+    <string name="settings_account_cloud_body" formatted="false">선택적 클라우드 백업(전송 중 및 저장 시 암호화)으로 기기 간 부채와 플랜을 동기화합니다. 장부는 항상 100% 오프라인으로 작동합니다.</string>
     <string name="action_sign_in_create">로그인 / 계정 만들기</string>
     <string name="action_sync_now">지금 동기화</string>
     <string name="action_log_out">로그아웃</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. 광고 제로 &amp; 추적 제로</string>
     <string name="privacy_b2">DebtThaw에는 광고 SDK, 행동 분석 및 원격 측정이 없습니다. FOSS 빌드에는 네트워크 권한이 없습니다.</string>
     <string name="privacy_h3">3. 선택적 클라우드 동기화 (Google Play 전용)</string>
-    <string name="privacy_b3">Google Play 버전에서 Google 또는 이메일로 로그인하면 계정이 전용 인증 테넌트에 격리되며 암호화된 스냅샷은 Firestore의 사용자 ID 아래에만 저장됩니다.</string>
+    <string name="privacy_b3">Google Play 버전에서 Google 또는 이메일로 로그인하면 계정이 전용 인증 테넌트에 격리되며 장부 스냅샷(전송 중 및 저장 시 암호화)은 Firestore의 사용자 ID 아래에만 저장됩니다.</string>
+    <string name="action_open_privacy_policy_web">온라인 개인정보 처리방침 열기</string>
+    <string name="action_account_deletion_portal">계정 삭제 포털</string>
     <string name="privacy_h4">4. 계정 및 데이터 삭제</string>
     <string name="privacy_b4">언제든지 로그아웃(로컬 데이터 유지)하거나 설정 -&gt; 계정 -&gt; 계정 삭제에서 클라우드 계정과 데이터를 영구 삭제할 수 있습니다.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">지금은 로그인할 수 없습니다.</string>
     <string name="msg_reset_sent">%1$s 계정이 존재하면 재설정 링크가 전송되었습니다.</string>
     <string name="msg_reset_failed">비밀번호 재설정 이메일을 보낼 수 없습니다.</string>
-    <string name="msg_sign_in_to_sync">암호화된 장부를 클라우드에 동기화하려면 로그인하세요.</string>
+    <string name="msg_sign_in_to_sync">장부를 클라우드에 동기화하려면 로그인하세요.</string>
     <string name="msg_synced_to_cloud">부채 %1$d개 클라우드에 동기화됨</string>
     <string name="msg_cloud_sync_failed">클라우드 동기화 실패</string>
     <string name="msg_no_cloud_backup">이 계정의 클라우드 백업이 아직 없습니다.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">암호화 금고 저장</string>
     <string name="msg_exported_pdf">인쇄용 PDF 내보내기 완료</string>
     <string name="msg_exported_csv">CSV 스케줄 내보내기 완료</string>
+    <string name="msg_action_failed">작업을 완료할 수 없습니다</string>
 </resources>

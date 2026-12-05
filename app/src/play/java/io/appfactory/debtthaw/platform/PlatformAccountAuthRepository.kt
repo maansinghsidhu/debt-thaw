@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /**
  * Play-flavor Google OAuth (Credential Manager) + Email/Password Firebase Auth repository
@@ -156,7 +157,13 @@ class PlatformAccountAuthRepository internal constructor(
     }
 
     override suspend fun signOut() {
-        gateway.signOut()
+        try {
+            gateway.signOut()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Best-effort remote sign-out; always clear local session
+        }
         previewStore.clear()
         _accountState.value = AccountState.SignedOut
     }
@@ -226,6 +233,8 @@ private suspend fun restoreSavedAccount(
     }
 } catch (e: CancellationException) {
     throw e
+} catch (_: IOException) {
+    null
 } catch (_: IllegalStateException) {
     null
 } catch (_: SecurityException) {

@@ -2,7 +2,9 @@ package io.appfactory.debtthaw.platform
 
 import android.app.Activity
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.Serializable
 
+@Serializable
 enum class AuthProviderKind {
     GOOGLE,
     EMAIL,

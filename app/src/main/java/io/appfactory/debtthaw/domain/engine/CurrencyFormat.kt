@@ -12,7 +12,7 @@ object CurrencyFormat {
 
     fun formatCents(cents: Long, includeCents: Boolean = true): String {
         val sign = if (cents < 0L) "-" else ""
-        val absDollars = BigDecimal(kotlin.math.abs(cents)).divide(BigDecimal(100), 2, RoundingMode.HALF_EVEN)
+        val absDollars = BigDecimal.valueOf(cents).abs().divide(BigDecimal(100), 2, RoundingMode.HALF_EVEN)
         val formatter =
             NumberFormat.getCurrencyInstance(Locale.US).apply {
                 maximumFractionDigits = if (includeCents) 2 else 0
@@ -22,11 +22,17 @@ object CurrencyFormat {
     }
 
     fun formatCompactCents(cents: Long): String {
-        val abs = kotlin.math.abs(cents)
         val sign = if (cents < 0L) "-" else ""
+        val absBd = BigDecimal.valueOf(cents).abs()
         return when {
-            abs >= 100_000_000L -> "$sign$${"%.1f".format(Locale.US, abs / 100_000_000.0)}M"
-            abs >= 100_000L -> "$sign$${"%.1f".format(Locale.US, abs / 100_000.0)}k"
+            absBd >= BigDecimal(100_000_000L) -> {
+                val millions = absBd.divide(BigDecimal(100_000_000L), 1, RoundingMode.HALF_EVEN)
+                "$sign\$${millions}M"
+            }
+            absBd >= BigDecimal(100_000L) -> {
+                val thousands = absBd.divide(BigDecimal(100_000L), 1, RoundingMode.HALF_EVEN)
+                "$sign\$${thousands}k"
+            }
             else -> formatCents(cents, includeCents = false)
         }
     }

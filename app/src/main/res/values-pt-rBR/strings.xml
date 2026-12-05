@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Informe seu e-mail acima primeiro para redefinir a senha.</string>
     <string name="action_continue_without_account">Continuar sem conta (Modo offline)</string>
     <string name="cd_glacier_sync_hero">Sincronização na nuvem DebtThaw</string>
-    <string name="auth_hero_title">Sincronização criptografada opcional</string>
+    <string name="auth_hero_title">Sincronização na nuvem opcional</string>
     <string name="auth_hero_body" formatted="false">Faça backup do seu plano entre dispositivos. O DebtThaw sempre funciona 100% offline sem senhas bancárias.</string>
     <string name="action_continue_with_google">Continuar com Google</string>
     <string name="auth_divider_or_email">OU COM E-MAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">Armazenamento local 100% offline</string>
     <string name="settings_foss_offline_body">Esta edição de código aberto roda totalmente offline sem permissões de rede. Use o cofre local criptografado abaixo para transferir dados.</string>
     <string name="settings_account_cloud_title">Conta e sincronização na nuvem</string>
-    <string name="settings_account_cloud_body" formatted="false">Backup criptografado opcional mantém suas dívidas sincronizadas entre aparelhos. Seu registro sempre funciona 100% offline.</string>
+    <string name="settings_account_cloud_body" formatted="false">O backup na nuvem opcional (criptografado em trânsito e em repouso) mantém suas dívidas sincronizadas entre aparelhos. Seu registro sempre funciona 100% offline.</string>
     <string name="action_sign_in_create">Entrar / Criar conta</string>
     <string name="action_sync_now">Sincronizar</string>
     <string name="action_log_out">Sair</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Zero anúncios e zero rastreadores</string>
     <string name="privacy_b2">O DebtThaw não possui SDKs de anúncios, análises comportamentais nem telemetria. A compilação FOSS não tem permissões de rede.</string>
     <string name="privacy_h3">3. Sincronização opcional (somente Google Play)</string>
-    <string name="privacy_b3">Se escolher entrar com Google ou E-mail na edição Google Play, sua conta fica isolada no ambiente do DebtThaw e os snapshots criptografados ficam sob seu ID no Firestore.</string>
+    <string name="privacy_b3">Se escolher entrar com Google ou E-mail na edição Google Play, sua conta fica isolada no ambiente do DebtThaw e os snapshots (criptografados em trânsito e em repouso) ficam sob seu ID no Firestore.</string>
+    <string name="action_open_privacy_policy_web">Abrir política de privacidade online</string>
+    <string name="action_account_deletion_portal">Portal de exclusão de conta</string>
     <string name="privacy_h4">4. Exclusão de conta e dados</string>
     <string name="privacy_b4">Você pode sair a qualquer momento (mantendo dados locais) ou excluir sua conta e dados na nuvem em Ajustes -&gt; Conta -&gt; Excluir conta.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Não foi possível entrar agora.</string>
     <string name="msg_reset_sent">Se existir conta para %1$s, um link de redefinição foi enviado.</string>
     <string name="msg_reset_failed">Não foi possível enviar o e-mail de redefinição.</string>
-    <string name="msg_sign_in_to_sync">Entre para sincronizar seu registro criptografado na nuvem.</string>
+    <string name="msg_sign_in_to_sync">Entre para sincronizar seu registro na nuvem.</string>
     <string name="msg_synced_to_cloud">%1$d dívida(s) sincronizada(s) na nuvem</string>
     <string name="msg_cloud_sync_failed">Falha na sincronização na nuvem</string>
     <string name="msg_no_cloud_backup">Nenhum backup na nuvem encontrado ainda.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Salvar cofre criptografado</string>
     <string name="msg_exported_pdf">PDF para impressão exportado</string>
     <string name="msg_exported_csv">Tabela CSV exportada</string>
+    <string name="msg_action_failed">Não foi possível concluir a ação</string>
 </resources>

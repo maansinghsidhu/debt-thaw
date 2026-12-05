@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">पासवर्ड रीसेट करने के लिए पहले ऊपर अपना ईमेल पता दर्ज करें।</string>
     <string name="action_continue_without_account">बिना खाते के जारी रखें (ऑफ़लाइन)</string>
     <string name="cd_glacier_sync_hero">DebtThaw क्लाउड सिंक</string>
-    <string name="auth_hero_title">वैकल्पिक एन्क्रिप्टेड क्लाउड सिंक</string>
+    <string name="auth_hero_title">वैकल्पिक क्लाउड सिंक</string>
     <string name="auth_hero_body" formatted="false">डिवाइसों के बीच अपना ऋण खाता बैकअप करें। DebtThaw बिना बैंक लॉगिन के हमेशा 100% ऑफ़लाइन काम करता है।</string>
     <string name="action_continue_with_google">Google से जारी रखें</string>
     <string name="auth_divider_or_email">या ईमेल से</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% ऑफ़लाइन स्थानीय संग्रहण</string>
     <string name="settings_foss_offline_body">यह ओपन-सोर्स संस्करण बिना नेटवर्क अनुमतियों के पूरी तरह ऑफ़लाइन चलता है। डिवाइस बदलने के लिए नीचे एन्क्रिप्टेड वॉल्ट का उपयोग करें।</string>
     <string name="settings_account_cloud_title">खाता और क्लाउड सिंक</string>
-    <string name="settings_account_cloud_body" formatted="false">वैकल्पिक एन्क्रिप्टेड क्लाउड बैकअप आपके ऋणों को डिवाइसों के बीच सिंक रखता है। आपका खाता हमेशा 100% ऑफ़लाइन काम करता है।</string>
+    <string name="settings_account_cloud_body" formatted="false">वैकल्पिक क्लाउड बैकअप (ट्रांज़िट और स्टोरेज में एन्क्रिप्टेड) आपके ऋणों को डिवाइसों के बीच सिंक रखता है। आपका खाता हमेशा 100% ऑफ़लाइन काम करता है।</string>
     <string name="action_sign_in_create">साइन इन / खाता बनाएं</string>
     <string name="action_sync_now">अभी सिंक करें</string>
     <string name="action_log_out">लॉग आउट</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. शून्य विज्ञापन और शून्य ट्रैकर</string>
     <string name="privacy_b2">DebtThaw में कोई विज्ञापन SDK, व्यवहार विश्लेषण या टेलीमेट्री नहीं है। FOSS बिल्ड में कोई नेटवर्क अनुमति नहीं है।</string>
     <string name="privacy_h3">3. वैकल्पिक क्लाउड सिंक (केवल Google Play)</string>
-    <string name="privacy_b3">यदि आप Google Play संस्करण में Google या ईमेल से साइन इन करते हैं, तो आपका खाता DebtThaw के समर्पित टेनेंट में पृथक रहता है और एन्क्रिप्टेड स्नैपशॉट Firestore में केवल आपकी ID के अंतर्गत सहेजे जाते हैं।</string>
+    <string name="privacy_b3">यदि आप Google Play संस्करण में Google या ईमेल से साइन इन करते हैं, तो आपका खाता DebtThaw के समर्पित टेनेंट में पृथक रहता है और खाता स्नैपशॉट (ट्रांज़िट और स्टोरेज में एन्क्रिप्टेड) Firestore में केवल आपकी ID के अंतर्गत सहेजे जाते हैं।</string>
+    <string name="action_open_privacy_policy_web">ऑनलाइन गोपनीयता नीति खोलें</string>
+    <string name="action_account_deletion_portal">खाता हटाने का पोर्टल</string>
     <string name="privacy_h4">4. खाता और डेटा हटाना</string>
     <string name="privacy_b4">आप कभी भी लॉग आउट कर सकते हैं (स्थानीय डेटा सुरक्षित रखकर) या सेटिंग्स -&gt; खाता -&gt; खाता हटाएं से अपना क्लाउड खाता और डेटा स्थायी रूप से हटा सकते हैं।</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">अभी साइन इन नहीं हो सका।</string>
     <string name="msg_reset_sent">यदि %1$s का खाता है, तो रीसेट लिंक भेज दिया गया है।</string>
     <string name="msg_reset_failed">पासवर्ड रीसेट ईमेल नहीं भेजा जा सका।</string>
-    <string name="msg_sign_in_to_sync">एन्क्रिप्टेड खाता क्लाउड में सिंक करने के लिए साइन इन करें।</string>
+    <string name="msg_sign_in_to_sync">अपना खाता क्लाउड में सिंक करने के लिए साइन इन करें।</string>
     <string name="msg_synced_to_cloud">%1$d ऋण क्लाउड में सिंक हुए</string>
     <string name="msg_cloud_sync_failed">क्लाउड सिंक विफल</string>
     <string name="msg_no_cloud_backup">इस खाते का अभी कोई क्लाउड बैकअप नहीं मिला।</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">एन्क्रिप्टेड वॉल्ट सहेजें</string>
     <string name="msg_exported_pdf">प्रिंट करने योग्य PDF निर्यात हुआ</string>
     <string name="msg_exported_csv">CSV अनुसूची निर्यात हुई</string>
+    <string name="msg_action_failed">कार्रवाई पूरी नहीं हो सकी</string>
 </resources>

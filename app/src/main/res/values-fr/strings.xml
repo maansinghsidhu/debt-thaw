@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Saisissez votre e-mail ci-dessus pour réinitialiser votre mot de passe.</string>
     <string name="action_continue_without_account">Continuer sans compte (Hors ligne)</string>
     <string name="cd_glacier_sync_hero">Synchronisation cloud DebtThaw</string>
-    <string name="auth_hero_title">Sync cloud chiffrée optionnelle</string>
+    <string name="auth_hero_title">Sync cloud optionnelle</string>
     <string name="auth_hero_body" formatted="false">Sauvegardez votre registre entre appareils. DebtThaw fonctionne toujours 100% hors ligne sans identifiants bancaires.</string>
     <string name="action_continue_with_google">Continuer avec Google</string>
     <string name="auth_divider_or_email">OU PAR E-MAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">Stockage local 100% hors ligne</string>
     <string name="settings_foss_offline_body">Cette édition open source fonctionne totalement hors ligne sans permission réseau. Utilisez le coffre chiffré ci-dessous pour transférer vos données.</string>
     <string name="settings_account_cloud_title">Compte et sync cloud</string>
-    <string name="settings_account_cloud_body" formatted="false">La sauvegarde cloud chiffrée optionnelle synchronise vos dettes entre appareils. Votre registre reste 100% hors ligne.</string>
+    <string name="settings_account_cloud_body" formatted="false">La sauvegarde cloud optionnelle (chiffrée en transit et au repos) synchronise vos dettes entre appareils. Votre registre reste 100% hors ligne.</string>
     <string name="action_sign_in_create">Connexion / Créer un compte</string>
     <string name="action_sync_now">Synchroniser</string>
     <string name="action_log_out">Déconnexion</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Zéro publicité et zéro traceur</string>
     <string name="privacy_b2">DebtThaw ne contient aucun SDK publicitaire, aucune analyse comportementale et aucune télémétrie. La version FOSS n\'a aucune permission réseau.</string>
     <string name="privacy_h3">3. Sync cloud optionnelle (Google Play uniquement)</string>
-    <string name="privacy_b3">Si vous vous connectez avec Google ou E-mail dans l\'édition Google Play, votre compte est isolé sur DebtThaw et vos sauvegardes chiffrées sont stockées sous votre ID dans Firestore.</string>
+    <string name="privacy_b3">Si vous vous connectez avec Google ou E-mail dans l\'édition Google Play, votre compte est isolé sur DebtThaw et vos sauvegardes (chiffrées en transit et au repos) sont stockées sous votre ID dans Firestore.</string>
+    <string name="action_open_privacy_policy_web">Ouvrir la politique de confidentialité en ligne</string>
+    <string name="action_account_deletion_portal">Portail de suppression de compte</string>
     <string name="privacy_h4">4. Suppression du compte et des données</string>
     <string name="privacy_b4">Vous pouvez vous déconnecter à tout moment (en gardant les données locales) ou supprimer votre compte cloud dans Réglages -&gt; Compte -&gt; Supprimer le compte.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Connexion impossible pour le moment.</string>
     <string name="msg_reset_sent">Si un compte existe pour %1$s, un lien a été envoyé.</string>
     <string name="msg_reset_failed">Impossible d\'envoyer l\'e-mail de réinitialisation.</string>
-    <string name="msg_sign_in_to_sync">Connectez-vous pour synchroniser votre registre chiffré.</string>
+    <string name="msg_sign_in_to_sync">Connectez-vous pour synchroniser votre registre.</string>
     <string name="msg_synced_to_cloud">%1$d dette(s) synchronisée(s) dans le cloud</string>
     <string name="msg_cloud_sync_failed">Échec de la sync cloud</string>
     <string name="msg_no_cloud_backup">Aucune sauvegarde cloud trouvée pour ce compte.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Enregistrer le coffre chiffré</string>
     <string name="msg_exported_pdf">PDF imprimable exporté</string>
     <string name="msg_exported_csv">Tableau CSV exporté</string>
+    <string name="msg_action_failed">Impossible de terminer l\'action</string>
 </resources>

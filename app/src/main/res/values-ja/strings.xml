@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">パスワードをリセットするには上にメールアドレスを入力してください。</string>
     <string name="action_continue_without_account">アカウントなしで続行 (オフライン)</string>
     <string name="cd_glacier_sync_hero">DebtThaw クラウド同期</string>
-    <string name="auth_hero_title">任意の暗号化クラウド同期</string>
+    <string name="auth_hero_title">任意のクラウド同期</string>
     <string name="auth_hero_body" formatted="false">端末間で債務台帳をバックアップ。DebtThawは銀行ログイン不要で常に100%オフラインで動作します。</string>
     <string name="action_continue_with_google">Googleで続行</string>
     <string name="auth_divider_or_email">またはメールで</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% オフラインローカル保存</string>
     <string name="settings_foss_offline_body">このオープンソース版はネットワーク権限なしで完全にオフライン動作します。端末間の移行には下の暗号化バックアップをご利用ください。</string>
     <string name="settings_account_cloud_title">アカウントとクラウド同期</string>
-    <string name="settings_account_cloud_body" formatted="false">任意の暗号化クラウドバックアップで複数端末に同期できます。台帳自体は常に100%オフラインで動作します。</string>
+    <string name="settings_account_cloud_body" formatted="false">任意のクラウドバックアップ（通信時および保存時に暗号化）で複数端末に同期できます。台帳自体は常に100%オフラインで動作します。</string>
     <string name="action_sign_in_create">ログイン / アカウント作成</string>
     <string name="action_sync_now">今すぐ同期</string>
     <string name="action_log_out">ログアウト</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. 広告ゼロ・トラッカーゼロ</string>
     <string name="privacy_b2">DebtThawには広告SDK、行動解析、テレメトリが一切含まれません。FOSS版はネットワーク権限を持ちません。</string>
     <string name="privacy_h3">3. 任意のクラウド同期（Google Play版のみ）</string>
-    <string name="privacy_b3">Google Play版でGoogleまたはメールでログインすると、専用認証テナントに隔離され、暗号化スナップショットはFirestoreのあなたのID配下にのみ保存されます。</string>
+    <string name="privacy_b3">Google Play版でGoogleまたはメールでログインすると、専用認証テナントに隔離され、台帳スナップショット（通信時および保存時に暗号化）はFirestoreのあなたのID配下にのみ保存されます。</string>
+    <string name="action_open_privacy_policy_web">オンラインプライバシーポリシーを開く</string>
+    <string name="action_account_deletion_portal">アカウント削除ポータル</string>
     <string name="privacy_h4">4. アカウントとデータの削除</string>
     <string name="privacy_b4">いつでもログアウト（ローカルデータ保持）または 設定 -&gt; アカウント -&gt; アカウント削除 からクラウドデータを完全削除できます。</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">現在ログインできません。</string>
     <string name="msg_reset_sent">%1$s のアカウントが存在する場合、リセットリンクを送信しました。</string>
     <string name="msg_reset_failed">パスワードリセットメールを送信できませんでした。</string>
-    <string name="msg_sign_in_to_sync">暗号化台帳をクラウド同期するにはログインしてください。</string>
+    <string name="msg_sign_in_to_sync">台帳をクラウド同期するにはログインしてください。</string>
     <string name="msg_synced_to_cloud">%1$d 件の債務をクラウドに同期しました</string>
     <string name="msg_cloud_sync_failed">クラウド同期に失敗しました</string>
     <string name="msg_no_cloud_backup">このアカウントのクラウドバックアップはまだありません。</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">暗号化金庫を保存</string>
     <string name="msg_exported_pdf">印刷用 PDF を出力しました</string>
     <string name="msg_exported_csv">CSV スケジュールを出力しました</string>
+    <string name="msg_action_failed">操作を完了できませんでした</string>
 </resources>

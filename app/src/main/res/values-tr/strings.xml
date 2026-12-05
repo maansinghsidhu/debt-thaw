@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Şifrenizi sıfırlamak için önce yukarıya e-posta adresinizi girin.</string>
     <string name="action_continue_without_account">Hesapsız Devam Et (Çevrimdışı)</string>
     <string name="cd_glacier_sync_hero">DebtThaw Bulut Eşitleme</string>
-    <string name="auth_hero_title">İsteğe Bağlı Şifreli Bulut Eşitleme</string>
+    <string name="auth_hero_title">İsteğe Bağlı Bulut Eşitleme</string>
     <string name="auth_hero_body" formatted="false">Borç defterinizi cihazlar arasında yedekleyin. DebtThaw banka girişi olmadan her zaman %100 çevrimdışı çalışır.</string>
     <string name="action_continue_with_google">Google ile Devam Et</string>
     <string name="auth_divider_or_email">VEYA E-POSTA İLE</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">%100 Çevrimdışı Yerel Depolama</string>
     <string name="settings_foss_offline_body">Bu açık kaynaklı sürüm ağ izni olmadan tamamen çevrimdışı çalışır. Verilerinizi cihazlar arasında taşımak için aşağıdaki şifreli kasayı kullanın.</string>
     <string name="settings_account_cloud_title">Hesap ve Bulut Eşitleme</string>
-    <string name="settings_account_cloud_body" formatted="false">İsteğe bağlı şifreli bulut yedekleme, borçlarınızı cihazlar arasında eşitler. Defteriniz her zaman %100 çevrimdışı çalışır.</string>
+    <string name="settings_account_cloud_body" formatted="false">İsteğe bağlı bulut yedekleme (aktarım sırasında ve beklerken şifreli), borçlarınızı cihazlar arasında eşitler. Defteriniz her zaman %100 çevrimdışı çalışır.</string>
     <string name="action_sign_in_create">Giriş Yap / Hesap Oluştur</string>
     <string name="action_sync_now">Şimdi Eşitle</string>
     <string name="action_log_out">Çıkış Yap</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Sıfır Reklam ve Sıfır İzleyici</string>
     <string name="privacy_b2">DebtThaw hiçbir reklam SDK\'sı, davranış analitiği veya telemetri içermez. FOSS sürümünde ağ izni yoktur.</string>
     <string name="privacy_h3">3. İsteğe Bağlı Bulut Eşitleme (Yalnızca Google Play)</string>
-    <string name="privacy_b3">Google Play sürümünde Google veya E-posta ile giriş yaparsanız hesabınız DebtThaw\'a özel kimlik doğrulama alanına izole edilir ve şifreli anlık görüntüler Firestore\'da yalnızca sizin kullanıcı kimliğiniz altında saklanır.</string>
+    <string name="privacy_b3">Google Play sürümünde Google veya E-posta ile giriş yaparsanız hesabınız DebtThaw\'a özel kimlik doğrulama alanına izole edilir ve defter anlık görüntüleri (aktarım sırasında ve beklerken şifreli) Firestore\'da yalnızca sizin kullanıcı kimliğiniz altında saklanır.</string>
+    <string name="action_open_privacy_policy_web">Çevrimiçi Gizlilik Politikasını Aç</string>
+    <string name="action_account_deletion_portal">Hesap Silme Portalı</string>
     <string name="privacy_h4">4. Hesap ve Veri Silme</string>
     <string name="privacy_b4">İstediğiniz zaman çıkış yapabilir (yerel verileri koruyarak) veya Ayarlar -&gt; Hesap -&gt; Hesabı Sil üzerinden bulut hesabınızı ve tüm eşitlenen kayıtları kalıcı olarak silebilirsiniz.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Şu anda giriş yapılamıyor.</string>
     <string name="msg_reset_sent">%1$s için bir hesap varsa sıfırlama bağlantısı gönderildi.</string>
     <string name="msg_reset_failed">Şifre sıfırlama e-postası gönderilemedi.</string>
-    <string name="msg_sign_in_to_sync">Şifreli defterinizi buluta eşitlemek için giriş yapın.</string>
+    <string name="msg_sign_in_to_sync">Defterinizi buluta eşitlemek için giriş yapın.</string>
     <string name="msg_synced_to_cloud">%1$d borç buluta eşitlendi</string>
     <string name="msg_cloud_sync_failed">Bulut eşitleme başarısız</string>
     <string name="msg_no_cloud_backup">Bu hesap için henüz bulut yedeği bulunamadı.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Şifreli Kasayı Kaydet</string>
     <string name="msg_exported_pdf">Yazdırılabilir PDF dışa aktarıldı</string>
     <string name="msg_exported_csv">CSV Tablosu dışa aktarıldı</string>
+    <string name="msg_action_failed">İşlem tamamlanamadı</string>
 </resources>

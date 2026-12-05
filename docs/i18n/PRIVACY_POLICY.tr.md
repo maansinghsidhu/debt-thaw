@@ -14,7 +14,9 @@ DebtThaw **hiçbir reklam SDK'sı**, **davranış analitiği** veya **üçüncü
 Açık kaynaklı `foss` derlemesi (F-Droid, IzzyOnDroid ve GitHub Releases üzerinden dağıtılır) **sıfır `INTERNET` izni** beyan eder. Borç defteriniz, simülasyon ayarlarınız ve AES-256-GCM şifreli kasa yedekleriniz yalnızca cihazınızda kalır.
 
 ## 4. İsteğe Bağlı Bulut Eşitleme (`play` Sürümü)
-Hesap girişi tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta ile giriş yapmayı seçerseniz hesabınız DebtThaw'a özel kimlik doğrulama kiracısına (`debt-thaw-68ldq`) izole edilir ve yedekler yalnızca kullanıcı kimliğiniz altında yalıtılmış Firestore veritabanında (`debt-thaw`) saklanır. İstediğiniz zaman **Ayarlar** üzerinden çıkış yapabilir veya bulut hesabınızı ve eşitlenen verileri kalıcı olarak silebilirsiniz.
+Hesap girişi tamamen isteğe bağlıdır. Google Play sürümünde Google veya E-posta ile giriş yapmayı seçerseniz hesabınız DebtThaw'a özel kimlik doğrulama kiracısına (`debt-thaw-68ldq`) izole edilir ve yedekler (aktarım sırasında ve beklerken şifreli) yalnızca kullanıcı kimliğiniz altında yalıtılmış Firestore veritabanında (`debt-thaw`) saklanır. İstediğiniz zaman **Ayarlar** üzerinden çıkış yapabilir veya bulut hesabınızı ve eşitlenen verileri [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw) üzerinden kalıcı olarak silebilirsiniz.
+
+Ayrıntılar için [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw) sayfasına bakın.
 
 ## 5. Yerel Depolama Kontrolü ve Veri Taşınabilirliği
 Verileriniz üzerindeki tam kontrol her zaman sizdedir:

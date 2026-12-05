@@ -14,7 +14,9 @@ DebtThaw **tidak mengandung SDK iklan**, **tidak ada analitik perilaku**, dan **
 Build open-source `foss` (didistribusikan di F-Droid, IzzyOnDroid, dan GitHub Releases) menyatakan **nol izin `INTERNET`**. Catatan utang, pengaturan simulasi, dan cadangan brankas terenkripsi AES-256-GCM Anda tetap berada secara eksklusif di perangkat Anda.
 
 ## 4. Sinkronisasi Cloud Opsional (Varian `play`)
-Login akun bersifat sepenuhnya opsional. Jika Anda memilih masuk dengan Google atau Email pada build Google Play, akun Anda diisolasi ke tenant autentikasi khusus DebtThaw (`debt-thaw-68ldq`) dan cadangan catatan Anda hanya disimpan di bawah ID pengguna Anda pada database Firestore terisolasi (`debt-thaw`). Anda dapat keluar dengan satu ketukan atau menghapus permanen akun cloud dan data tersinkron kapan saja dari **Setelan**.
+Login akun bersifat sepenuhnya opsional. Jika Anda memilih masuk dengan Google atau Email pada build Google Play, akun Anda diisolasi ke tenant autentikasi khusus DebtThaw (`debt-thaw-68ldq`) dan cadangan catatan Anda (terenkripsi saat transit dan saat disimpan) hanya disimpan di bawah ID pengguna Anda pada database Firestore terisolasi (`debt-thaw`). Anda dapat keluar dengan satu ketukan atau menghapus permanen akun cloud dan data tersinkron kapan saja dari **Setelan** atau melalui [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw).
+
+Lihat juga [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw).
 
 ## 5. Kontrol Penyimpanan Lokal & Portabilitas Data
 Anda memegang kendali penuh atas data Anda setiap saat:

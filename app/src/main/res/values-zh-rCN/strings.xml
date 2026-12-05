@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">请先在上方输入您的邮箱地址以重置密码。</string>
     <string name="action_continue_without_account">无需账户继续（离线模式）</string>
     <string name="cd_glacier_sync_hero">DebtThaw 云端同步</string>
-    <string name="auth_hero_title">可选加密云端同步</string>
+    <string name="auth_hero_title">可选云端同步</string>
     <string name="auth_hero_body" formatted="false">在多台设备间备份您的债务账本。DebtThaw 始终支持 100% 离线运行，无需银行登录。</string>
     <string name="action_continue_with_google">使用 Google 继续</string>
     <string name="auth_divider_or_email">或使用邮箱</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% 离线本地存储</string>
     <string name="settings_foss_offline_body">此开源版本完全离线运行，无任何网络权限。请使用下方的加密本地备份保险库在设备间迁移数据。</string>
     <string name="settings_account_cloud_title">账户与云端同步</string>
-    <string name="settings_account_cloud_body" formatted="false">可选的加密云端备份可在设备间同步债务与计划。您的账本始终 100% 离线可用。</string>
+    <string name="settings_account_cloud_body" formatted="false">可选的云端备份（传输中与静态存储均加密）可在设备间同步债务与计划。您的账本始终 100% 离线可用。</string>
     <string name="action_sign_in_create">登录 / 创建账户</string>
     <string name="action_sync_now">立即同步</string>
     <string name="action_log_out">退出登录</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. 零广告与零跟踪</string>
     <string name="privacy_b2">DebtThaw 不含任何广告 SDK、行为分析或遥测。FOSS 开源版没有任何网络权限。</string>
     <string name="privacy_h3">3. 可选云端同步（仅 Google Play 版）</string>
-    <string name="privacy_b3">若您在 Google Play 版中选择使用 Google 或邮箱登录，您的账户将隔离于 DebtThaw 专用身份验证租户，加密账本快照仅存储在专属 Firestore 数据库的您的用户 ID 下。</string>
+    <string name="privacy_b3">若您在 Google Play 版中选择使用 Google 或邮箱登录，您的账户将隔离于 DebtThaw 专用身份验证租户，账本快照（传输中与静态存储均加密）仅存储在专属 Firestore 数据库的您的用户 ID 下。</string>
+    <string name="action_open_privacy_policy_web">打开在线隐私政策</string>
+    <string name="action_account_deletion_portal">账户删除门户</string>
     <string name="privacy_h4">4. 账户与数据删除</string>
     <string name="privacy_b4">您可随时退出登录（保留本地数据）或在 设置 -&gt; 账户 -&gt; 删除账户 中永久删除云账户及所有同步数据。</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">暂时无法登录。</string>
     <string name="msg_reset_sent">如果 %1$s 存在账户，已发送重置链接。</string>
     <string name="msg_reset_failed">无法发送密码重置邮件。</string>
-    <string name="msg_sign_in_to_sync">请登录以将加密账本同步至云端。</string>
+    <string name="msg_sign_in_to_sync">请登录以将账本同步至云端。</string>
     <string name="msg_synced_to_cloud">已同步 %1$d 笔债务至云端</string>
     <string name="msg_cloud_sync_failed">云端同步失败</string>
     <string name="msg_no_cloud_backup">该账户尚无云端备份。</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">保存加密保险库</string>
     <string name="msg_exported_pdf">已导出可打印 PDF</string>
     <string name="msg_exported_csv">已导出 CSV 计划表</string>
+    <string name="msg_action_failed">无法完成操作</string>
 </resources>

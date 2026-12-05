@@ -15,26 +15,35 @@ object RefinanceAnalyzer {
     private val mathContext = MathContext.DECIMAL128
 
     fun analyze(input: RefinanceInput): RefinanceAnalysis {
-        val balance = input.currentBalanceCents.coerceIn(0L, 100_000_000_000_00L)
-        val currentMonths = input.remainingMonths.coerceIn(1, 600)
-        val newMonths = input.newTermMonths.coerceIn(1, 600)
-        val closingCosts = input.closingCostsCents.coerceIn(0L, 100_000_000_000_00L)
+        val balance = input.currentBalanceCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
+        val currentApr = input.currentAprBasisPoints.coerceIn(0, AmortizationEngine.MAX_APR_BASIS_POINTS)
+        val newApr = input.newAprBasisPoints.coerceIn(0, AmortizationEngine.MAX_APR_BASIS_POINTS)
+        val currentMonths = input.remainingMonths.coerceIn(1, AmortizationEngine.MAX_MONTHS)
+        val newMonths = input.newTermMonths.coerceIn(1, AmortizationEngine.MAX_MONTHS)
+        val closingCosts = input.closingCostsCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
 
-        val currentMonthly = calculateMonthlyPaymentCents(balance, input.currentAprBasisPoints, currentMonths)
-        val newMonthly = calculateMonthlyPaymentCents(balance, input.newAprBasisPoints, newMonths)
-        val monthlySavings = currentMonthly - newMonthly
+        val currentMonthly = calculateMonthlyPaymentCents(balance, currentApr, currentMonths)
+        val newMonthly = calculateMonthlyPaymentCents(balance, newApr, newMonths)
+        val monthlySavings = AmortizationEngine.safeSubtract(currentMonthly, newMonthly)
 
         val currentTotalPaid = currentMonthly * currentMonths.toLong()
         val newTotalPaid = newMonthly * newMonths.toLong()
-        val currentInterest = (currentTotalPaid - balance).coerceAtLeast(0L)
-        val newInterest = (newTotalPaid - balance).coerceAtLeast(0L)
+        val currentInterest = AmortizationEngine.safeSubtract(currentTotalPaid, balance).coerceAtLeast(0L)
+        val newInterest = AmortizationEngine.safeSubtract(newTotalPaid, balance).coerceAtLeast(0L)
 
-        val lifetimeNetSavings = (currentInterest - newInterest) - closingCosts
+        val lifetimeNetSavings =
+            AmortizationEngine.safeSubtract(
+                AmortizationEngine.safeSubtract(currentInterest, newInterest),
+                closingCosts,
+            )
         val breakevenMonths =
             when {
                 closingCosts == 0L && monthlySavings > 0L -> 0
                 monthlySavings <= 0L -> null
-                else -> ceil(closingCosts.toDouble() / monthlySavings.toDouble()).toInt()
+                else ->
+                    ceil(closingCosts.toDouble() / monthlySavings.toDouble())
+                        .coerceAtMost(Int.MAX_VALUE.toDouble())
+                        .toInt()
             }
 
         val worthwhile = lifetimeNetSavings > 0L && (breakevenMonths == null || breakevenMonths < newMonths)
@@ -52,25 +61,30 @@ object RefinanceAnalyzer {
         )
     }
 
-    fun calculateMonthlyPaymentCents(principalCents: Long, aprBasisPoints: Int, termMonths: Int): Long = when {
-        principalCents <= 0L || termMonths <= 0 -> 0L
-        aprBasisPoints <= 0 ->
-            BigDecimal(principalCents)
-                .divide(BigDecimal(termMonths), 0, RoundingMode.HALF_EVEN)
-                .longValueExact()
-        else -> {
-            val principal = BigDecimal(principalCents)
-            val r = BigDecimal(aprBasisPoints).divide(basisDivisor, mathContext)
-            val factor = BigDecimal.ONE.add(r, mathContext).pow(termMonths, mathContext)
-            val denominator = factor.subtract(BigDecimal.ONE, mathContext)
-            if (denominator.compareTo(BigDecimal.ZERO) == 0) {
-                0L
-            } else {
-                principal
-                    .multiply(r, mathContext)
-                    .multiply(factor, mathContext)
-                    .divide(denominator, 0, RoundingMode.HALF_EVEN)
+    fun calculateMonthlyPaymentCents(principalCents: Long, aprBasisPoints: Int, termMonths: Int): Long {
+        val safePrincipal = principalCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
+        val safeApr = aprBasisPoints.coerceIn(0, AmortizationEngine.MAX_APR_BASIS_POINTS)
+        val safeTerm = termMonths.coerceAtMost(AmortizationEngine.MAX_MONTHS)
+        return when {
+            safePrincipal <= 0L || safeTerm <= 0 -> 0L
+            safeApr <= 0 ->
+                BigDecimal(safePrincipal)
+                    .divide(BigDecimal(safeTerm), 0, RoundingMode.HALF_EVEN)
                     .longValueExact()
+            else -> {
+                val principal = BigDecimal(safePrincipal)
+                val r = BigDecimal(safeApr).divide(basisDivisor, mathContext)
+                val factor = BigDecimal.ONE.add(r, mathContext).pow(safeTerm, mathContext)
+                val denominator = factor.subtract(BigDecimal.ONE, mathContext)
+                if (denominator.compareTo(BigDecimal.ZERO) == 0) {
+                    0L
+                } else {
+                    principal
+                        .multiply(r, mathContext)
+                        .multiply(factor, mathContext)
+                        .divide(denominator, 0, RoundingMode.HALF_EVEN)
+                        .longValueExact()
+                }
             }
         }
     }

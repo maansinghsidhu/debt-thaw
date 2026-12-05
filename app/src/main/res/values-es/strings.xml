@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Ingresa tu correo arriba primero para restablecer la contraseña.</string>
     <string name="action_continue_without_account">Continuar sin cuenta (Modo sin conexión)</string>
     <string name="cd_glacier_sync_hero">Sincronización en la nube DebtThaw</string>
-    <string name="auth_hero_title">Sincronización cifrada opcional</string>
+    <string name="auth_hero_title">Sincronización en la nube opcional</string>
     <string name="auth_hero_body" formatted="false">Respalda tu libro de deudas entre dispositivos. DebtThaw siempre funciona 100% sin conexión y sin claves bancarias.</string>
     <string name="action_continue_with_google">Continuar con Google</string>
     <string name="auth_divider_or_email">O CON CORREO</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">Almacenamiento local 100% sin conexión</string>
     <string name="settings_foss_offline_body">Esta edición de código abierto funciona totalmente sin conexión y sin permisos de red. Usa la bóveda cifrada abajo para mover tus datos.</string>
     <string name="settings_account_cloud_title">Cuenta y sincronización en la nube</string>
-    <string name="settings_account_cloud_body" formatted="false">La copia cifrada opcional mantiene tus deudas sincronizadas entre dispositivos. Tu libro funciona siempre 100% sin conexión.</string>
+    <string name="settings_account_cloud_body" formatted="false">La copia en la nube opcional (cifrada en tránsito y en reposo) mantiene tus deudas sincronizadas entre dispositivos. Tu libro funciona siempre 100% sin conexión.</string>
     <string name="action_sign_in_create">Iniciar sesión / Crear cuenta</string>
     <string name="action_sync_now">Sincronizar</string>
     <string name="action_log_out">Cerrar sesión</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Cero anuncios y cero rastreadores</string>
     <string name="privacy_b2">DebtThaw no contiene SDK publicitarios, analítica de comportamiento ni telemetría. La versión FOSS no tiene permisos de red.</string>
     <string name="privacy_h3">3. Sincronización opcional (solo Google Play)</string>
-    <string name="privacy_b3">Si decides iniciar sesión con Google o correo en la versión de Google Play, tu cuenta queda aislada en el entorno de DebtThaw y las copias cifradas se guardan bajo tu ID en Firestore.</string>
+    <string name="privacy_b3">Si decides iniciar sesión con Google o correo en la versión de Google Play, tu cuenta queda aislada en el entorno de DebtThaw y las copias (cifradas en tránsito y en reposo) se guardan bajo tu ID en Firestore.</string>
+    <string name="action_open_privacy_policy_web">Abrir política de privacidad en línea</string>
+    <string name="action_account_deletion_portal">Portal de eliminación de cuenta</string>
     <string name="privacy_h4">4. Eliminación de cuenta y datos</string>
     <string name="privacy_b4">Puedes cerrar sesión en cualquier momento (conservando datos locales) o eliminar tu cuenta y datos en la nube desde Ajustes -&gt; Cuenta -&gt; Eliminar cuenta.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">No se pudo iniciar sesión ahora.</string>
     <string name="msg_reset_sent">Si existe cuenta para %1$s, se envió un enlace de restablecimiento.</string>
     <string name="msg_reset_failed">No se pudo enviar el correo de restablecimiento.</string>
-    <string name="msg_sign_in_to_sync">Inicia sesión para sincronizar tu libro cifrado con la nube.</string>
+    <string name="msg_sign_in_to_sync">Inicia sesión para sincronizar tu libro con la nube.</string>
     <string name="msg_synced_to_cloud">%1$d deuda(s) sincronizada(s) en la nube</string>
     <string name="msg_cloud_sync_failed">Error en la sincronización en la nube</string>
     <string name="msg_no_cloud_backup">Aún no hay copia en la nube para esta cuenta.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Guardar bóveda cifrada</string>
     <string name="msg_exported_pdf">PDF imprimible exportado</string>
     <string name="msg_exported_csv">Tabla CSV exportada</string>
+    <string name="msg_action_failed">No se pudo completar la acción</string>
 </resources>

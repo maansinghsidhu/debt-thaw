@@ -14,7 +14,9 @@ DebtThaw non contiene **SDK pubblicitari**, **analisi comportamentali** né **li
 La build open source `foss` (distribuita su F-Droid, IzzyOnDroid e GitHub Releases) dichiara **zero permessi `INTERNET`**. Il tuo registro debiti, simulazioni e backup cifrati AES-256-GCM restano esclusivamente sul dispositivo.
 
 ## 4. Sync Cloud opzionale (Flavor `play`)
-L'accesso è strettamente opzionale. Se scegli di accedere con Google o E-mail nella versione Google Play, il tuo account è isolato nel tenant dedicato (`debt-thaw-68ldq`) e i backup sono salvati solo sotto il tuo ID nel database Firestore dedicato (`debt-thaw`). Puoi disconnetterti o eliminare definitivamente l'account cloud in qualsiasi momento da **Impostazioni**.
+L'accesso è strettamente opzionale. Se scegli di accedere con Google o E-mail nella versione Google Play, il tuo account è isolato nel tenant dedicato (`debt-thaw-68ldq`) e i backup (cifrati in transito e a riposo) sono salvati solo sotto il tuo ID nel database Firestore dedicato (`debt-thaw`). Puoi disconnetterti o eliminare definitivamente l'account cloud in qualsiasi momento da **Impostazioni** o tramite l'[Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw).
+
+Consulta anche la [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw).
 
 ## 5. Controllo locale e portabilità dei dati
 Mantieni il pieno controllo dei tuoi dati:

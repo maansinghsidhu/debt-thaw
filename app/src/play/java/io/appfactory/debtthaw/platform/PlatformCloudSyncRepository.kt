@@ -2,8 +2,10 @@ package io.appfactory.debtthaw.platform
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -18,10 +20,15 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.io.IOException
 
-private val Context.previewCloudSyncStore by preferencesDataStore(name = "play_preview_cloud_sync")
+private val Context.previewCloudSyncStore by preferencesDataStore(
+    name = "play_preview_cloud_sync",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 /**
  * Play-flavor Cloud Sync repository strictly bound to Named Firestore Database
@@ -51,7 +58,17 @@ class PlatformCloudSyncRepository internal constructor(
 
     init {
         scope.launch {
-            val prefs = previewDataStore.data.first()
+            val prefs =
+                try {
+                    previewDataStore.data
+                        .catch { err ->
+                            if (err is IOException) emit(emptyPreferences()) else throw err
+                        }.first()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: IOException) {
+                    emptyPreferences()
+                }
             val ts = prefs[PreviewKeys.updatedAtMs]
             val count = prefs[PreviewKeys.itemCount] ?: 0
             if (ts != null) {
@@ -123,7 +140,10 @@ class PlatformCloudSyncRepository internal constructor(
                             )
                     }?.payloadJson
                 } else {
-                    previewDataStore.data.first()[PreviewKeys.payloadJson]
+                    previewDataStore.data
+                        .catch { err ->
+                            if (err is IOException) emit(emptyPreferences()) else throw err
+                        }.first()[PreviewKeys.payloadJson]
                 }
             val payload = docJson?.let { ExportFormatter.decodeBackupJson(it) }
             _syncStatus.value = _syncStatus.value.copy(isSyncing = false, errorMessage = null)
@@ -150,7 +170,13 @@ class PlatformCloudSyncRepository internal constructor(
     }
 
     override suspend fun resetLocalSyncState() {
-        previewDataStore.edit { it.clear() }
+        try {
+            previewDataStore.edit { it.clear() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: IOException) {
+            // Best-effort clear of local preview sync state
+        }
         _syncStatus.value = CloudSyncStatus(isCloudSyncSupported = true)
     }
 

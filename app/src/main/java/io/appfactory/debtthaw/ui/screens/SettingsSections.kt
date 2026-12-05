@@ -1,5 +1,8 @@
 package io.appfactory.debtthaw.ui.screens
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -116,9 +119,46 @@ internal fun AccountCloudCard(
                             onRequestDeleteAccount = onRequestDeleteAccount,
                         )
                 }
+                if (!DistributionInfo.IS_FOSS) {
+                    CloudAccountPolicyLinks()
+                }
             }
         }
     }
+}
+
+@Composable
+private fun CloudAccountPolicyLinks() {
+    val context = LocalContext.current
+    val privacyUrl = stringResource(R.string.url_privacy_policy)
+    val deletionUrl = stringResource(R.string.url_delete_account)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(
+            onClick = { openExternalUrl(context, privacyUrl) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_account_privacy_web"),
+        ) {
+            Text(
+                text = stringResource(R.string.legal_privacy_policy),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        TextButton(
+            onClick = { openExternalUrl(context, deletionUrl) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_account_deletion_portal"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_account_deletion_portal),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+private fun openExternalUrl(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    runCatching { context.startActivity(intent) }
 }
 
 @Composable

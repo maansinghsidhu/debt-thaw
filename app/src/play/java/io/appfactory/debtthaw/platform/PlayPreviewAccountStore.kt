@@ -2,14 +2,22 @@ package io.appfactory.debtthaw.platform
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
+import java.io.IOException
 
-private val Context.previewAccountDataStore by preferencesDataStore(name = "play_preview_account")
+private val Context.previewAccountDataStore by preferencesDataStore(
+    name = "play_preview_account",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 internal class PlayPreviewAccountStore(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.previewAccountDataStore)
@@ -62,7 +70,17 @@ internal class PlayPreviewAccountStore(private val dataStore: DataStore<Preferen
     }
 
     suspend fun readSavedAccount(): AccountState.SignedIn? {
-        val prefs = dataStore.data.first()
+        val prefs =
+            try {
+                dataStore.data
+                    .catch { err ->
+                        if (err is IOException) emit(emptyPreferences()) else throw err
+                    }.first()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: IOException) {
+                return null
+            }
         val uid = prefs[Keys.uid] ?: return null
         val displayName = prefs[Keys.displayName] ?: return null
         val email = prefs[Keys.email].orEmpty()
@@ -81,6 +99,12 @@ internal class PlayPreviewAccountStore(private val dataStore: DataStore<Preferen
     }
 
     suspend fun clear() {
-        dataStore.edit { it.clear() }
+        try {
+            dataStore.edit { it.clear() }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: IOException) {
+            // Best-effort clear of preview session
+        }
     }
 }

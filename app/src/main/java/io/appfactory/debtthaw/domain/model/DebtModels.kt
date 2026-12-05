@@ -164,6 +164,7 @@ data class StrategyComparison(
     val avalancheVsSnowballMonthsDelta: Int,
 )
 
+@Serializable
 data class RefinanceInput(
     val currentBalanceCents: Long,
     val currentAprBasisPoints: Int,

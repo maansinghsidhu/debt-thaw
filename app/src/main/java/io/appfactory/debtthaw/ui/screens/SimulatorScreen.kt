@@ -35,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -497,6 +498,22 @@ private fun RefinanceBreakevenCard(
     var closingText by rememberSaveable {
         mutableStateOf((input.closingCostsCents / 100L).toString())
     }
+    LaunchedEffect(input.currentBalanceCents) {
+        if (CurrencyFormat.parseDollarsToCents(balanceText) != input.currentBalanceCents) {
+            balanceText = formatWholeOrDecimalDollars(input.currentBalanceCents)
+        }
+    }
+    LaunchedEffect(input.newAprBasisPoints) {
+        if (CurrencyFormat.parseAprToBasisPoints(newAprText) != input.newAprBasisPoints) {
+            newAprText = "%.2f".format(java.util.Locale.US, input.newAprBasisPoints / 100.0)
+        }
+    }
+    LaunchedEffect(input.closingCostsCents) {
+        val parsed = if (closingText.isBlank()) 0L else CurrencyFormat.parseDollarsToCents(closingText)
+        if (parsed != input.closingCostsCents) {
+            closingText = formatWholeOrDecimalDollars(input.closingCostsCents)
+        }
+    }
     val balanceError = CurrencyFormat.parseDollarsToCents(balanceText)?.let { it <= 0L } ?: true
     val aprError = CurrencyFormat.parseAprToBasisPoints(newAprText) == null
     val closingError = closingText.isNotBlank() && CurrencyFormat.parseDollarsToCents(closingText) == null
@@ -606,4 +623,10 @@ private fun RefinanceInputsRow(
             modifier = Modifier.weight(1f),
         )
     }
+}
+
+private fun formatWholeOrDecimalDollars(cents: Long): String = if (cents % 100L == 0L) {
+    (cents / 100L).toString()
+} else {
+    "%.2f".format(java.util.Locale.US, cents / 100.0)
 }

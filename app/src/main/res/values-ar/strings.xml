@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">أدخل بريدك الإلكتروني أعلاه أولاً لإعادة تعيين كلمة المرور.</string>
     <string name="action_continue_without_account">المتابعة دون حساب (دون اتصال)</string>
     <string name="cd_glacier_sync_hero">المزامنة السحابية DebtThaw</string>
-    <string name="auth_hero_title">مزامنة سحابية مشفرة اختيارية</string>
+    <string name="auth_hero_title">مزامنة سحابية اختيارية</string>
     <string name="auth_hero_body" formatted="false">انسخ سجل ديونك احتياطياً بين الأجهزة. يعمل DebtThaw دائماً 100% دون إنترنت ودون تسجيل دخول بنكي.</string>
     <string name="action_continue_with_google">المتابعة باستخدام Google</string>
     <string name="auth_divider_or_email">أو بالبريد الإلكتروني</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">تخزين محلي 100% دون اتصال</string>
     <string name="settings_foss_offline_body">يعمل هذا الإصدار مفتوح المصدر دون اتصال بالكامل وبلا أذونات شبكة. استخدم الخزنة المشفرة أدناه لنقل بياناتك بين الأجهزة.</string>
     <string name="settings_account_cloud_title">الحساب والمزامنة السحابية</string>
-    <string name="settings_account_cloud_body" formatted="false">النسخ الاحتياطي السحابي المشفر الاختياري يزامن ديونك وخطتك بين الأجهزة. يعمل سجلك دائماً 100% دون إنترنت.</string>
+    <string name="settings_account_cloud_body" formatted="false">النسخ الاحتياطي السحابي الاختياري (مشفر أثناء النقل وفي حالة السكون) يزامن ديونك وخطتك بين الأجهزة. يعمل سجلك دائماً 100% دون إنترنت.</string>
     <string name="action_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
     <string name="action_sync_now">مزامنة الآن</string>
     <string name="action_log_out">تسجيل الخروج</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. صفر إعلانات وصفر متتبعات</string>
     <string name="privacy_b2">لا يحتوي DebtThaw على أي حزم إعلانات أو تحليلات سلوكية أو قياس عن بُعد. إصدار FOSS خالٍ من أذونات الشبكة.</string>
     <string name="privacy_h3">3. المزامنة السحابية الاختيارية (Google Play فقط)</string>
-    <string name="privacy_b3">إذا اخترت تسجيل الدخول عبر Google أو البريد في إصدار Google Play، يُعزل حسابك في بيئة مصادقة مخصصة وتُخزن اللقطات المشفرة تحت معرفك فقط في Firestore.</string>
+    <string name="privacy_b3">إذا اخترت تسجيل الدخول عبر Google أو البريد في إصدار Google Play، يُعزل حسابك في بيئة مصادقة مخصصة وتُخزن لقطات السجل (مشفرة أثناء النقل وفي حالة السكون) تحت معرفك فقط في Firestore.</string>
+    <string name="action_open_privacy_policy_web">فتح سياسة الخصوصية عبر الإنترنت</string>
+    <string name="action_account_deletion_portal">بوابة حذف الحساب</string>
     <string name="privacy_h4">4. حذف الحساب والبيانات</string>
     <string name="privacy_b4">يمكنك تسجيل الخروج في أي وقت (مع بقاء البيانات المحلية) أو حذف حسابك السحابي وبياناته نهائياً من الإعدادات -&gt; الحساب -&gt; حذف الحساب.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">تعذر تسجيل الدخول حالياً.</string>
     <string name="msg_reset_sent">إذا كان هناك حساب لـ %1$s، فقد تم إرسال رابط إعادة التعيين.</string>
     <string name="msg_reset_failed">تعذر إرسال بريد إعادة تعيين كلمة المرور.</string>
-    <string name="msg_sign_in_to_sync">سجّل الدخول لمزامنة سجلك المشفر مع السحابة.</string>
+    <string name="msg_sign_in_to_sync">سجّل الدخول لمزامنة سجلك مع السحابة.</string>
     <string name="msg_synced_to_cloud">تمت مزامنة %1$d دين إلى السحابة</string>
     <string name="msg_cloud_sync_failed">فشلت المزامنة السحابية</string>
     <string name="msg_no_cloud_backup">لا توجد نسخة سحابية لهذا الحساب بعد.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">حفظ الخزنة المشفرة</string>
     <string name="msg_exported_pdf">تم تصدير PDF للطباعة</string>
     <string name="msg_exported_csv">تم تصدير جدول CSV</string>
+    <string name="msg_action_failed">تعذّر إكمال الإجراء</string>
 </resources>

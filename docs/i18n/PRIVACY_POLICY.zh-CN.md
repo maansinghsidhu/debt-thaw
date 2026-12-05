@@ -14,7 +14,9 @@ DebtThaw 不包含 **任何广告 SDK**、**任何行为分析** 或 **任何第
 开源 `foss` 构建版本（分发于 F-Droid、IzzyOnDroid 和 GitHub Releases）声明 **零 `INTERNET` 权限**。您的债务账本、模拟设置及 AES-256-GCM 加密保险库备份严格保留在本地设备中。
 
 ## 4. 可选云端同步（`play` 变体）
-账户登录完全可选。如果您在 Google Play 版本中选择使用 Google 或邮箱登录，您的账户将被隔离在 DebtThaw 专用身份验证租户 (`debt-thaw-68ldq`) 中，且备份仅保存在专用 Firestore 数据库 (`debt-thaw`) 的您的用户 ID 下。您可随时在 **设置** 中一键退出或永久删除云账户及同步数据。
+账户登录完全可选。如果您在 Google Play 版本中选择使用 Google 或邮箱登录，您的账户将被隔离在 DebtThaw 专用身份验证租户 (`debt-thaw-68ldq`) 中，且备份（传输中与静态存储均加密）仅保存在专用 Firestore 数据库 (`debt-thaw`) 的您的用户 ID 下。您可随时在 **设置** 中一键退出或通过 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw) 永久删除云账户及同步数据。
+
+完整隐私披露请参阅 [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw)。
 
 ## 5. 本地存储控制与数据可携性
 您始终对自己的数据拥有完全控制权：

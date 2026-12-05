@@ -14,7 +14,9 @@ DebtThaw에는 **광고 SDK**, **행동 분석** 및 **제3자 추적 라이브�
 오픈소스 `foss` 빌드(F-Droid, IzzyOnDroid, GitHub Releases 배포)는 **`INTERNET` 권한을 전혀 선언하지 않습니다**. 부채 장부, 시뮬레이션 설정 및 AES-256-GCM 암호화 백업은 기기 내부에만 보관됩니다.
 
 ## 4. 선택적 클라우드 동기화 (`play` 플레이버)
-계정 로그인은 전적으로 선택 사항입니다. Google Play 빌드에서 Google 또는 이메일로 로그인하면 계정은 DebtThaw 전용 인증 테넌트(`debt-thaw-68ldq`)에 격리되며 백업은 전용 Firestore 데이터베이스(`debt-thaw`)의 사용자 ID 아래에만 저장됩니다. **설정**에서 원터치로 로그아웃하거나 클라우드 계정 및 동기화 데이터를 영구 삭제할 수 있습니다.
+계정 로그인은 전적으로 선택 사항입니다. Google Play 빌드에서 Google 또는 이메일로 로그인하면 계정은 DebtThaw 전용 인증 테넌트(`debt-thaw-68ldq`)에 격리되며 백업(전송 중 및 저장 시 암호화)은 전용 Firestore 데이터베이스(`debt-thaw`)의 사용자 ID 아래에만 저장됩니다. **설정**에서 원터치로 로그아웃하거나 [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw)을 통해 클라우드 계정 및 동기화 데이터를 영구 삭제할 수 있습니다.
+
+전체 법적 고지는 [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw)를 참조하세요.
 
 ## 5. 로컬 저장소 제어 및 데이터 이동성
 사용자는 언제나 데이터의 완전한 소유권을 유지합니다:

@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Inserisci prima la tua e-mail sopra per reimpostare la password.</string>
     <string name="action_continue_without_account">Continua senza account (Offline)</string>
     <string name="cd_glacier_sync_hero">Sincronizzazione cloud DebtThaw</string>
-    <string name="auth_hero_title">Sync cloud crittografato opzionale</string>
+    <string name="auth_hero_title">Sync cloud opzionale</string>
     <string name="auth_hero_body" formatted="false">Esegui il backup del registro tra dispositivi. DebtThaw funziona sempre 100% offline senza credenziali bancarie.</string>
     <string name="action_continue_with_google">Continua con Google</string>
     <string name="auth_divider_or_email">OPPURE CON E-MAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">Archiviazione locale 100% offline</string>
     <string name="settings_foss_offline_body">Questa edizione open source funziona interamente offline senza permessi di rete. Usa la cassaforte cifrata sotto per trasferire i dati.</string>
     <string name="settings_account_cloud_title">Account e sync cloud</string>
-    <string name="settings_account_cloud_body" formatted="false">Il backup cloud cifrato opzionale sincronizza i debiti tra dispositivi. Il registro funziona sempre 100% offline.</string>
+    <string name="settings_account_cloud_body" formatted="false">Il backup cloud opzionale (cifrato in transito e a riposo) sincronizza i debiti tra dispositivi. Il registro funziona sempre 100% offline.</string>
     <string name="action_sign_in_create">Accedi / Crea account</string>
     <string name="action_sync_now">Sincronizza</string>
     <string name="action_log_out">Esci</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Zero annunci e zero tracker</string>
     <string name="privacy_b2">DebtThaw non include SDK pubblicitari, analisi comportamentali o telemetria. La build FOSS non ha permessi di rete.</string>
     <string name="privacy_h3">3. Sync cloud opzionale (solo Google Play)</string>
-    <string name="privacy_b3">Se scegli di accedere con Google o E-mail nella versione Google Play, il tuo account è isolato e gli snapshot cifrati sono salvati solo sotto il tuo ID su Firestore.</string>
+    <string name="privacy_b3">Se scegli di accedere con Google o E-mail nella versione Google Play, il tuo account è isolato e gli snapshot (cifrati in transito e a riposo) sono salvati solo sotto il tuo ID su Firestore.</string>
+    <string name="action_open_privacy_policy_web">Apri informativa privacy online</string>
+    <string name="action_account_deletion_portal">Portale eliminazione account</string>
     <string name="privacy_h4">4. Eliminazione account e dati</string>
     <string name="privacy_b4">Puoi disconnetterti quando vuoi (mantenendo i dati locali) o eliminare l\'account cloud da Impostazioni -&gt; Account -&gt; Elimina account.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Impossibile accedere ora.</string>
     <string name="msg_reset_sent">Se esiste un account per %1$s, è stato inviato un link di ripristino.</string>
     <string name="msg_reset_failed">Impossibile inviare l\'e-mail di ripristino.</string>
-    <string name="msg_sign_in_to_sync">Accedi per sincronizzare il registro cifrato sul cloud.</string>
+    <string name="msg_sign_in_to_sync">Accedi per sincronizzare il registro sul cloud.</string>
     <string name="msg_synced_to_cloud">%1$d debito/i sincronizzato/i sul cloud</string>
     <string name="msg_cloud_sync_failed">Sincronizzazione cloud fallita</string>
     <string name="msg_no_cloud_backup">Nessun backup cloud trovato per questo account.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Salva cassaforte cifrata</string>
     <string name="msg_exported_pdf">PDF stampabile esportato</string>
     <string name="msg_exported_csv">Tabella CSV esportata</string>
+    <string name="msg_action_failed">Impossibile completare l\'azione</string>
 </resources>

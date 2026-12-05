@@ -20,7 +20,9 @@ import io.appfactory.debtthaw.platform.AuthProviderKind
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class ReauthPromptState(val providerKind: AuthProviderKind, val email: String, val message: String)
 
 data class DebtThawUiState(

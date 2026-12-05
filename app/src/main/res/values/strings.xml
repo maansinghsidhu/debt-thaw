@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Enter your email address above first to reset your password.</string>
     <string name="action_continue_without_account">Continue Without Account (Offline Mode)</string>
     <string name="cd_glacier_sync_hero">DebtThaw Glacier Sync Hero</string>
-    <string name="auth_hero_title">Optional Encrypted Cloud Sync</string>
+    <string name="auth_hero_title">Optional Cloud Sync</string>
     <string name="auth_hero_body" formatted="false">Back up your debt ledger and strategy across devices. DebtThaw always works 100% offline with zero bank logins.</string>
     <string name="action_continue_with_google">Continue with Google</string>
     <string name="auth_divider_or_email">OR WITH EMAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% Offline Local Storage</string>
     <string name="settings_foss_offline_body">This open-source edition runs completely offline with zero network permissions. Use the encrypted local backup vault below to move your data between devices.</string>
     <string name="settings_account_cloud_title">Account &amp; Cloud Sync</string>
-    <string name="settings_account_cloud_body" formatted="false">Optional encrypted cloud backup keeps your debts and payoff plan synced across devices. Your ledger always works 100% offline.</string>
+    <string name="settings_account_cloud_body" formatted="false">Optional cloud backup (encrypted in transit and at rest) keeps your debts and payoff plan synced across devices. Your ledger always works 100% offline.</string>
     <string name="action_sign_in_create">Sign In / Create Account</string>
     <string name="action_sync_now">Sync Now</string>
     <string name="action_log_out">Log Out</string>
@@ -335,7 +335,11 @@
     <string name="privacy_h2">2. Zero Ads &amp; Zero Analytics Trackers</string>
     <string name="privacy_b2">DebtThaw contains no advertising SDKs, no behavioral analytics, and no telemetry. The FOSS build has zero network permissions.</string>
     <string name="privacy_h3">3. Optional Cloud Sync (Google Play Build Only)</string>
-    <string name="privacy_b3">If you choose to sign in with Google or Email in the Google Play edition, your account is isolated to DebtThaw\'s dedicated authentication tenant and encrypted ledger snapshots are stored only under your user ID in DebtThaw\'s dedicated Firestore database.</string>
+    <string name="privacy_b3">If you choose to sign in with Google or Email in the Google Play edition, your account is isolated to DebtThaw\'s dedicated authentication tenant and your ledger snapshots (encrypted in transit and at rest) are stored only under your user ID in DebtThaw\'s dedicated Firestore database.</string>
+    <string name="url_privacy_policy" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw</string>
+    <string name="url_delete_account" translatable="false">https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw</string>
+    <string name="action_open_privacy_policy_web">Open Online Privacy Policy</string>
+    <string name="action_account_deletion_portal">Account Deletion Portal</string>
     <string name="privacy_h4">4. Account &amp; Data Deletion</string>
     <string name="privacy_b4">You can log out at any time (preserving local data) or permanently delete your cloud account and all synced cloud records directly from Settings -&gt; Account -&gt; Delete Account.</string>
 
@@ -397,7 +401,7 @@
     <string name="msg_sign_in_failed">Unable to sign in right now.</string>
     <string name="msg_reset_sent">If an account exists for %1$s, a reset link has been sent.</string>
     <string name="msg_reset_failed">Could not send password reset email.</string>
-    <string name="msg_sign_in_to_sync">Sign in to sync your encrypted ledger to the cloud.</string>
+    <string name="msg_sign_in_to_sync">Sign in to sync your ledger to the cloud.</string>
     <string name="msg_synced_to_cloud">Synced %1$d debt(s) to cloud</string>
     <string name="msg_cloud_sync_failed">Cloud sync failed</string>
     <string name="msg_no_cloud_backup">No cloud backup found for this account yet.</string>
@@ -412,4 +416,5 @@
     <string name="share_vault_title">Save Encrypted Vault</string>
     <string name="msg_exported_pdf">Exported Printable PDF</string>
     <string name="msg_exported_csv">Exported CSV Schedule</string>
+    <string name="msg_action_failed">Unable to complete action</string>
 </resources>

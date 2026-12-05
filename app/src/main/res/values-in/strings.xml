@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Masukkan alamat email Anda di atas terlebih dahulu untuk mereset kata sandi.</string>
     <string name="action_continue_without_account">Lanjutkan Tanpa Akun (Mode Offline)</string>
     <string name="cd_glacier_sync_hero">Sinkronisasi Cloud DebtThaw</string>
-    <string name="auth_hero_title">Sinkronisasi Cloud Terenkripsi Opsional</string>
+    <string name="auth_hero_title">Sinkronisasi Cloud Opsional</string>
     <string name="auth_hero_body" formatted="false">Cadangkan catatan utang Anda antar perangkat. DebtThaw selalu berjalan 100% offline tanpa login bank.</string>
     <string name="action_continue_with_google">Lanjutkan dengan Google</string>
     <string name="auth_divider_or_email">ATAU DENGAN EMAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">Penyimpanan Lokal 100% Offline</string>
     <string name="settings_foss_offline_body">Edisi open-source ini berjalan sepenuhnya offline tanpa izin jaringan. Gunakan brankas lokal terenkripsi di bawah untuk memindahkan data.</string>
     <string name="settings_account_cloud_title">Akun &amp; Sinkronisasi Cloud</string>
-    <string name="settings_account_cloud_body" formatted="false">Cadangan cloud terenkripsi opsional menyinkronkan utang Anda antar perangkat. Catatan Anda selalu berjalan 100% offline.</string>
+    <string name="settings_account_cloud_body" formatted="false">Cadangan cloud opsional (terenkripsi saat transit dan disimpan) menyinkronkan utang Anda antar perangkat. Catatan Anda selalu berjalan 100% offline.</string>
     <string name="action_sign_in_create">Masuk / Buat Akun</string>
     <string name="action_sync_now">Sinkronkan</string>
     <string name="action_log_out">Keluar</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Bebas Iklan &amp; Bebas Pelacak</string>
     <string name="privacy_b2">DebtThaw tidak memiliki SDK iklan, analitik perilaku, maupun telemetri. Build FOSS tidak memiliki izin jaringan.</string>
     <string name="privacy_h3">3. Sinkronisasi Cloud Opsional (Hanya Google Play)</string>
-    <string name="privacy_b3">Jika Anda masuk dengan Google atau Email di edisi Google Play, akun Anda terisolasi di tenant autentikasi DebtThaw dan snapshot terenkripsi hanya disimpan di bawah ID Anda di Firestore.</string>
+    <string name="privacy_b3">Jika Anda masuk dengan Google atau Email di edisi Google Play, akun Anda terisolasi di tenant autentikasi DebtThaw dan snapshot (terenkripsi saat transit dan disimpan) hanya disimpan di bawah ID Anda di Firestore.</string>
+    <string name="action_open_privacy_policy_web">Buka Kebijakan Privasi Online</string>
+    <string name="action_account_deletion_portal">Portal Penghapusan Akun</string>
     <string name="privacy_h4">4. Penghapusan Akun &amp; Data</string>
     <string name="privacy_b4">Anda dapat keluar kapan saja (data lokal tetap ada) atau menghapus permanen akun dan data cloud dari Setelan -&gt; Akun -&gt; Hapus Akun.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Tidak dapat masuk saat ini.</string>
     <string name="msg_reset_sent">Jika akun ada untuk %1$s, tautan reset telah dikirim.</string>
     <string name="msg_reset_failed">Tidak dapat mengirim email reset kata sandi.</string>
-    <string name="msg_sign_in_to_sync">Masuk untuk menyinkronkan catatan terenkripsi Anda ke cloud.</string>
+    <string name="msg_sign_in_to_sync">Masuk untuk menyinkronkan catatan Anda ke cloud.</string>
     <string name="msg_synced_to_cloud">%1$d utang disinkronkan ke cloud</string>
     <string name="msg_cloud_sync_failed">Sinkronisasi cloud gagal</string>
     <string name="msg_no_cloud_backup">Belum ada cadangan cloud untuk akun ini.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Simpan Brankas Terenkripsi</string>
     <string name="msg_exported_pdf">PDF siap cetak diekspor</string>
     <string name="msg_exported_csv">Jadwal CSV diekspor</string>
+    <string name="msg_action_failed">Tidak dapat menyelesaikan tindakan</string>
 </resources>

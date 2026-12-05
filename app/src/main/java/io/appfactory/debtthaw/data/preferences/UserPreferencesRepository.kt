@@ -2,18 +2,25 @@ package io.appfactory.debtthaw.data.preferences
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
-private val Context.userPrefsDataStore by preferencesDataStore(name = "debt_thaw_prefs")
+private val Context.userPrefsDataStore by preferencesDataStore(
+    name = "debt_thaw_prefs",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 data class UserPreferences(
     val selectedStrategy: PayoffStrategy = PayoffStrategy.AVALANCHE,
@@ -39,25 +46,28 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     }
 
     val preferences: Flow<UserPreferences> =
-        dataStore.data.map { prefs ->
-            val strategy =
-                runCatching {
-                    PayoffStrategy.valueOf(prefs[Keys.strategy] ?: PayoffStrategy.AVALANCHE.name)
-                }.getOrDefault(PayoffStrategy.AVALANCHE)
-            val themeMode =
-                runCatching {
-                    ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
-                }.getOrDefault(ThemeMode.SYSTEM)
-            UserPreferences(
-                selectedStrategy = strategy,
-                extraMonthlyCents = (prefs[Keys.extraMonthlyCents] ?: 0L).coerceAtLeast(0L),
-                biweeklyBoostEnabled = prefs[Keys.biweeklyBoost] ?: false,
-                dynamicColorEnabled = prefs[Keys.dynamicColor] ?: false,
-                themeMode = themeMode,
-                hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
-                onboardingCompleted = prefs[Keys.onboardingCompleted] ?: false,
-            )
-        }
+        dataStore.data
+            .catch { err ->
+                if (err is IOException) emit(emptyPreferences()) else throw err
+            }.map { prefs ->
+                val strategy =
+                    runCatching {
+                        PayoffStrategy.valueOf(prefs[Keys.strategy] ?: PayoffStrategy.AVALANCHE.name)
+                    }.getOrDefault(PayoffStrategy.AVALANCHE)
+                val themeMode =
+                    runCatching {
+                        ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
+                    }.getOrDefault(ThemeMode.SYSTEM)
+                UserPreferences(
+                    selectedStrategy = strategy,
+                    extraMonthlyCents = (prefs[Keys.extraMonthlyCents] ?: 0L).coerceAtLeast(0L),
+                    biweeklyBoostEnabled = prefs[Keys.biweeklyBoost] ?: false,
+                    dynamicColorEnabled = prefs[Keys.dynamicColor] ?: false,
+                    themeMode = themeMode,
+                    hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
+                    onboardingCompleted = prefs[Keys.onboardingCompleted] ?: false,
+                )
+            }
 
     suspend fun setStrategy(strategy: PayoffStrategy) {
         dataStore.edit { it[Keys.strategy] = strategy.name }

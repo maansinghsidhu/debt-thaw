@@ -6,10 +6,22 @@ import io.appfactory.debtthaw.domain.model.PaymentRecord
 
 object MilestoneEngine {
     fun computeThawedFraction(debts: List<DebtItem>): Float {
-        val totalOriginal = debts.sumOf { it.originalBalanceCents.coerceAtLeast(it.currentBalanceCents) }
-        val totalCurrent = debts.sumOf { it.currentBalanceCents.coerceAtLeast(0L) }
+        val totalOriginal =
+            debts.fold(0L) { sum, item ->
+                val clampedCurrent = item.currentBalanceCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS)
+                val clampedOriginal =
+                    item.originalBalanceCents.coerceIn(clampedCurrent, AmortizationEngine.MAX_BALANCE_CENTS)
+                AmortizationEngine.safeAdd(sum, clampedOriginal)
+            }
+        val totalCurrent =
+            debts.fold(0L) { sum, item ->
+                AmortizationEngine.safeAdd(
+                    sum,
+                    item.currentBalanceCents.coerceIn(0L, AmortizationEngine.MAX_BALANCE_CENTS),
+                )
+            }
         if (totalOriginal <= 0L) return 0f
-        val paid = (totalOriginal - totalCurrent).coerceAtLeast(0L)
+        val paid = AmortizationEngine.safeSubtract(totalOriginal, totalCurrent).coerceAtLeast(0L)
         return (paid.toDouble() / totalOriginal.toDouble()).toFloat().coerceIn(0f, 1f)
     }
 

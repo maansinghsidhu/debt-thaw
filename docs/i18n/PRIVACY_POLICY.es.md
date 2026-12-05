@@ -14,7 +14,9 @@ DebtThaw no contiene **ningún SDK publicitario**, **ninguna analítica de compo
 La compilación de código abierto `foss` (distribuida en F-Droid, IzzyOnDroid y GitHub Releases) declara **cero permiso `INTERNET`**. Tu libro de deudas, simulaciones y copias cifradas AES-256-GCM permanecen estrictamente en tu dispositivo.
 
 ## 4. Sincronización en la nube opcional (Variante `play`)
-El inicio de sesión es estrictamente opcional. Si eliges iniciar sesión con Google o correo en la compilación de Google Play, tu cuenta queda aislada en el entorno de autenticación de DebtThaw (`debt-thaw-68ldq`) y tus copias se guardan únicamente bajo tu ID en la base de datos Firestore dedicada (`debt-thaw`). Puedes cerrar sesión en un toque o eliminar permanentemente tu cuenta y datos en la nube desde **Ajustes**.
+El inicio de sesión es estrictamente opcional. Si eliges iniciar sesión con Google o correo en la compilación de Google Play, tu cuenta queda aislada en el entorno de autenticación de DebtThaw (`debt-thaw-68ldq`) y tus copias (cifradas en tránsito y en reposo) se guardan únicamente bajo tu ID en la base de datos Firestore dedicada (`debt-thaw`). Puedes cerrar sesión en un toque o eliminar permanentemente tu cuenta y datos en la nube desde **Ajustes** o mediante el [Account Deletion Portal](https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#debt-thaw).
+
+Consulta también la [Northfield Software Ltd Privacy Policy](https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#debt-thaw).
 
 ## 5. Control de almacenamiento local y portabilidad
 Conservas la propiedad total de tus datos en todo momento:

@@ -2,9 +2,12 @@ package io.appfactory.debtthaw.ui.state
 
 import android.app.Activity
 import androidx.annotation.StringRes
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import io.appfactory.debtthaw.AppContainer
 import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.data.preferences.UserPreferences
@@ -14,10 +17,12 @@ import io.appfactory.debtthaw.domain.engine.CurrencyFormat
 import io.appfactory.debtthaw.domain.engine.MilestoneEngine
 import io.appfactory.debtthaw.domain.engine.RefinanceAnalyzer
 import io.appfactory.debtthaw.domain.model.DebtItem
+import io.appfactory.debtthaw.domain.model.MilestoneBadge
 import io.appfactory.debtthaw.domain.model.PaymentRecord
 import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.RefinanceInput
 import io.appfactory.debtthaw.domain.model.SimulationConfig
+import io.appfactory.debtthaw.domain.model.StrategyComparison
 import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.AccountState
@@ -26,13 +31,19 @@ import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 sealed interface DebtThawAction {
     data class UpsertDebt(val debt: DebtItem) : DebtThawAction
@@ -131,9 +142,35 @@ private data class PlatformBundle(
     val syncStatus: CloudSyncStatus,
 )
 
-class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
-    private val localState = MutableStateFlow(LocalTransientState())
-    private val effects = DebtThawSideEffects(container, localState, viewModelScope)
+private data class ComputedPortfolio(
+    val debts: List<DebtItem>,
+    val payments: List<PaymentRecord>,
+    val windfalls: List<WindfallEvent>,
+    val prefs: UserPreferences,
+    val tier: AppTier,
+    val comparison: StrategyComparison,
+    val milestones: List<MilestoneBadge>,
+    val totalOriginalCents: Long,
+    val totalCurrentCents: Long,
+    val totalMinimumCents: Long,
+    val thawedFraction: Float,
+    val effectiveStrategy: PayoffStrategy,
+    val effectiveExtraMonthlyCents: Long,
+    val effectiveBiweeklyBoost: Boolean,
+)
+
+class DebtThawViewModel(
+    private val container: AppContainer,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
+    private val localState =
+        MutableStateFlow(
+            LocalTransientState(
+                refinanceInput = restoreRefinanceInput(savedStateHandle),
+                reauthPrompt = restoreReauthPrompt(savedStateHandle),
+            ),
+        )
+    private val effects = DebtThawSideEffects(container, localState, savedStateHandle, viewModelScope)
 
     private val coreDataFlow =
         combine(
@@ -142,6 +179,19 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             container.repository.windfalls,
             container.preferencesRepository.preferences,
         ) { debts, payments, windfalls, prefs -> CoreBundle(debts, payments, windfalls, prefs) }
+
+    private val computedPortfolioFlow =
+        combine(
+            coreDataFlow,
+            container.entitlementRepository.tier,
+        ) { core, tier ->
+            computePortfolio(core, tier)
+        }.flowOn(Dispatchers.Default)
+            .shareIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000L),
+                replay = 1,
+            )
 
     private val platformFlow =
         combine(
@@ -152,9 +202,33 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             container.cloudSyncRepository.syncStatus,
         ) { tier, source, plan, account, syncStatus -> PlatformBundle(tier, source, plan, account, syncStatus) }
 
+    init {
+        viewModelScope.launch(Dispatchers.IO) {
+            computedPortfolioFlow
+                .map { portfolio ->
+                    WidgetSnapshotInput(
+                        debts = portfolio.debts,
+                        thawedFraction = portfolio.thawedFraction,
+                        totalCurrent = portfolio.totalCurrentCents,
+                        effectiveStrategy = portfolio.effectiveStrategy,
+                        debtFreeDate = portfolio.comparison.activeSchedule.debtFreeDate,
+                    )
+                }.distinctUntilChanged()
+                .collect { input ->
+                    try {
+                        refreshWidgetSnapshot(container, input)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // Widget refresh is best-effort
+                    }
+                }
+        }
+    }
+
     val uiState: StateFlow<DebtThawUiState> =
-        combine(coreDataFlow, platformFlow, localState) { core, platform, transient ->
-            buildUiState(core, platform, transient)
+        combine(computedPortfolioFlow, platformFlow, localState) { portfolio, platform, transient ->
+            buildUiState(portfolio, platform, transient)
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
@@ -163,15 +237,14 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
                 authCapabilities = container.accountAuthRepository.capabilities,
                 isBillingLive = container.entitlementRepository.isBillingLive,
                 advisorEngineDescription = container.aiAdvisorRepository.engineDescription,
+                refinanceInput = localState.value.refinanceInput,
+                refinanceAnalysis = RefinanceAnalyzer.analyze(localState.value.refinanceInput),
+                reauthPrompt = localState.value.reauthPrompt,
             ),
         )
 
-    private fun buildUiState(
-        core: CoreBundle,
-        platform: PlatformBundle,
-        transient: LocalTransientState,
-    ): DebtThawUiState {
-        val isPro = platform.tier == AppTier.PRO
+    private fun computePortfolio(core: CoreBundle, tier: AppTier): ComputedPortfolio {
+        val isPro = tier == AppTier.PRO
         val effectiveStrategy =
             if (!isPro && core.prefs.selectedStrategy == PayoffStrategy.CUSTOM) {
                 PayoffStrategy.AVALANCHE
@@ -194,29 +267,49 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
                 ),
             )
         val thawedFraction = MilestoneEngine.computeThawedFraction(core.debts)
-        val totalCurrent = core.debts.sumOf { it.currentBalanceCents }
-        val totalOriginal = core.debts.sumOf { it.originalBalanceCents.coerceAtLeast(it.currentBalanceCents) }
-        val totalMin = core.debts.filter { !it.isPaidOff }.sumOf { it.minimumPaymentCents }
+        val totalCurrent =
+            core.debts.fold(0L) { sum, item ->
+                AmortizationEngine.safeAdd(sum, item.currentBalanceCents.coerceAtLeast(0L))
+            }
+        val totalOriginal =
+            core.debts.fold(0L) { sum, item ->
+                val clampedOriginal = item.originalBalanceCents.coerceAtLeast(item.currentBalanceCents)
+                AmortizationEngine.safeAdd(sum, clampedOriginal.coerceAtLeast(0L))
+            }
+        val totalMin =
+            core.debts
+                .filter { !it.isPaidOff }
+                .fold(0L) { sum, item -> AmortizationEngine.safeAdd(sum, item.minimumPaymentCents.coerceAtLeast(0L)) }
 
-        viewModelScope.launch {
-            refreshWidgetSnapshot(
-                container = container,
-                input =
-                WidgetSnapshotInput(
-                    debts = core.debts,
-                    thawedFraction = thawedFraction,
-                    totalCurrent = totalCurrent,
-                    effectiveStrategy = effectiveStrategy,
-                    debtFreeDate = comparison.activeSchedule.debtFreeDate,
-                ),
-            )
-        }
-
-        return DebtThawUiState(
+        return ComputedPortfolio(
             debts = core.debts,
             payments = core.payments,
             windfalls = core.windfalls,
-            preferences = core.prefs,
+            prefs = core.prefs,
+            tier = tier,
+            comparison = comparison,
+            milestones = MilestoneEngine.computeMilestones(core.debts, core.payments),
+            totalOriginalCents = totalOriginal,
+            totalCurrentCents = totalCurrent,
+            totalMinimumCents = totalMin,
+            thawedFraction = thawedFraction,
+            effectiveStrategy = effectiveStrategy,
+            effectiveExtraMonthlyCents = effectiveExtra,
+            effectiveBiweeklyBoost = effectiveBiweekly,
+        )
+    }
+
+    private fun buildUiState(
+        portfolio: ComputedPortfolio,
+        platform: PlatformBundle,
+        transient: LocalTransientState,
+    ): DebtThawUiState {
+        val isPro = platform.tier == AppTier.PRO
+        return DebtThawUiState(
+            debts = portfolio.debts,
+            payments = portfolio.payments,
+            windfalls = portfolio.windfalls,
+            preferences = portfolio.prefs,
             tier = platform.tier,
             entitlementSource = platform.source,
             selectedBillingPlan = platform.selectedPlan,
@@ -229,15 +322,15 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             authSuccessTick = transient.authSuccessTick,
             passwordResetMessage = transient.passwordResetMessage,
             reauthPrompt = transient.reauthPrompt,
-            comparison = comparison,
-            milestones = MilestoneEngine.computeMilestones(core.debts, core.payments),
-            totalOriginalCents = totalOriginal,
-            totalCurrentCents = totalCurrent,
-            totalMinimumCents = totalMin,
-            thawedFraction = thawedFraction,
-            effectiveStrategy = effectiveStrategy,
-            effectiveExtraMonthlyCents = effectiveExtra,
-            effectiveBiweeklyBoost = effectiveBiweekly,
+            comparison = portfolio.comparison,
+            milestones = portfolio.milestones,
+            totalOriginalCents = portfolio.totalOriginalCents,
+            totalCurrentCents = portfolio.totalCurrentCents,
+            totalMinimumCents = portfolio.totalMinimumCents,
+            thawedFraction = portfolio.thawedFraction,
+            effectiveStrategy = portfolio.effectiveStrategy,
+            effectiveExtraMonthlyCents = portfolio.effectiveExtraMonthlyCents,
+            effectiveBiweeklyBoost = portfolio.effectiveBiweeklyBoost,
             advisorPlan = if (isPro) transient.advisorPlan else null,
             isAdvisorLoading = transient.isAdvisorLoading,
             advisorEngineDescription = container.aiAdvisorRepository.engineDescription,
@@ -312,6 +405,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         is DebtThawAction.UpdateRefinance -> {
+            persistRefinanceInput(savedStateHandle, action.input)
             localState.value = localState.value.copy(refinanceInput = action.input)
             true
         }
@@ -321,7 +415,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
         }
         DebtThawAction.ExportPdf, DebtThawAction.ExportCsv -> {
             val asPdf = action == DebtThawAction.ExportPdf
-            viewModelScope.launch {
+            launchSafe(fallbackError = resString(R.string.msg_export_failed, "")) {
                 exportAndShareSchedule(container, uiState.value.comparison.activeSchedule, asPdf)
                     .onSuccess { effects.postStatus(it) }
                     .onFailure { effects.postStatus(resString(R.string.msg_export_failed, it.message.orEmpty())) }
@@ -359,9 +453,11 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         DebtThawAction.SignOut -> {
-            viewModelScope.launch {
-                container.accountAuthRepository.signOut()
-                container.cloudSyncRepository.resetLocalSyncState()
+            launchSafe {
+                withContext(Dispatchers.IO) {
+                    container.accountAuthRepository.signOut()
+                    container.cloudSyncRepository.resetLocalSyncState()
+                }
                 effects.postStatus(resString(R.string.msg_signed_out))
             }
             true
@@ -387,6 +483,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         DebtThawAction.CancelAccountDeletionReauth -> {
+            persistReauthPrompt(savedStateHandle, null)
             localState.value = localState.value.copy(reauthPrompt = null, isAuthBusy = false)
             true
         }
@@ -395,7 +492,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun handleBackupAndPlanAction(action: DebtThawAction): Boolean = when (action) {
         is DebtThawAction.ExportEncryptedBackup -> {
-            viewModelScope.launch {
+            launchSafe {
                 exportAndShareVault(container, action.passphrase)
                     .onSuccess { envelope ->
                         localState.value =
@@ -408,7 +505,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         is DebtThawAction.RestoreEncryptedBackup -> {
-            viewModelScope.launch(Dispatchers.IO) {
+            runIo(null, fallbackError = resString(R.string.msg_restore_failed)) {
                 container.repository
                     .restoreEncryptedBackup(action.envelope, action.passphrase)
                     .onSuccess { count -> effects.postStatus(resString(R.string.msg_restored_debts, count)) }
@@ -428,7 +525,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         is DebtThawAction.UpgradePlan -> {
-            viewModelScope.launch(Dispatchers.IO) {
+            runIo(null, fallbackError = resString(R.string.msg_checkout_failed)) {
                 container.entitlementRepository
                     .purchaseOrPreviewUpgrade(action.plan)
                     .onSuccess {
@@ -438,12 +535,14 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             true
         }
         DebtThawAction.RestorePurchases -> {
-            viewModelScope.launch(Dispatchers.IO) {
-                container.entitlementRepository.restorePurchases().onSuccess { tier ->
-                    val msg =
-                        resString(if (tier == AppTier.PRO) R.string.msg_pro_restored else R.string.msg_no_pro_purchase)
-                    effects.postStatus(msg)
-                }
+            runIo(null, fallbackError = resString(R.string.msg_no_pro_purchase)) {
+                container.entitlementRepository
+                    .restorePurchases()
+                    .onSuccess { tier ->
+                        val msgRes =
+                            if (tier == AppTier.PRO) R.string.msg_pro_restored else R.string.msg_no_pro_purchase
+                        effects.postStatus(resString(msgRes))
+                    }.onFailure { effects.postStatus(it.message ?: resString(R.string.msg_no_pro_purchase)) }
             }
             true
         }
@@ -460,7 +559,7 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
             DebtThawAction.CompleteOnboarding ->
                 runIo(null) { container.preferencesRepository.setOnboardingCompleted(true) }
             DebtThawAction.ClearExportCache ->
-                viewModelScope.launch {
+                launchSafe(fallbackError = resString(R.string.msg_clear_cache_failed)) {
                     val ok = clearExportCacheFiles(container)
                     effects.postStatus(
                         resString(if (ok) R.string.msg_cleared_cache else R.string.msg_clear_cache_failed),
@@ -476,15 +575,42 @@ class DebtThawViewModel(private val container: AppContainer) : ViewModel() {
     private fun resString(@StringRes resId: Int, vararg args: Any): String =
         AppLocaleManager.wrapContext(container.appContext).getString(resId, *args)
 
-    private fun runIo(successMsg: String?, block: suspend () -> Unit) {
+    private fun launchSafe(fallbackError: String? = null, block: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                effects.postStatus(fallbackError ?: e.message ?: resString(R.string.msg_action_failed))
+            }
+        }
+    }
+
+    private fun runIo(
+        successMsg: String?,
+        fallbackError: String? = null,
+        block: suspend () -> Unit,
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
-            block()
-            if (successMsg != null) effects.postStatus(successMsg)
+            try {
+                block()
+                if (successMsg != null) effects.postStatus(successMsg)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                effects.postStatus(e.message ?: fallbackError ?: resString(R.string.msg_action_failed))
+            }
         }
     }
 
     class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T = DebtThawViewModel(container) as T
+        override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T =
+            DebtThawViewModel(container, extras.createSavedStateHandle()) as T
+
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            DebtThawViewModel(container, SavedStateHandle()) as T
     }
 }

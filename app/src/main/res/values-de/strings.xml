@@ -172,7 +172,7 @@
     <string name="auth_error_forgot_email_required">Gib oben zuerst deine E-Mail-Adresse ein, um das Passwort zurückzusetzen.</string>
     <string name="action_continue_without_account">Ohne Konto fortfahren (Offline)</string>
     <string name="cd_glacier_sync_hero">DebtThaw Cloud-Synchronisierung</string>
-    <string name="auth_hero_title">Optionale verschlüsselte Cloud-Sync</string>
+    <string name="auth_hero_title">Optionale Cloud-Synchronisierung</string>
     <string name="auth_hero_body" formatted="false">Sichere deinen Schuldenplan geräteübergreifend. DebtThaw arbeitet immer 100% offline ohne Bank-Logins.</string>
     <string name="action_continue_with_google">Mit Google fortfahren</string>
     <string name="auth_divider_or_email">ODER MIT E-MAIL</string>
@@ -249,7 +249,7 @@
     <string name="settings_foss_offline_title" formatted="false">100% Offline-Datenspeicher</string>
     <string name="settings_foss_offline_body">Diese Open-Source-Edition läuft komplett offline ohne Netzwerkberechtigung. Nutze den verschlüsselten lokalen Tresor unten für Übertragungen.</string>
     <string name="settings_account_cloud_title">Konto &amp; Cloud-Sync</string>
-    <string name="settings_account_cloud_body" formatted="false">Optionales verschlüsseltes Cloud-Backup synchronisiert deine Schulden geräteübergreifend. Dein Buch läuft immer 100% offline.</string>
+    <string name="settings_account_cloud_body" formatted="false">Optionales Cloud-Backup (bei Übertragung und Speicherung verschlüsselt) synchronisiert deine Schulden geräteübergreifend. Dein Buch läuft immer 100% offline.</string>
     <string name="action_sign_in_create">Anmelden / Konto erstellen</string>
     <string name="action_sync_now">Jetzt sync.</string>
     <string name="action_log_out">Abmelden</string>
@@ -335,7 +335,9 @@
     <string name="privacy_h2">2. Keine Werbung &amp; keine Tracker</string>
     <string name="privacy_b2">DebtThaw enthält keine Werbe-SDKs, keine Analysen und keine Telemetrie. Der FOSS-Build hat keine Netzwerkberechtigungen.</string>
     <string name="privacy_h3">3. Optionale Cloud-Sync (nur Google Play)</string>
-    <string name="privacy_b3">Wenn du dich in der Google-Play-Version mit Google oder E-Mail anmeldest, ist dein Konto isoliert und verschlüsselte Snapshots liegen nur unter deiner ID in Firestore.</string>
+    <string name="privacy_b3">Wenn du dich in der Google-Play-Version mit Google oder E-Mail anmeldest, ist dein Konto isoliert und Snapshots (bei Übertragung und Speicherung verschlüsselt) liegen nur unter deiner ID in Firestore.</string>
+    <string name="action_open_privacy_policy_web">Online-Datenschutzerklärung öffnen</string>
+    <string name="action_account_deletion_portal">Kontolöschungsportal</string>
     <string name="privacy_h4">4. Konto- &amp; Datenlöschung</string>
     <string name="privacy_b4">Du kannst dich jederzeit abmelden (lokale Daten bleiben) oder dein Cloud-Konto unter Einstell. -&gt; Konto -&gt; Konto löschen entfernen.</string>
 
@@ -397,7 +399,7 @@
     <string name="msg_sign_in_failed">Anmeldung derzeit nicht möglich.</string>
     <string name="msg_reset_sent">Falls ein Konto für %1$s existiert, wurde ein Link gesendet.</string>
     <string name="msg_reset_failed">E-Mail zum Zurücksetzen konnte nicht gesendet werden.</string>
-    <string name="msg_sign_in_to_sync">Melde dich an, um dein Buch verschlüsselt in der Cloud zu sichern.</string>
+    <string name="msg_sign_in_to_sync">Melde dich an, um dein Buch in der Cloud zu sichern.</string>
     <string name="msg_synced_to_cloud">%1$d Schuld(en) in Cloud synchronisiert</string>
     <string name="msg_cloud_sync_failed">Cloud-Sync fehlgeschlagen</string>
     <string name="msg_no_cloud_backup">Noch kein Cloud-Backup für dieses Konto gefunden.</string>
@@ -412,4 +414,5 @@
     <string name="share_vault_title">Verschlüsselten Tresor speichern</string>
     <string name="msg_exported_pdf">Druckbares PDF exportiert</string>
     <string name="msg_exported_csv">CSV-Tabelle exportiert</string>
+    <string name="msg_action_failed">Aktion konnte nicht ausgeführt werden</string>
 </resources>

@@ -1,11 +1,15 @@
 package io.appfactory.debtthaw.ui.sheets
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -28,9 +32,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.BuildConfig
 import io.appfactory.debtthaw.R
@@ -62,6 +68,8 @@ fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: () -> Unit)
 
 @Composable
 fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onProceedToFinalStep: () -> Unit) {
+    val context = LocalContext.current
+    val deletionPortalUrl = stringResource(R.string.url_delete_account)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.dialog_delete_step1_title)) },
@@ -73,6 +81,18 @@ fun DeleteAccountStepOneDialog(email: String, onDismiss: () -> Unit, onProceedTo
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (!DistributionInfo.IS_FOSS) {
+                    TextButton(
+                        onClick = { openExternalUrl(context, deletionPortalUrl) },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("btn_account_deletion_portal_dialog"),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_account_deletion_portal),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         },
         confirmButton = {
@@ -284,6 +304,9 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
                     )
                 }
             }
+            if (type == LegalSheetType.PRIVACY_POLICY) {
+                PrivacyPolicyExternalLinks()
+            }
             Row(modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.action_close))
@@ -292,6 +315,40 @@ fun LegalDocumentSheet(type: LegalSheetType, onDismiss: () -> Unit) {
             Spacer(modifier = Modifier.height(12.dp))
         }
     }
+}
+
+@Composable
+private fun PrivacyPolicyExternalLinks() {
+    val context = LocalContext.current
+    val privacyUrl = stringResource(R.string.url_privacy_policy)
+    val deletionUrl = stringResource(R.string.url_delete_account)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        TextButton(
+            onClick = { openExternalUrl(context, privacyUrl) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_privacy_policy_web"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_open_privacy_policy_web),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        TextButton(
+            onClick = { openExternalUrl(context, deletionUrl) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_deletion_portal_privacy"),
+        ) {
+            Text(
+                text = stringResource(R.string.action_account_deletion_portal),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+private fun openExternalUrl(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    runCatching { context.startActivity(intent) }
 }
 
 @Composable
