@@ -39,6 +39,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.debtthaw"
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
