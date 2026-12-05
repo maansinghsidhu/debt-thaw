@@ -75,22 +75,7 @@ object AppLocaleManager {
 
     fun wrapContext(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val localeManager = base.getSystemService(LocaleManager::class.java)
-            val appLocales = localeManager?.applicationLocales
-            if (appLocales != null && !appLocales.isEmpty) {
-                val tag = normalizeSupportedTag(appLocales[0].toLanguageTag())
-                if (tag.isNotEmpty()) {
-                    val activeLocale = Locale.forLanguageTag(tag)
-                    if (Locale.getDefault() != activeLocale) {
-                        Locale.setDefault(activeLocale)
-                    }
-                    val currentConfigLocale = base.resources.configuration.locales[0]
-                    if (!currentConfigLocale.toLanguageTag().equals(activeLocale.toLanguageTag(), ignoreCase = true)) {
-                        return createLocalizedContext(base, tag)
-                    }
-                }
-            }
-            return base
+            return wrapTiramisuContext(base)
         }
         val tag =
             base
@@ -99,6 +84,26 @@ object AppLocaleManager {
                 .orEmpty()
         val normalized = normalizeSupportedTag(tag)
         return if (normalized.isEmpty()) base else createLocalizedContext(base, normalized)
+    }
+
+    private fun wrapTiramisuContext(base: Context): Context {
+        val appLocales =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                base.getSystemService(LocaleManager::class.java)?.applicationLocales
+            } else {
+                null
+            }
+        val rawTag = appLocales?.takeIf { !it.isEmpty }?.get(0)?.toLanguageTag().orEmpty()
+        val tag = normalizeSupportedTag(rawTag)
+        val activeLocale = if (tag.isNotEmpty()) Locale.forLanguageTag(tag) else null
+        if (activeLocale != null && Locale.getDefault() != activeLocale) {
+            Locale.setDefault(activeLocale)
+        }
+        val currentConfigLocale = base.resources.configuration.locales[0]
+        val needsWrap =
+            activeLocale != null &&
+                !currentConfigLocale.toLanguageTag().equals(activeLocale.toLanguageTag(), ignoreCase = true)
+        return if (needsWrap) createLocalizedContext(base, tag) else base
     }
 
     fun createLocalizedContext(base: Context, languageTag: String): Context {

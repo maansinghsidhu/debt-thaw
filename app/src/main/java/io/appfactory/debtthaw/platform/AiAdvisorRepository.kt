@@ -248,16 +248,13 @@ object OfflineDebtStrategist {
         }
     }
 
-    private fun localizedDuration(localized: Context?, months: Int): String {
-        if (localized == null) return CurrencyFormat.formatMonthsDuration(months)
-        if (months <= 0) return localized.getString(R.string.duration_debt_free)
-        val years = months / 12
-        val remMonths = months % 12
-        return when {
-            years > 0 && remMonths > 0 -> localized.getString(R.string.duration_years_months, years, remMonths)
-            years > 0 -> localized.getString(R.string.duration_years, years)
-            else -> localized.getString(R.string.duration_months, remMonths)
-        }
+    private fun localizedDuration(localized: Context?, months: Int): String = when {
+        localized == null -> CurrencyFormat.formatMonthsDuration(months)
+        months <= 0 -> localized.getString(R.string.duration_debt_free)
+        months / 12 > 0 && months % 12 > 0 ->
+            localized.getString(R.string.duration_years_months, months / 12, months % 12)
+        months / 12 > 0 -> localized.getString(R.string.duration_years, months / 12)
+        else -> localized.getString(R.string.duration_months, months % 12)
     }
 
     private fun str(context: Context?, @StringRes resId: Int, fallback: String, vararg args: Any): String =
