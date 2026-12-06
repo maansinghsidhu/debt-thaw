@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">निश्चित जोखिम-मुक्त लाभ के लिए टैक्स रिफ़ंड या बोनस %1$s (%2$s) में लगाएँ।</string>
     <string name="ai_plan_tip_windfall_scheduled">कुल %2$s के %1$d निर्धारित विंडफ़ॉल आपकी चुकौती अवधि को तेज़ कर रहे हैं।</string>
     <string name="ai_plan_tip_biweekly">%1$s पर द्वि-साप्ताहिक गति प्रति वर्ष एक पूर्ण अतिरिक्त मूलधन भुगतान जोड़ती है।</string>
+    <string name="cta_start_intro_7d">%1$s में 7 दिन शुरू करें</string>
+    <string name="plan_intro_then_cycle">%1$s में 7 दिन, फिर %2$s</string>
+    <string name="sub_disclosure_renewal">%1$s में 7-दिन का परिचयात्मक ऑफर, फिर %2$s। Google Play में रद्द न करने पर स्वतः नवीनीकृत होगा।</string>
+    <string name="sub_pending_notice">आपकी Google Play खरीदारी पुष्टि के लिए लंबित है। पूरा होते ही Pro अपने आप अनलॉक हो जाएगा।</string>
 </resources>

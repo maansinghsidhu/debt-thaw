@@ -147,7 +147,7 @@ class AppRootUiTest {
 
         composeRule.onNodeWithTag("plan_card_lifetime").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_upgrade_pro").performScrollTo().performClick()
-        assertTrue(DebtThawAction.UpgradePlan(BillingPlanOption.LIFETIME) in actions)
+        assertTrue(actions.any { it is DebtThawAction.UpgradePlan && it.plan == BillingPlanOption.LIFETIME })
 
         composeRule.onNodeWithTag("btn_restore_purchases").performScrollTo().performClick()
         assertTrue(DebtThawAction.RestorePurchases in actions)

@@ -1,0 +1,4 @@
+DebtThaw 1.0.1:
+• Google Play Billing dengan harga regional & promo Pro 7 hari hemat
+• Pilihan buka Pro seumur hidup sekali bayar selain paket Bulanan & Tahunan
+• Penyempurnaan QA menyeluruh di 13 bahasa, aksesibilitas, dan kalkulasi offline

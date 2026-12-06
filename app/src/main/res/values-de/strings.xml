@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">Steuerrückzahlungen oder Boni auf %1$s (%2$s) bringen sichere Zinsersparnis.</string>
     <string name="ai_plan_tip_windfall_scheduled">%1$d geplante Sonderzahlung(en) über %2$s verkürzen Ihren Horizont.</string>
     <string name="ai_plan_tip_biweekly">Zweiwöchentliche Zahlung für %1$s ergibt eine volle Extrarate pro Jahr.</string>
+    <string name="cta_start_intro_7d">7 Tage für %1$s starten</string>
+    <string name="plan_intro_then_cycle">7 Tage für %1$s, danach %2$s</string>
+    <string name="sub_disclosure_renewal">7 Tage Einführungsangebot für %1$s, danach %2$s. Verlängert sich automatisch, sofern nicht in Google Play gekündigt.</string>
+    <string name="sub_pending_notice">Dein Google Play-Kauf wartet auf Bestätigung. Pro wird danach automatisch freigeschaltet.</string>
 </resources>

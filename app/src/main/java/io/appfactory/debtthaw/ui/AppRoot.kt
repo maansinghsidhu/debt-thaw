@@ -227,20 +227,27 @@ private fun AppRootContent(
                 onContinueOffline = { onSetOverlay(AppOverlay.NONE) },
                 modifier = modifier,
             )
-        AppOverlay.SUBSCRIPTION ->
+        AppOverlay.SUBSCRIPTION -> {
+            LaunchedEffect(Unit) {
+                if (uiState.isBillingLive) {
+                    onAction(DebtThawAction.RefreshBillingCatalog)
+                }
+            }
             SubscriptionScreen(
                 tier = uiState.tier,
                 selectedPlan = uiState.selectedBillingPlan,
+                billingCatalog = uiState.billingCatalog,
                 isBillingLive = uiState.isBillingLive,
                 isFossBuild = DistributionInfo.IS_FOSS,
                 onSelectPlan = { onAction(DebtThawAction.SelectBillingPlan(it)) },
-                onUpgradePlan = { onAction(DebtThawAction.UpgradePlan(it)) },
+                onUpgradePlan = { onAction(DebtThawAction.UpgradePlan(it, activity)) },
                 onRestorePurchases = { onAction(DebtThawAction.RestorePurchases) },
                 onOpenPrivacyPolicy = { onOpenLegalSheet(LegalSheetType.PRIVACY_POLICY) },
                 onOpenTerms = { onOpenLegalSheet(LegalSheetType.TERMS_OF_SERVICE) },
                 onBack = { onSetOverlay(AppOverlay.NONE) },
                 modifier = modifier,
             )
+        }
         AppOverlay.NONE ->
             Scaffold(
                 modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },

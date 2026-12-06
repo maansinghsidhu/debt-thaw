@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">Direcione restituições ou bônus para %1$s (%2$s) com retorno garantido.</string>
     <string name="ai_plan_tip_windfall_scheduled">%1$d aporte(s) agendado(s) somando %2$s aceleram seu horizonte de quitação.</string>
     <string name="ai_plan_tip_biweekly">A aceleração quinzenal em %1$s adiciona um pagamento extra completo por ano.</string>
+    <string name="cta_start_intro_7d">Comece 7 dias por %1$s</string>
+    <string name="plan_intro_then_cycle">7 dias por %1$s, depois %2$s</string>
+    <string name="sub_disclosure_renewal">Oferta inicial de 7 dias por %1$s, depois %2$s. Renova automaticamente salvo cancelamento no Google Play.</string>
+    <string name="sub_pending_notice">Sua compra no Google Play aguarda confirmação. O Pro será desbloqueado automaticamente ao concluir.</string>
 </resources>

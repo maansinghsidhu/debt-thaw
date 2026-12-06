@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">세금 환급금이나 보너스를 %1$s (%2$s)에 투입하면 확실한 무위험 수익을 얻습니다.</string>
     <string name="ai_plan_tip_windfall_scheduled">총 %2$s 규모의 예정된 목돈 상환 %1$d건이 완납 시점을 앞당깁니다.</string>
     <string name="ai_plan_tip_biweekly">%1$s 격주 상환은 연간 1회분의 추가 원금 상환 효과를 냅니다.</string>
+    <string name="cta_start_intro_7d">%1$s로 7일 시작</string>
+    <string name="plan_intro_then_cycle">7일 %1$s, 이후 %2$s</string>
+    <string name="sub_disclosure_renewal">첫 7일 %1$s, 이후 %2$s. Google Play에서 취소하지 않으면 자동 갱신됩니다.</string>
+    <string name="sub_pending_notice">Google Play 결제가 확인 대기 중입니다. 완료되면 Pro가 자동으로 잠금 해제됩니다.</string>
 </resources>

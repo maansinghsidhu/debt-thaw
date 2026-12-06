@@ -19,8 +19,8 @@ android {
         applicationId = "io.appfactory.debtthaw"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
@@ -40,6 +40,7 @@ android {
         create("play") {
             dimension = "distribution"
             applicationId = "com.debtthaw"
+            buildConfigField("boolean", "BILLING_ENABLED", "true")
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
@@ -59,6 +60,7 @@ android {
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")
+    val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
     signingConfigs {
         if (keystorePropsFile.exists()) {
             val props = Properties().apply { keystorePropsFile.inputStream().use { load(it) } }
@@ -68,6 +70,13 @@ android {
                 keyAlias = props.getProperty("keyAlias")
                 keyPassword = props.getProperty("keyPassword")
             }
+        } else if (!envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists()) {
+            create("release") {
+                storeFile = file(envKeystorePath)
+                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PLAY_KEY_ALIAS")
+                keyPassword = System.getenv("PLAY_KEY_PASSWORD")
+            }
         }
     }
 
@@ -75,6 +84,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -172,6 +184,7 @@ dependencies {
     "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.ai)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
+    "playImplementation"(libs.play.billing.ktx)
     "playImplementation"("com.google.android.play:review-ktx:2.0.2")
 
     debugImplementation(libs.androidx.compose.ui.tooling)

@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">Destina reembolsos o bonos a %1$s (%2$s) para un retorno garantizado sin riesgo.</string>
     <string name="ai_plan_tip_windfall_scheduled">%1$d ingreso(s) extra por %2$s se acumulan en tu horizonte de pago.</string>
     <string name="ai_plan_tip_biweekly">El acelerador quincenal en %1$s añade un pago completo de capital al año.</string>
+    <string name="cta_start_intro_7d">Empieza 7 días por %1$s</string>
+    <string name="plan_intro_then_cycle">7 días por %1$s, luego %2$s</string>
+    <string name="sub_disclosure_renewal">Oferta inicial de 7 días por %1$s, luego %2$s. Se renueva automáticamente salvo cancelación en Google Play.</string>
+    <string name="sub_pending_notice">Tu compra en Google Play está pendiente de confirmación. Pro se activará automáticamente al completarse.</string>
 </resources>

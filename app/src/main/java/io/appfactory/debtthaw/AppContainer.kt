@@ -10,14 +10,15 @@ import io.appfactory.debtthaw.platform.CloudSyncRepository
 import io.appfactory.debtthaw.platform.EntitlementRepository
 import io.appfactory.debtthaw.platform.FlavorPlatformFactory
 import io.appfactory.debtthaw.platform.InAppReviewHelper
-import io.appfactory.debtthaw.platform.LocalPreviewEntitlementRepository
 import io.appfactory.debtthaw.platform.PdfScheduleExporter
 
 class AppContainer(val appContext: Context) {
     val database: DebtThawDatabase by lazy { DebtThawDatabase.build(appContext) }
     val repository: DebtThawRepository by lazy { DebtThawRepository(database) }
     val preferencesRepository: UserPreferencesRepository by lazy { UserPreferencesRepository(appContext) }
-    val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
+    val entitlementRepository: EntitlementRepository by lazy {
+        FlavorPlatformFactory.createEntitlementRepository(appContext)
+    }
     val accountAuthRepository: AccountAuthRepository by lazy {
         FlavorPlatformFactory.createAccountAuthRepository(appContext)
     }

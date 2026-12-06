@@ -1,0 +1,4 @@
+DebtThaw 1.0.1:
+• Bölgesel fiyatlandırma ve 7 günlük uygun fiyatlı Pro tanışma teklifiyle Google Play faturalandırma
+• Aylık ve Yıllık planların yanında tek seferlik Ömür Boyu Pro seçeneği
+• 13 dilin tamamında kapsamlı QA iyileştirmeleri ve çevrimdışı ödeme hesaplamaları

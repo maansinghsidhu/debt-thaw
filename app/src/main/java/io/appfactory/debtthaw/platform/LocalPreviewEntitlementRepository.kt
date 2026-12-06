@@ -1,5 +1,6 @@
 package io.appfactory.debtthaw.platform
 
+import android.app.Activity
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -8,7 +9,6 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.appfactory.debtthaw.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,11 +44,13 @@ class LocalPreviewEntitlementRepository(
     private val _tier = MutableStateFlow(AppTier.FREE)
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
     private val _selectedPlan = MutableStateFlow(BillingPlanOption.YEARLY)
+    private val _billingCatalog = MutableStateFlow(BillingCatalogState())
 
     override val tier: StateFlow<AppTier> = _tier.asStateFlow()
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
     override val selectedPlan: StateFlow<BillingPlanOption> = _selectedPlan.asStateFlow()
-    override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
+    override val billingCatalog: StateFlow<BillingCatalogState> = _billingCatalog.asStateFlow()
+    override val isBillingLive: Boolean = false
 
     init {
         scope.launch { refreshEntitlements() }
@@ -68,7 +70,7 @@ class LocalPreviewEntitlementRepository(
         _selectedPlan.value = plan
     }
 
-    override suspend fun purchaseOrPreviewUpgrade(plan: BillingPlanOption): Result<AppTier> {
+    override suspend fun purchaseOrPreviewUpgrade(plan: BillingPlanOption, activity: Activity?): Result<AppTier> {
         selectPlan(plan)
         return if (isBillingLive) {
             Result.failure(IllegalStateException("Play Billing checkout flow is handled by Play Store."))

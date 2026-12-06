@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">Arahkan bonus atau pengembalian pajak ke %1$s (%2$s) untuk hasil pasti bebas risiko.</string>
     <string name="ai_plan_tip_windfall_scheduled">%1$d dana tak terduga senilai %2$s mempercepat target bebas utang Anda.</string>
     <string name="ai_plan_tip_biweekly">Akselerasi dua mingguan pada %1$s menambah satu pembayaran pokok penuh per tahun.</string>
+    <string name="cta_start_intro_7d">Mulai 7 hari seharga %1$s</string>
+    <string name="plan_intro_then_cycle">7 hari %1$s, lalu %2$s</string>
+    <string name="sub_disclosure_renewal">Promo 7 hari seharga %1$s, lalu %2$s. Diperpanjang otomatis kecuali dibatalkan di Google Play.</string>
+    <string name="sub_pending_notice">Pembelian Google Play Anda menunggu konfirmasi. Pro terbuka otomatis setelah selesai.</string>
 </resources>

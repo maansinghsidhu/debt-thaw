@@ -3,6 +3,9 @@ package io.appfactory.debtthaw.platform
 import android.content.Context
 
 object FlavorPlatformFactory {
+    fun createEntitlementRepository(context: Context): EntitlementRepository =
+        LocalPreviewEntitlementRepository(context.applicationContext)
+
     fun createAccountAuthRepository(context: Context): AccountAuthRepository {
         context.applicationContext
         return PlatformAccountAuthRepository()

@@ -50,7 +50,9 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.BuildConfig
 import io.appfactory.debtthaw.R
 import io.appfactory.debtthaw.platform.AppTier
+import io.appfactory.debtthaw.platform.BillingCatalogState
 import io.appfactory.debtthaw.platform.BillingPlanOption
+import io.appfactory.debtthaw.platform.BillingProductOffer
 import io.appfactory.debtthaw.ui.components.GlacierThawHeroCanvas
 import io.appfactory.debtthaw.ui.theme.TabularMetricStyle
 
@@ -68,9 +70,11 @@ fun SubscriptionScreen(
     onOpenTerms: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    billingCatalog: BillingCatalogState = BillingCatalogState(),
 ) {
     val isPro = tier == AppTier.PRO
     val context = LocalContext.current
+    val selectedOffer = billingCatalog.offers[selectedPlan]
 
     Scaffold(
         modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }.testTag("screen_subscription"),
@@ -90,13 +94,40 @@ fun SubscriptionScreen(
 
             PricingTierSelector(
                 selectedPlan = selectedPlan,
+                offers = billingCatalog.offers,
                 onSelectPlan = onSelectPlan,
             )
 
             if (isBillingLive || BuildConfig.DEBUG) {
-                UpgradePlanButton(isPro = isPro, isBillingLive = isBillingLive, selectedPlan = selectedPlan) {
+                UpgradePlanButton(
+                    isPro = isPro,
+                    isBillingLive = isBillingLive,
+                    selectedPlan = selectedPlan,
+                    selectedOffer = selectedOffer,
+                ) {
                     onUpgradePlan(selectedPlan)
                 }
+            }
+
+            if (billingCatalog.hasPendingPurchase) {
+                Text(
+                    text = stringResource(R.string.sub_pending_notice),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            } else if (isBillingLive && !isPro && selectedOffer?.hasIntroOffer == true) {
+                Text(
+                    text =
+                    stringResource(
+                        R.string.sub_disclosure_renewal,
+                        selectedOffer.introFormattedPrice.orEmpty(),
+                        formatOfferCyclePrice(selectedPlan, selectedOffer.formattedPrice),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
 
             FeatureComparisonCard()
@@ -137,6 +168,7 @@ private fun UpgradePlanButton(
     isPro: Boolean,
     isBillingLive: Boolean,
     selectedPlan: BillingPlanOption,
+    selectedOffer: BillingProductOffer?,
     onClick: () -> Unit,
 ) {
     Button(
@@ -146,14 +178,25 @@ private fun UpgradePlanButton(
         Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(8.dp))
         val planTitle = stringResource(selectedPlan.titleRes)
+        val livePrice = selectedOffer?.formattedPrice ?: selectedPlan.priceLabel
+        val introPrice = selectedOffer?.introFormattedPrice
         val ctaLabel =
             when {
                 isPro -> stringResource(R.string.cta_pro_active, planTitle)
-                isBillingLive -> stringResource(R.string.cta_upgrade_live, selectedPlan.priceLabel)
+                isBillingLive && !introPrice.isNullOrBlank() ->
+                    stringResource(R.string.cta_start_intro_7d, introPrice)
+                isBillingLive -> stringResource(R.string.cta_upgrade_live, livePrice)
                 else -> stringResource(R.string.cta_unlock_pro, planTitle)
             }
         Text(ctaLabel, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+}
+
+@Composable
+private fun formatOfferCyclePrice(plan: BillingPlanOption, formattedPrice: String): String = when (plan) {
+    BillingPlanOption.MONTHLY -> "$formattedPrice ${stringResource(R.string.plan_monthly_cycle)}"
+    BillingPlanOption.YEARLY -> "$formattedPrice / ${stringResource(R.string.plan_yearly_title).lowercase()}"
+    BillingPlanOption.LIFETIME -> formattedPrice
 }
 
 @Composable
@@ -232,73 +275,102 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
 }
 
 @Composable
-private fun PricingTierSelector(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
+private fun PricingTierSelector(
+    selectedPlan: BillingPlanOption,
+    offers: Map<BillingPlanOption, BillingProductOffer>,
+    onSelectPlan: (BillingPlanOption) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.subscription_choose_plan), style = MaterialTheme.typography.titleMedium)
         BillingPlanOption.entries.forEach { option ->
-            val selected = option == selectedPlan
-            Surface(
-                color =
-                if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerLowest
-                },
-                shape = MaterialTheme.shapes.medium,
-                border =
-                BorderStroke(
-                    width = if (selected) 2.dp else 1.dp,
-                    color =
-                    if (selected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant
-                    },
-                ),
-                modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { onSelectPlan(option) }
-                    .testTag("plan_card_${option.name.lowercase()}"),
-            ) {
+            PricingPlanCard(
+                option = option,
+                selected = option == selectedPlan,
+                offer = offers[option],
+                onSelect = { onSelectPlan(option) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun PricingPlanCard(
+    option: BillingPlanOption,
+    selected: Boolean,
+    offer: BillingProductOffer?,
+    onSelect: () -> Unit,
+) {
+    val displayPrice = offer?.formattedPrice ?: option.priceLabel
+    val cycleText =
+        if (offer?.hasIntroOffer == true) {
+            stringResource(
+                R.string.plan_intro_then_cycle,
+                offer.introFormattedPrice.orEmpty(),
+                formatOfferCyclePrice(option, offer.formattedPrice),
+            )
+        } else {
+            stringResource(option.billingCycleRes)
+        }
+    Surface(
+        color =
+        if (selected) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
+        },
+        shape = MaterialTheme.shapes.medium,
+        border =
+        BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color =
+            if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onSelect)
+            .testTag("plan_card_${option.name.lowercase()}"),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(
-                    modifier = Modifier.padding(14.dp).fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleMedium)
+                    option.badgeRes?.let { badgeResId ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            shape = MaterialTheme.shapes.extraSmall,
                         ) {
-                            Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleMedium)
-                            option.badgeRes?.let { badgeResId ->
-                                Surface(
-                                    color = MaterialTheme.colorScheme.secondaryContainer,
-                                    shape = MaterialTheme.shapes.extraSmall,
-                                ) {
-                                    Text(
-                                        text = stringResource(badgeResId),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                    )
-                                }
-                            }
+                            Text(
+                                text = stringResource(badgeResId),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
                         }
-                        Text(
-                            text = stringResource(option.billingCycleRes),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
                     }
-                    Text(
-                        text = option.priceLabel,
-                        style = TabularMetricStyle,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
                 }
+                Text(
+                    text = cycleText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+            Text(
+                text = displayPrice,
+                style = TabularMetricStyle,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }

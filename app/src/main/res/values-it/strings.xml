@@ -435,4 +435,8 @@
     <string name="ai_plan_tip_windfall_empty">Destina rimborsi o bonus a %1$s (%2$s) per un rendimento sicuro.</string>
     <string name="ai_plan_tip_windfall_scheduled">%1$d entrata/e extra per %2$s si sommano al tuo orizzonte di estinzione.</string>
     <string name="ai_plan_tip_biweekly">Il ritmo bisettimanale su %1$s aggiunge una rata intera extra all’anno.</string>
+    <string name="cta_start_intro_7d">Inizia 7 giorni a %1$s</string>
+    <string name="plan_intro_then_cycle">7 giorni a %1$s, poi %2$s</string>
+    <string name="sub_disclosure_renewal">Offerta iniziale di 7 giorni a %1$s, poi %2$s. Si rinnova automaticamente salvo annullamento su Google Play.</string>
+    <string name="sub_pending_notice">Il tuo acquisto su Google Play è in attesa di conferma. Pro si sbloccherà automaticamente al completamento.</string>
 </resources>

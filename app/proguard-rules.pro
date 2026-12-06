@@ -54,6 +54,7 @@
 -dontwarn com.google.firebase.firestore.**
 -dontwarn io.ktor.**
 -dontwarn androidx.credentials.**
+-dontwarn com.android.billingclient.**
 -keep class com.google.firebase.ai.** { *; }
 -keep class com.google.firebase.auth.** { *; }
 -keep class com.google.firebase.firestore.** { *; }

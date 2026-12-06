@@ -29,6 +29,7 @@ import io.appfactory.debtthaw.domain.model.WindfallEvent
 import io.appfactory.debtthaw.platform.AccountState
 import io.appfactory.debtthaw.platform.AppLocaleManager
 import io.appfactory.debtthaw.platform.AppTier
+import io.appfactory.debtthaw.platform.BillingCatalogState
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
@@ -83,9 +84,11 @@ sealed interface DebtThawAction {
 
     data class SelectBillingPlan(val plan: BillingPlanOption) : DebtThawAction
 
-    data class UpgradePlan(val plan: BillingPlanOption) : DebtThawAction
+    data class UpgradePlan(val plan: BillingPlanOption, val activity: Activity? = null) : DebtThawAction
 
     data object RestorePurchases : DebtThawAction
+
+    data object RefreshBillingCatalog : DebtThawAction
 
     data class SetThemeMode(val mode: ThemeMode) : DebtThawAction
 
@@ -134,10 +137,18 @@ private data class CoreBundle(
     val prefs: UserPreferences,
 )
 
+private data class EntitlementBundle(
+    val tier: AppTier,
+    val source: EntitlementSource,
+    val selectedPlan: BillingPlanOption,
+    val billingCatalog: BillingCatalogState,
+)
+
 private data class PlatformBundle(
     val tier: AppTier,
     val source: EntitlementSource,
     val selectedPlan: BillingPlanOption,
+    val billingCatalog: BillingCatalogState,
     val account: AccountState,
     val syncStatus: CloudSyncStatus,
 )
@@ -193,14 +204,22 @@ class DebtThawViewModel(
                 replay = 1,
             )
 
-    private val platformFlow =
+    private val entitlementFlow =
         combine(
             container.entitlementRepository.tier,
             container.entitlementRepository.source,
             container.entitlementRepository.selectedPlan,
+            container.entitlementRepository.billingCatalog,
+        ) { tier, source, plan, catalog -> EntitlementBundle(tier, source, plan, catalog) }
+
+    private val platformFlow =
+        combine(
+            entitlementFlow,
             container.accountAuthRepository.accountState,
             container.cloudSyncRepository.syncStatus,
-        ) { tier, source, plan, account, syncStatus -> PlatformBundle(tier, source, plan, account, syncStatus) }
+        ) { ent, account, syncStatus ->
+            PlatformBundle(ent.tier, ent.source, ent.selectedPlan, ent.billingCatalog, account, syncStatus)
+        }
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
@@ -421,13 +440,11 @@ class DebtThawViewModel(
             true
         }
         is DebtThawAction.UpgradePlan -> {
-            runIo(null, fallbackError = resString(R.string.msg_checkout_failed)) {
-                container.entitlementRepository
-                    .purchaseOrPreviewUpgrade(action.plan)
-                    .onSuccess {
-                        effects.postStatus(resString(R.string.msg_pro_plan_unlocked, resString(action.plan.titleRes)))
-                    }.onFailure { effects.postStatus(it.message ?: resString(R.string.msg_checkout_failed)) }
-            }
+            launchUpgradePlan(action)
+            true
+        }
+        DebtThawAction.RefreshBillingCatalog -> {
+            runIo(null) { container.entitlementRepository.refreshEntitlements() }
             true
         }
         DebtThawAction.RestorePurchases -> {
@@ -443,6 +460,20 @@ class DebtThawViewModel(
             true
         }
         else -> false
+    }
+
+    private fun launchUpgradePlan(action: DebtThawAction.UpgradePlan) {
+        runIo(null, fallbackError = resString(R.string.msg_checkout_failed)) {
+            container.entitlementRepository
+                .purchaseOrPreviewUpgrade(action.plan, action.activity)
+                .onSuccess { updatedTier ->
+                    if (updatedTier == AppTier.PRO) {
+                        effects.postStatus(
+                            resString(R.string.msg_pro_plan_unlocked, resString(action.plan.titleRes)),
+                        )
+                    }
+                }.onFailure { effects.postStatus(it.message ?: resString(R.string.msg_checkout_failed)) }
+        }
     }
 
     private fun handlePreferenceAndDataAction(action: DebtThawAction) {
@@ -571,6 +602,7 @@ private fun buildUiState(
         tier = platform.tier,
         entitlementSource = platform.source,
         selectedBillingPlan = platform.selectedPlan,
+        billingCatalog = platform.billingCatalog,
         isBillingLive = container.entitlementRepository.isBillingLive,
         accountState = platform.account,
         authCapabilities = container.accountAuthRepository.capabilities,

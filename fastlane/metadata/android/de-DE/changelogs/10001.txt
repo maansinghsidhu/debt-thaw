@@ -1,0 +1,4 @@
+DebtThaw 1.0.1:
+• Google Play Billing mit regionalen Preisen und günstigem 7-Tage-Einführungsangebot für Pro
+• Einmalige Lifetime-Freischaltung zusätzlich zu Monats- und Jahresabos
+• Umfassender QA-Feinschliff für alle 13 Sprachen und Offline-Tilgungspläne

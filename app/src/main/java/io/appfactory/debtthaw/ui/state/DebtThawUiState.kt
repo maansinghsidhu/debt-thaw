@@ -17,6 +17,7 @@ import io.appfactory.debtthaw.platform.AdvisorPlan
 import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.AuthCapabilities
 import io.appfactory.debtthaw.platform.AuthProviderKind
+import io.appfactory.debtthaw.platform.BillingCatalogState
 import io.appfactory.debtthaw.platform.BillingPlanOption
 import io.appfactory.debtthaw.platform.CloudSyncStatus
 import io.appfactory.debtthaw.platform.EntitlementSource
@@ -33,6 +34,7 @@ data class DebtThawUiState(
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
     val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AuthCapabilities =

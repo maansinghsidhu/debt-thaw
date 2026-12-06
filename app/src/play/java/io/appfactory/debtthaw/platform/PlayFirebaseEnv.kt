@@ -18,6 +18,8 @@ internal object PlayFirebaseEnv {
     const val DEFAULT_TENANT_ID = "debt-thaw-68ldq"
     const val DEFAULT_DATABASE_ID = "debt-thaw"
 
+    fun isRobolectricHost(): Boolean = android.os.Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+
     fun configuredTenantId(): String = BuildConfig.FIREBASE_TENANT_ID.trim().ifEmpty { DEFAULT_TENANT_ID }
 
     fun configuredFirestoreDatabaseId(): String =
