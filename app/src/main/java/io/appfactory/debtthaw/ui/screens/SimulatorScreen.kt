@@ -342,6 +342,7 @@ private fun WindfallsHeaderRow(isPro: Boolean, count: Int, onAddClick: () -> Uni
             style = MaterialTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         FilledTonalButton(onClick = onAddClick, modifier = Modifier.testTag("btn_add_windfall")) {
             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -388,7 +389,10 @@ private fun WindfallRowCard(windfall: WindfallEvent, onDelete: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            IconButton(onClick = onDelete) {
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.testTag("btn_delete_windfall_${windfall.id}"),
+            ) {
                 Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.cd_remove_windfall))
             }
         }
@@ -546,7 +550,10 @@ private fun RefinanceBreakevenCard(
                 },
             )
             if (!isPro) {
-                FilledTonalButton(onClick = onOpenSubscription, modifier = Modifier.fillMaxWidth()) {
+                FilledTonalButton(
+                    onClick = onOpenSubscription,
+                    modifier = Modifier.fillMaxWidth().testTag("btn_unlock_refinance"),
+                ) {
                     Text(stringResource(R.string.sim_refinance_unlock), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -618,32 +625,38 @@ private fun RefinanceInputsRow(
         OutlinedTextField(
             value = balanceText,
             onValueChange = onBalanceChange,
-            label = { Text(stringResource(R.string.label_balance_dollars), maxLines = 1) },
+            label = {
+                Text(stringResource(R.string.label_balance_dollars), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             isError = isPro && balanceError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             enabled = isPro,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("input_refinance_balance"),
         )
         OutlinedTextField(
             value = newAprText,
             onValueChange = onAprChange,
-            label = { Text(stringResource(R.string.label_new_apr_percent), maxLines = 1) },
+            label = {
+                Text(stringResource(R.string.label_new_apr_percent), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             isError = isPro && aprError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             enabled = isPro,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("input_refinance_apr"),
         )
         OutlinedTextField(
             value = closingText,
             onValueChange = onClosingChange,
-            label = { Text(stringResource(R.string.label_fees_dollars), maxLines = 1) },
+            label = {
+                Text(stringResource(R.string.label_fees_dollars), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            },
             isError = isPro && closingError,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             enabled = isPro,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("input_refinance_fees"),
         )
     }
 }

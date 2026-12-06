@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">PDF imprimible exportado</string>
     <string name="msg_exported_csv">Tabla CSV exportada</string>
     <string name="msg_action_failed">No se pudo completar la acción</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Motor heurístico inteligente sin conexión (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini mediante Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Vista previa de estratega local (sin conexión)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) mediante Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Cero saldos activos — tu registro está despejado.</string>
+    <string name="ai_plan_empty_bullet">Agrega una hipoteca, préstamo de auto, estudiantil o tarjeta para generar un plan.</string>
+    <string name="ai_plan_empty_tip">Mantén reservas de emergencia líquidas antes de hacer pagos anticipados extra.</string>
+    <string name="ai_plan_empty_next">Agrega tu primera cuenta de deuda desde la pestaña Registro.</string>
+    <string name="ai_plan_headline_avalanche">Avalancha ahorra %1$s frente a Bola de Nieve</string>
+    <string name="ai_plan_headline_snowball">Bola de Nieve liquida %1$s rápido con mínimo costo de interés</string>
+    <string name="ai_plan_next_avalanche">Dirige pagos extra a %1$s primero y luego suma su mínimo de %2$s.</string>
+    <string name="ai_plan_next_snowball">Liquida %1$s primero para liberar %2$s/mes de impulso.</string>
+    <string name="ai_plan_bullet_highest_apr">Mayor TAE objetivo: %1$s al %2$s (restan %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Victoria más rápida: %1$s con %2$s restantes.</string>
+    <string name="ai_plan_bullet_shaves">El plan activo recorta %1$s y %2$s en intereses.</string>
+    <string name="ai_plan_bullet_extra_hint">Incluso +$100/mes extra acelera notablemente la reducción de capital en el primer año.</string>
+    <string name="ai_plan_tip_windfall_empty">Destina reembolsos o bonos a %1$s (%2$s) para un retorno garantizado sin riesgo.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d ingreso(s) extra por %2$s se acumulan en tu horizonte de pago.</string>
+    <string name="ai_plan_tip_biweekly">El acelerador quincenal en %1$s añade un pago completo de capital al año.</string>
 </resources>

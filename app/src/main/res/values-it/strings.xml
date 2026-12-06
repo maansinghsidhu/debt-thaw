@@ -326,7 +326,7 @@
     <string name="action_verifying">Verifica…</string>
     <string name="action_verify_google">Verifica con Google</string>
     <string name="action_verify_delete">Verifica ed elimina</string>
-    <string name="legal_privacy_policy">Privacy Policy</string>
+    <string name="legal_privacy_policy">Informativa sulla privacy</string>
     <string name="legal_terms_of_service">Termini di Servizio</string>
     <string name="legal_open_source_licenses">Licenze Open Source</string>
 
@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">PDF stampabile esportato</string>
     <string name="msg_exported_csv">Tabella CSV esportata</string>
     <string name="msg_action_failed">Impossibile completare l\'azione</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Motore euristico offline intelligente (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini tramite Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Anteprima stratega locale (offline)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) tramite Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Zero saldi attivi — il registro è libero.</string>
+    <string name="ai_plan_empty_bullet">Aggiungi un mutuo, prestito o carta per generare un piano.</string>
+    <string name="ai_plan_empty_tip">Mantieni liquido il fondo di emergenza prima di fare rimborsi extra.</string>
+    <string name="ai_plan_empty_next">Aggiungi il primo debito dalla scheda Registro.</string>
+    <string name="ai_plan_headline_avalanche">Valanga fa risparmiare %1$s rispetto a Palla di Neve</string>
+    <string name="ai_plan_headline_snowball">Palla di Neve estingue %1$s in fretta con minimo costo extra</string>
+    <string name="ai_plan_next_avalanche">Indirizza i pagamenti extra su %1$s, poi sposta la rata di %2$s.</string>
+    <string name="ai_plan_next_snowball">Estingui prima %1$s per liberare %2$s/mese di spinta.</string>
+    <string name="ai_plan_bullet_highest_apr">Obiettivo TAEG più alto: %1$s al %2$s (residuo %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Vittoria più rapida: %1$s con %2$s residui.</string>
+    <string name="ai_plan_bullet_shaves">Il piano attivo riduce %1$s e fa risparmiare %2$s di interessi.</string>
+    <string name="ai_plan_bullet_extra_hint">Anche +$100/mese extra accelerano molto il rimborso nel primo anno.</string>
+    <string name="ai_plan_tip_windfall_empty">Destina rimborsi o bonus a %1$s (%2$s) per un rendimento sicuro.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d entrata/e extra per %2$s si sommano al tuo orizzonte di estinzione.</string>
+    <string name="ai_plan_tip_biweekly">Il ritmo bisettimanale su %1$s aggiunge una rata intera extra all’anno.</string>
 </resources>

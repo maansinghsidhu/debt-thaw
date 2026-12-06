@@ -1,0 +1,157 @@
+appId: io.appfactory.debtthaw
+---
+- launchApp:
+    clearState: true
+- assertVisible: "DebtThaw"
+- tapOn:
+    id: "btn_load_sample"
+- assertVisible: "Sapphire Rewards Card"
+- tapOn:
+    id: "badge_tier"
+- assertVisible:
+    id: "screen_subscription"
+- scrollUntilVisible:
+    element:
+      id: "plan_card_monthly"
+    direction: DOWN
+- tapOn:
+    id: "plan_card_monthly"
+- tapOn:
+    id: "plan_card_yearly"
+- tapOn:
+    id: "plan_card_lifetime"
+- scrollUntilVisible:
+    element:
+      id: "btn_restore_purchases"
+    direction: DOWN
+- tapOn:
+    id: "btn_restore_purchases"
+- scrollUntilVisible:
+    element:
+      id: "btn_sub_terms"
+    direction: DOWN
+- tapOn:
+    id: "btn_sub_terms"
+- assertVisible:
+    id: "sheet_legal_document"
+- takeScreenshot: "23_sub_terms_sheet"
+- tapOn:
+    id: "btn_close_legal_sheet"
+- tapOn:
+    id: "btn_sub_privacy"
+- assertVisible:
+    id: "sheet_legal_document"
+- tapOn:
+    id: "btn_close_legal_sheet"
+- tapOn:
+    id: "btn_subscription_back"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "chip_theme_dark"
+    direction: DOWN
+- tapOn:
+    id: "chip_theme_dark"
+- takeScreenshot: "24_settings_dark_theme"
+- tapOn:
+    id: "chip_theme_light"
+- takeScreenshot: "25_settings_light_theme"
+- tapOn:
+    id: "chip_theme_system"
+- scrollUntilVisible:
+    element:
+      id: "switch_dynamic_color"
+    direction: DOWN
+- tapOn:
+    id: "switch_dynamic_color"
+- tapOn:
+    id: "switch_haptics"
+- scrollUntilVisible:
+    element:
+      id: "btn_toggle_dev_section"
+    direction: DOWN
+- tapOn:
+    id: "btn_toggle_dev_section"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- scrollUntilVisible:
+    element: "Pro Preview Active"
+    direction: DOWN
+- assertVisible: "Pro Preview Active"
+- takeScreenshot: "26_settings_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "input_vault_passphrase"
+    direction: UP
+- tapOn:
+    id: "input_vault_passphrase"
+- inputText: "vault-pass-99"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_encrypted_backup"
+    direction: DOWN
+- tapOn:
+    id: "btn_encrypted_backup"
+- extendedWaitUntil:
+    notVisible:
+      id: "screen_settings"
+    timeout: 10000
+- pressKey: back
+- assertVisible:
+    id: "screen_settings"
+- scrollUntilVisible:
+    element:
+      id: "btn_encrypted_restore"
+    direction: DOWN
+- tapOn:
+    id: "btn_encrypted_restore"
+- takeScreenshot: "27_settings_vault_restored"
+- scrollUntilVisible:
+    element:
+      id: "btn_clear_cache"
+    direction: DOWN
+- tapOn:
+    id: "btn_clear_cache"
+- tapOn:
+    id: "btn_confirm_destructive"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_licenses"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_licenses"
+- assertVisible:
+    id: "sheet_legal_document"
+- takeScreenshot: "28_settings_licenses"
+- tapOn:
+    id: "btn_close_legal_sheet"
+- scrollUntilVisible:
+    element:
+      id: "card_language_picker"
+    direction: UP
+- tapOn:
+    id: "card_language_picker"
+- assertVisible:
+    id: "dialog_language_picker"
+- takeScreenshot: "29_settings_language_dialog"
+- tapOn:
+    id: "btn_cancel_language"
+- scrollUntilVisible:
+    element:
+      id: "btn_clear_local_data"
+    direction: DOWN
+- tapOn:
+    id: "btn_clear_local_data"
+- tapOn:
+    id: "btn_confirm_destructive"
+- tapOn:
+    id: "nav_ledger"
+- assertVisible:
+    id: "card_empty_ledger"
+- takeScreenshot: "30_ledger_erased"

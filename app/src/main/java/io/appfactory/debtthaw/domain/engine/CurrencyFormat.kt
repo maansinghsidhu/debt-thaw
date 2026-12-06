@@ -8,8 +8,6 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 object CurrencyFormat {
-    private val monthYearFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM yyyy", Locale.US)
-
     fun formatCents(cents: Long, includeCents: Boolean = true): String {
         val sign = if (cents < 0L) "-" else ""
         val absDollars = BigDecimal.valueOf(cents).abs().divide(BigDecimal(100), 2, RoundingMode.HALF_EVEN)
@@ -42,7 +40,8 @@ object CurrencyFormat {
         return "${"%.2f".format(Locale.US, pct)}%"
     }
 
-    fun formatYearMonth(yearMonth: YearMonth): String = yearMonth.format(monthYearFormatter)
+    fun formatYearMonth(yearMonth: YearMonth, locale: Locale = Locale.getDefault()): String =
+        yearMonth.format(DateTimeFormatter.ofPattern("MMM yyyy", locale))
 
     fun formatMonthsDuration(months: Int): String {
         if (months <= 0) return "Debt-Free"

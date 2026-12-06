@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">PDF para impressão exportado</string>
     <string name="msg_exported_csv">Tabela CSV exportada</string>
     <string name="msg_action_failed">Não foi possível concluir a ação</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Motor Heurístico Inteligente Offline (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini via Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Prévia Local do Estrategista (Offline)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) via Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Zero saldos ativos — seu livro está quitado.</string>
+    <string name="ai_plan_empty_bullet">Adicione um financiamento, empréstimo ou cartão para gerar um plano.</string>
+    <string name="ai_plan_empty_tip">Mantenha reserva de emergência líquida antes de fazer amortizações extras.</string>
+    <string name="ai_plan_empty_next">Adicione sua primeira dívida na aba Registro.</string>
+    <string name="ai_plan_headline_avalanche">Avalanche economiza %1$s vs. Bola de Neve</string>
+    <string name="ai_plan_headline_snowball">Bola de Neve quita %1$s rápido com mínimo custo de juros</string>
+    <string name="ai_plan_next_avalanche">Direcione extras para %1$s primeiro e depois transfira seu mínimo de %2$s.</string>
+    <string name="ai_plan_next_snowball">Quite %1$s primeiro para liberar %2$s/mês de impulso.</string>
+    <string name="ai_plan_bullet_highest_apr">Maior taxa anual: %1$s a %2$s (restam %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Vitória mais rápida: %1$s com %2$s restantes.</string>
+    <string name="ai_plan_bullet_shaves">O plano ativo reduz %1$s e %2$s em juros.</string>
+    <string name="ai_plan_bullet_extra_hint">Mesmo +$100/mês extras aceleram muito a amortização no primeiro ano.</string>
+    <string name="ai_plan_tip_windfall_empty">Direcione restituições ou bônus para %1$s (%2$s) com retorno garantido.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d aporte(s) agendado(s) somando %2$s aceleram seu horizonte de quitação.</string>
+    <string name="ai_plan_tip_biweekly">A aceleração quinzenal em %1$s adiciona um pagamento extra completo por ano.</string>
 </resources>

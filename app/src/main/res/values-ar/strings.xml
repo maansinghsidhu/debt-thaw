@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">تم تصدير PDF للطباعة</string>
     <string name="msg_exported_csv">تم تصدير جدول CSV</string>
     <string name="msg_action_failed">تعذّر إكمال الإجراء</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">محرك إرشادي ذكي دون اتصال (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini عبر Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">معاينة المخطط المحلي (احتياطي دون اتصال)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) عبر Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">الأرصدة النشطة صفر — سجلك خالٍ من الديون.</string>
+    <string name="ai_plan_empty_bullet">أضف رهناً عقارياً أو قرض سيارة أو بطاقة ائتمان لإنشاء خطة سداد.</string>
+    <string name="ai_plan_empty_tip">احتفظ باحتياطي الطوارئ سائلاً قبل تقديم مدفوعات إضافية لأصل الدين.</string>
+    <string name="ai_plan_empty_next">أضف أول حساب دين من تبويب السجل.</string>
+    <string name="ai_plan_headline_avalanche">الانهيار الجليدي يوفر %1$s مقارنةً بكرة الثلج</string>
+    <string name="ai_plan_headline_snowball">كرة الثلج تسدد %1$s بسرعة بأقل فرق فائدة</string>
+    <string name="ai_plan_next_avalanche">وجّه الدفعات الإضافية إلى %1$s أولاً، ثم رحّل حده الأدنى %2$s.</string>
+    <string name="ai_plan_next_snowball">سدد %1$s أولاً لتحرير %2$s/شهر من زخم كرة الثلج.</string>
+    <string name="ai_plan_bullet_highest_apr">أعلى معدل فائدة مستهدف: %1$s بنسبة %2$s (المتبقي %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">أسرع إنجاز: %1$s بمتبقي %2$s.</string>
+    <string name="ai_plan_bullet_shaves">توفر الخطة النشطة %1$s و%2$s من الفوائد.</string>
+    <string name="ai_plan_bullet_extra_hint">حتى +$100/شهر كدفعة إضافية يسرّع تذويب الأصل بوضوح في السنة الأولى.</string>
+    <string name="ai_plan_tip_windfall_empty">وجّه المكافآت أو الاستردادات إلى %1$s (%2$s) لعائد مضمون بلا مخاطر.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d دفعة/دفعات مفاجئة مجدولة بإجمالي %2$s تسرّع أفق السداد.</string>
+    <string name="ai_plan_tip_biweekly">السداد كل أسبوعين لحساب %1$s يضيف دفعة أصل كاملة إضافية سنوياً.</string>
 </resources>

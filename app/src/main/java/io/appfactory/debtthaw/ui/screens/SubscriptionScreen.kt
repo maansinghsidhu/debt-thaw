@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.debtthaw.BuildConfig
@@ -178,6 +179,9 @@ private fun PlanStatusHeroCard(isPro: Boolean, selectedPlan: BillingPlanOption) 
                 Text(
                     text = stringResource(if (isPro) R.string.brand_pro_title else R.string.brand_free_title),
                     style = MaterialTheme.typography.headlineSmall,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
                     color =
                     if (isPro) {
                         MaterialTheme.colorScheme.onSecondaryContainer
@@ -332,17 +336,19 @@ private fun FeatureComparisonCard() {
                     text = stringResource(R.string.label_free),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(56.dp),
+                    modifier = Modifier.width(68.dp),
                 )
                 Text(
                     text = stringResource(R.string.label_pro),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
+                    textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.width(48.dp),
+                    modifier = Modifier.width(52.dp),
                 )
             }
             HorizontalDivider()
@@ -366,13 +372,13 @@ private fun FeatureComparisonCard() {
                         } else {
                             MaterialTheme.colorScheme.outlineVariant
                         },
-                        modifier = Modifier.width(56.dp).size(18.dp),
+                        modifier = Modifier.width(68.dp).size(18.dp),
                     )
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
                         contentDescription = stringResource(R.string.cd_included_pro),
                         tint = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.width(48.dp).size(18.dp),
+                        modifier = Modifier.width(52.dp).size(18.dp),
                     )
                 }
             }
@@ -410,9 +416,13 @@ private fun SubscriptionFooterActions(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = onOpenTerms) { Text(stringResource(R.string.legal_terms_of_service)) }
+            TextButton(onClick = onOpenTerms, modifier = Modifier.testTag("btn_sub_terms")) {
+                Text(stringResource(R.string.legal_terms_of_service))
+            }
             Text("•", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(onClick = onOpenPrivacy) { Text(stringResource(R.string.legal_privacy_policy)) }
+            TextButton(onClick = onOpenPrivacy, modifier = Modifier.testTag("btn_sub_privacy")) {
+                Text(stringResource(R.string.legal_privacy_policy))
+            }
         }
     }
 }

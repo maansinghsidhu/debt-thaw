@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">प्रिंट करने योग्य PDF निर्यात हुआ</string>
     <string name="msg_exported_csv">CSV अनुसूची निर्यात हुई</string>
     <string name="msg_action_failed">कार्रवाई पूरी नहीं हो सकी</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">ऑफ़लाइन स्मार्ट ह्यूरिस्टिक इंजन (FOSS)</string>
+    <string name="ai_engine_play_gemini">Firebase AI Logic द्वारा Gemini</string>
+    <string name="ai_engine_play_fallback">लोकल स्ट्रैटेजिस्ट प्रीव्यू (ऑफ़लाइन फ़ॉलबैक)</string>
+    <string name="ai_engine_play_gemini_model">Firebase AI Logic द्वारा Gemini (%1$s)</string>
+    <string name="ai_plan_empty_headline">शून्य सक्रिय शेष — आपका बहीखाता साफ़ है।</string>
+    <string name="ai_plan_empty_bullet">योजना बनाने के लिए मॉर्गेज, ऑटो लोन, स्टूडेंट लोन या क्रेडिट कार्ड जोड़ें।</string>
+    <string name="ai_plan_empty_tip">अतिरिक्त मूलधन भुगतान से पहले आपातकालीन निधि तरल रखें।</string>
+    <string name="ai_plan_empty_next">लेज़र टैब से अपना पहला ऋण खाता जोड़ें।</string>
+    <string name="ai_plan_headline_avalanche">स्नोबॉल की तुलना में एवलॉन्च %1$s बचाता है</string>
+    <string name="ai_plan_headline_snowball">न्यूनतम ब्याज अंतर के साथ स्नोबॉल %1$s को तेज़ी से चुकाता है</string>
+    <string name="ai_plan_next_avalanche">अतिरिक्त भुगतान पहले %1$s में भेजें, फिर इसका %2$s न्यूनतम आगे बढ़ाएँ।</string>
+    <string name="ai_plan_next_snowball">स्नोबॉल गति के लिए %2$s/माह खोलने हेतु पहले %1$s चुकाएँ।</string>
+    <string name="ai_plan_bullet_highest_apr">उच्चतम APR लक्ष्य: %1$s (%2$s पर, %3$s शेष)।</string>
+    <string name="ai_plan_bullet_quick_win">सबसे तेज़ जीत: %1$s (%2$s शेष)।</string>
+    <string name="ai_plan_bullet_shaves">सक्रिय योजना %1$s समय और %2$s ब्याज बचाती है।</string>
+    <string name="ai_plan_bullet_extra_hint">अतिरिक्त +$100/माह भी पहले वर्ष में मूलधन घटाने को तेज़ करता है।</string>
+    <string name="ai_plan_tip_windfall_empty">निश्चित जोखिम-मुक्त लाभ के लिए टैक्स रिफ़ंड या बोनस %1$s (%2$s) में लगाएँ।</string>
+    <string name="ai_plan_tip_windfall_scheduled">कुल %2$s के %1$d निर्धारित विंडफ़ॉल आपकी चुकौती अवधि को तेज़ कर रहे हैं।</string>
+    <string name="ai_plan_tip_biweekly">%1$s पर द्वि-साप्ताहिक गति प्रति वर्ष एक पूर्ण अतिरिक्त मूलधन भुगतान जोड़ती है।</string>
 </resources>

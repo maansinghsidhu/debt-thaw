@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
@@ -14,13 +15,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
 import io.appfactory.debtthaw.domain.model.DebtCategory
 import io.appfactory.debtthaw.domain.model.DebtItem
+import io.appfactory.debtthaw.domain.model.PayoffStrategy
 import io.appfactory.debtthaw.domain.model.SimulationConfig
+import io.appfactory.debtthaw.domain.model.ThemeMode
 import io.appfactory.debtthaw.platform.AccountState
+import io.appfactory.debtthaw.platform.AppTier
 import io.appfactory.debtthaw.platform.AuthCapabilities
 import io.appfactory.debtthaw.platform.AuthProviderKind
 import io.appfactory.debtthaw.platform.BillingPlanOption
@@ -257,6 +262,87 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("input_reauth_password").performTextInput("my-password")
         composeRule.onNodeWithTag("btn_confirm_reauth_delete").performClick()
         assertTrue(DebtThawAction.ReauthenticateEmailAndDelete("my-password") in actions)
+    }
+
+    @Test
+    fun ledgerScreen_editDeleteAndCustomReorder_dispatchRealActions() {
+        val actions = mutableListOf<DebtThawAction>()
+        composeRule.setContent {
+            DebtThawTheme {
+                AppRoot(
+                    uiState =
+                    sampleUiState().copy(
+                        tier = AppTier.PRO,
+                        effectiveStrategy = PayoffStrategy.CUSTOM,
+                    ),
+                    onAction = { actions += it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("screen_ledger").performScrollToNode(hasTestTag("btn_move_up_1"))
+        composeRule.onNodeWithTag("btn_move_up_1").performClick()
+        assertTrue(DebtThawAction.MoveDebtOrder(1L, true) in actions)
+
+        composeRule.onNodeWithTag("btn_move_down_1").performClick()
+        assertTrue(DebtThawAction.MoveDebtOrder(1L, false) in actions)
+
+        composeRule.onNodeWithTag("btn_edit_debt_1").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("input_debt_name").performScrollTo().performTextReplacement("Sapphire Preferred")
+        composeRule
+            .onNodeWithTag("btn_save_debt")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        assertTrue(actions.any { it is DebtThawAction.UpsertDebt && it.debt.name == "Sapphire Preferred" })
+
+        composeRule.onNodeWithTag("screen_ledger").performScrollToNode(hasTestTag("btn_delete_debt_1"))
+        composeRule.onNodeWithTag("btn_delete_debt_1").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_confirm_destructive").assertIsDisplayed().performClick()
+        assertTrue(DebtThawAction.DeleteDebt(1L) in actions)
+    }
+
+    @Test
+    fun settingsScreen_themeLanguageAndLegalSheets_operateRealControls() {
+        val actions = mutableListOf<DebtThawAction>()
+        composeRule.setContent {
+            DebtThawTheme {
+                AppRoot(
+                    uiState = sampleUiState(),
+                    onAction = { actions += it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule
+            .onNodeWithTag("screen_settings")
+            .performScrollToNode(hasTestTag("chip_theme_dark"))
+        composeRule.onNodeWithTag("chip_theme_dark").performClick()
+        assertTrue(DebtThawAction.SetThemeMode(ThemeMode.DARK) in actions)
+
+        composeRule
+            .onNodeWithTag("screen_settings")
+            .performScrollToNode(hasTestTag("card_language_picker"))
+        composeRule.onNodeWithTag("card_language_picker").performClick()
+        composeRule.onNodeWithTag("dialog_language_picker").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_cancel_language").performClick()
+        composeRule.onNodeWithTag("dialog_language_picker").assertDoesNotExist()
+
+        composeRule
+            .onNodeWithTag("screen_settings")
+            .performScrollToNode(hasTestTag("btn_privacy_policy"))
+        composeRule.onNodeWithTag("btn_privacy_policy").performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("sheet_legal_document").assertExists()
+        composeRule
+            .onNodeWithTag("btn_close_legal_sheet")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("sheet_legal_document").assertDoesNotExist()
     }
 
     private fun signedInUiState(reauthPrompt: ReauthPromptState? = null): DebtThawUiState = sampleUiState().copy(

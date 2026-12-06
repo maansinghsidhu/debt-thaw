@@ -24,7 +24,7 @@ object ExportFormatter {
             sb.appendLine(
                 listOf(
                     row.monthIndex.toString(),
-                    CurrencyFormat.formatYearMonth(row.yearMonth),
+                    CurrencyFormat.formatYearMonth(row.yearMonth, java.util.Locale.US),
                     centsToDecimalString(row.totalPaymentCents),
                     centsToDecimalString(row.principalPaidCents),
                     centsToDecimalString(row.interestPaidCents),

@@ -417,4 +417,24 @@
     <string name="msg_exported_pdf">Exported Printable PDF</string>
     <string name="msg_exported_csv">Exported CSV Schedule</string>
     <string name="msg_action_failed">Unable to complete action</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Offline Smart Heuristic Engine (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini via Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Local Strategist Preview (Offline Fallback)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) via Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Zero active balances — your ledger is clear.</string>
+    <string name="ai_plan_empty_bullet">Add a mortgage, auto loan, student loan, or credit card to generate a plan.</string>
+    <string name="ai_plan_empty_tip">Keep emergency reserves liquid before making extra principal prepayments.</string>
+    <string name="ai_plan_empty_next">Add your first debt account from the Ledger tab.</string>
+    <string name="ai_plan_headline_avalanche">Avalanche saves %1$s vs. Snowball</string>
+    <string name="ai_plan_headline_snowball">Snowball clears %1$s fast with minimal interest tradeoff</string>
+    <string name="ai_plan_next_avalanche">Route extra payments to %1$s first, then roll its %2$s minimum forward.</string>
+    <string name="ai_plan_next_snowball">Clear %1$s first to unlock %2$s/mo of snowball momentum.</string>
+    <string name="ai_plan_bullet_highest_apr">Highest APR target: %1$s at %2$s (%3$s remaining).</string>
+    <string name="ai_plan_bullet_quick_win">Fastest quick win: %1$s with %2$s left.</string>
+    <string name="ai_plan_bullet_shaves">Active plan shaves %1$s and %2$s in interest.</string>
+    <string name="ai_plan_bullet_extra_hint">Even +$100/mo in extra rollover accelerates principal thaw meaningfully in year one.</string>
+    <string name="ai_plan_tip_windfall_empty">Direct tax refunds or bonuses to %1$s (%2$s) for guaranteed risk-free return.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d scheduled windfall(s) totaling %2$s are compounding into your payoff horizon.</string>
+    <string name="ai_plan_tip_biweekly">Bi-weekly acceleration on %1$s adds one full extra principal payment per year.</string>
 </resources>

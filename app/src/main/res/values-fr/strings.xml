@@ -415,4 +415,24 @@
     <string name="msg_exported_pdf">PDF imprimable exporté</string>
     <string name="msg_exported_csv">Tableau CSV exporté</string>
     <string name="msg_action_failed">Impossible de terminer l\'action</string>
+    <!-- AI Strategist -->
+    <string name="ai_engine_foss">Moteur heuristique intelligent hors ligne (FOSS)</string>
+    <string name="ai_engine_play_gemini">Gemini via Firebase AI Logic</string>
+    <string name="ai_engine_play_fallback">Aperçu stratège local (hors ligne)</string>
+    <string name="ai_engine_play_gemini_model">Gemini (%1$s) via Firebase AI Logic</string>
+    <string name="ai_plan_empty_headline">Aucun solde actif — votre registre est vierge.</string>
+    <string name="ai_plan_empty_bullet">Ajoutez un prêt ou une carte pour générer un plan de remboursement.</string>
+    <string name="ai_plan_empty_tip">Gardez une épargne de précaution liquide avant tout remboursement anticipé.</string>
+    <string name="ai_plan_empty_next">Ajoutez votre première dette depuis l’onglet Registre.</string>
+    <string name="ai_plan_headline_avalanche">Avalanche économise %1$s vs Boule de Neige</string>
+    <string name="ai_plan_headline_snowball">Boule de Neige solde %1$s vite avec peu d’intérêts en plus</string>
+    <string name="ai_plan_next_avalanche">Versez les extras sur %1$s d’abord, puis reportez son minimum de %2$s.</string>
+    <string name="ai_plan_next_snowball">Soldez %1$s d’abord pour libérer %2$s/mois d’élan.</string>
+    <string name="ai_plan_bullet_highest_apr">Cible TAEG le plus élevé : %1$s à %2$s (reste %3$s).</string>
+    <string name="ai_plan_bullet_quick_win">Victoire la plus rapide : %1$s avec %2$s restants.</string>
+    <string name="ai_plan_bullet_shaves">Le plan actif réduit la durée de %1$s et économise %2$s d’intérêts.</string>
+    <string name="ai_plan_bullet_extra_hint">Même +$100/mois supplémentaires accélèrent nettement le dégel dès la 1re année.</string>
+    <string name="ai_plan_tip_windfall_empty">Allouez primes ou remboursements à %1$s (%2$s) pour un gain sans risque.</string>
+    <string name="ai_plan_tip_windfall_scheduled">%1$d rentrée(s) exceptionnelle(s) de %2$s raccourcissent votre horizon.</string>
+    <string name="ai_plan_tip_biweekly">Le rythme bimensuel sur %1$s ajoute une mensualité complète par an.</string>
 </resources>
