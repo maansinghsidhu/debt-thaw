@@ -98,7 +98,7 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_encrypted_backup"
-- waitForAnimationToEnd
+- assertVisible: "Save Encrypted Vault"
 - pressKey: back
 - scrollUntilVisible:
     element:

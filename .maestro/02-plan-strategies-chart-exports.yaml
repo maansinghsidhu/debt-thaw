@@ -72,14 +72,14 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_export_pdf"
-- waitForAnimationToEnd
+- assertVisible: "Share Amortization PDF"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"
 - takeScreenshot: "maestro-artifacts/buttons/15_plan_export_pdf"
 - tapOn:
     id: "btn_export_csv"
-- waitForAnimationToEnd
+- assertVisible: "Share Amortization CSV"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"
