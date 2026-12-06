@@ -39,9 +39,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.time.YearMonth
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp")
 class AppRootUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -278,20 +280,22 @@ class AppRootUiTest {
             }
         }
 
-        composeRule.onNodeWithTag("btn_move_up_1").performScrollTo().performClick()
+        composeRule.onNodeWithTag("screen_ledger").performScrollToNode(hasTestTag("btn_move_up_1"))
+        composeRule.onNodeWithTag("btn_move_up_1").performClick()
         assertTrue(DebtThawAction.MoveDebtOrder(1L, true) in actions)
 
-        composeRule.onNodeWithTag("btn_move_down_1").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_move_down_1").performClick()
         assertTrue(DebtThawAction.MoveDebtOrder(1L, false) in actions)
 
-        composeRule.onNodeWithTag("btn_edit_debt_1").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_edit_debt_1").performClick()
+        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_debt_name").performScrollTo().performTextReplacement("Sapphire Preferred")
-        composeRule.onNodeWithTag("btn_save_debt").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_save_debt").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         assertTrue(actions.any { it is DebtThawAction.UpsertDebt && it.debt.name == "Sapphire Preferred" })
 
-        composeRule.onNodeWithTag("btn_delete_debt_1").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_delete_debt_1").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_confirm_destructive").assertIsDisplayed().performClick()
         assertTrue(DebtThawAction.DeleteDebt(1L) in actions)
@@ -328,9 +332,11 @@ class AppRootUiTest {
             .onNodeWithTag("screen_settings")
             .performScrollToNode(hasTestTag("btn_privacy_policy"))
         composeRule.onNodeWithTag("btn_privacy_policy").performClick()
+        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertExists()
         composeRule.onNodeWithTag("btn_close_legal_sheet").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertDoesNotExist()
     }
