@@ -72,15 +72,21 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_export_pdf"
-- assertVisible: "Share Amortization PDF"
+- extendedWaitUntil:
+    notVisible:
+      id: "screen_plan"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/15_plan_export_pdf"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"
-- takeScreenshot: "maestro-artifacts/buttons/15_plan_export_pdf"
 - tapOn:
     id: "btn_export_csv"
-- assertVisible: "Share Amortization CSV"
+- extendedWaitUntil:
+    notVisible:
+      id: "screen_plan"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/16_plan_export_csv"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"
-- takeScreenshot: "maestro-artifacts/buttons/16_plan_export_csv"

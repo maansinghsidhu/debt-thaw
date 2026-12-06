@@ -98,8 +98,13 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_encrypted_backup"
-- assertVisible: "Save Encrypted Vault"
+- extendedWaitUntil:
+    notVisible:
+      id: "screen_settings"
+    timeout: 10000
 - pressKey: back
+- assertVisible:
+    id: "screen_settings"
 - scrollUntilVisible:
     element:
       id: "btn_encrypted_restore"

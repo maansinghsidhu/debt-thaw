@@ -79,6 +79,12 @@ wait "$REC_PID" || true
 sleep 2
 adb pull /sdcard/maestro-run.mp4 maestro-artifacts/maestro-run.mp4 || true
 
+# Maestro resolves relative takeScreenshot paths against the flow directory (.maestro/) or CWD;
+# collect all captured button PNGs into maestro-artifacts/buttons/
+find .maestro ~/.maestro -type f -name "*.png" -path "*buttons*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+find . .maestro -maxdepth 3 -type f -regextype posix-extended -regex ".*/[0-9]{2}_.*\.png" ! -path "./maestro-artifacts/buttons/*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+ls -la maestro-artifacts/buttons/ || true
+
 echo "Seeding sample portfolio for 13-language screenshot sweep..."
 dismiss_system_anr
 adb shell pm clear "$APP_ID" >/dev/null
