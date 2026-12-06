@@ -14,15 +14,15 @@ appId: io.appfactory.debtthaw
     id: "payoff_horizon_chart"
 - tapOn:
     id: "strategy_snowball"
-- takeScreenshot: "maestro-artifacts/buttons/09_plan_snowball"
+- takeScreenshot: "09_plan_snowball"
 - tapOn:
     id: "strategy_avalanche"
-- takeScreenshot: "maestro-artifacts/buttons/10_plan_avalanche"
+- takeScreenshot: "10_plan_avalanche"
 - tapOn:
     id: "strategy_custom"
 - assertVisible:
     id: "screen_subscription"
-- takeScreenshot: "maestro-artifacts/buttons/11_plan_custom_paywall"
+- takeScreenshot: "11_plan_custom_paywall"
 - tapOn:
     id: "btn_subscription_back"
 - scrollUntilVisible:
@@ -47,7 +47,7 @@ appId: io.appfactory.debtthaw
     direction: UP
 - tapOn:
     id: "strategy_custom"
-- takeScreenshot: "maestro-artifacts/buttons/12_plan_custom_pro"
+- takeScreenshot: "12_plan_custom_pro"
 - tapOn:
     id: "nav_ledger"
 - scrollUntilVisible:
@@ -56,7 +56,7 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_move_up_2"
-- takeScreenshot: "maestro-artifacts/buttons/13_ledger_custom_reorder"
+- takeScreenshot: "13_ledger_custom_reorder"
 - tapOn:
     id: "nav_plan"
 - scrollUntilVisible:
@@ -65,7 +65,7 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "payoff_horizon_chart"
-- takeScreenshot: "maestro-artifacts/buttons/14_plan_chart_scrubbed"
+- takeScreenshot: "14_plan_chart_scrubbed"
 - scrollUntilVisible:
     element:
       id: "btn_export_pdf"
@@ -76,7 +76,7 @@ appId: io.appfactory.debtthaw
     notVisible:
       id: "screen_plan"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/15_plan_export_pdf"
+- takeScreenshot: "15_plan_export_pdf"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"
@@ -86,7 +86,7 @@ appId: io.appfactory.debtthaw
     notVisible:
       id: "screen_plan"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/16_plan_export_csv"
+- takeScreenshot: "16_plan_export_csv"
 - pressKey: back
 - assertVisible:
     id: "screen_plan"

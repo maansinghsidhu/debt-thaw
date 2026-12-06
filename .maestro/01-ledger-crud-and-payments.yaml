@@ -3,12 +3,12 @@ appId: io.appfactory.debtthaw
 - launchApp:
     clearState: true
 - assertVisible: "DebtThaw"
-- takeScreenshot: "maestro-artifacts/buttons/01_ledger_onboarding"
+- takeScreenshot: "01_ledger_onboarding"
 - tapOn:
     id: "btn_onboarding_add"
 - assertVisible:
     id: "input_debt_name"
-- takeScreenshot: "maestro-artifacts/buttons/02_ledger_add_sheet"
+- takeScreenshot: "02_ledger_add_sheet"
 - tapOn:
     id: "btn_cancel_debt"
 - tapOn:
@@ -19,7 +19,7 @@ appId: io.appfactory.debtthaw
     id: "btn_save_debt"
 - assertVisible:
     id: "txt_debt_error"
-- takeScreenshot: "maestro-artifacts/buttons/03_ledger_validation_error"
+- takeScreenshot: "03_ledger_validation_error"
 - tapOn:
     id: "input_debt_name"
 - inputText: "Grad Student Loan"
@@ -37,7 +37,7 @@ appId: io.appfactory.debtthaw
     id: "btn_save_debt"
 - assertVisible: "Grad Student Loan"
 - assertVisible: "$6,000.00"
-- takeScreenshot: "maestro-artifacts/buttons/04_ledger_debt_added"
+- takeScreenshot: "04_ledger_debt_added"
 - tapOn:
     id: "btn_edit_debt_1"
 - tapOn:
@@ -48,7 +48,7 @@ appId: io.appfactory.debtthaw
 - tapOn:
     id: "btn_save_debt"
 - assertVisible: "Fed Student Loan"
-- takeScreenshot: "maestro-artifacts/buttons/05_ledger_debt_edited"
+- takeScreenshot: "05_ledger_debt_edited"
 - tapOn:
     id: "btn_log_payment_1"
 - tapOn:
@@ -60,7 +60,7 @@ appId: io.appfactory.debtthaw
 - tapOn:
     id: "btn_confirm_payment"
 - assertVisible: "$5,820.00"
-- takeScreenshot: "maestro-artifacts/buttons/06_ledger_payment_logged"
+- takeScreenshot: "06_ledger_payment_logged"
 - tapOn:
     id: "btn_delete_debt_1"
 - assertVisible:
@@ -74,8 +74,8 @@ appId: io.appfactory.debtthaw
     id: "btn_confirm_destructive"
 - assertVisible:
     id: "card_empty_ledger"
-- takeScreenshot: "maestro-artifacts/buttons/07_ledger_debt_deleted"
+- takeScreenshot: "07_ledger_debt_deleted"
 - tapOn:
     id: "btn_empty_load_sample"
 - assertVisible: "Sapphire Rewards Card"
-- takeScreenshot: "maestro-artifacts/buttons/08_ledger_sample_loaded"
+- takeScreenshot: "08_ledger_sample_loaded"

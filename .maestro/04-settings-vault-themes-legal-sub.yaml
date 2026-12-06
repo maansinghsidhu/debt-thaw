@@ -34,7 +34,7 @@ appId: io.appfactory.debtthaw
     id: "btn_sub_terms"
 - assertVisible:
     id: "sheet_legal_document"
-- takeScreenshot: "maestro-artifacts/buttons/23_sub_terms_sheet"
+- takeScreenshot: "23_sub_terms_sheet"
 - tapOn:
     id: "btn_close_legal_sheet"
 - tapOn:
@@ -53,10 +53,10 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "chip_theme_dark"
-- takeScreenshot: "maestro-artifacts/buttons/24_settings_dark_theme"
+- takeScreenshot: "24_settings_dark_theme"
 - tapOn:
     id: "chip_theme_light"
-- takeScreenshot: "maestro-artifacts/buttons/25_settings_light_theme"
+- takeScreenshot: "25_settings_light_theme"
 - tapOn:
     id: "chip_theme_system"
 - scrollUntilVisible:
@@ -83,7 +83,7 @@ appId: io.appfactory.debtthaw
     element: "Pro Preview Active"
     direction: DOWN
 - assertVisible: "Pro Preview Active"
-- takeScreenshot: "maestro-artifacts/buttons/26_settings_pro_preview"
+- takeScreenshot: "26_settings_pro_preview"
 - scrollUntilVisible:
     element:
       id: "input_vault_passphrase"
@@ -111,7 +111,7 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - tapOn:
     id: "btn_encrypted_restore"
-- takeScreenshot: "maestro-artifacts/buttons/27_settings_vault_restored"
+- takeScreenshot: "27_settings_vault_restored"
 - scrollUntilVisible:
     element:
       id: "btn_clear_cache"
@@ -128,7 +128,7 @@ appId: io.appfactory.debtthaw
     id: "btn_open_licenses"
 - assertVisible:
     id: "sheet_legal_document"
-- takeScreenshot: "maestro-artifacts/buttons/28_settings_licenses"
+- takeScreenshot: "28_settings_licenses"
 - tapOn:
     id: "btn_close_legal_sheet"
 - scrollUntilVisible:
@@ -139,7 +139,7 @@ appId: io.appfactory.debtthaw
     id: "card_language_picker"
 - assertVisible:
     id: "dialog_language_picker"
-- takeScreenshot: "maestro-artifacts/buttons/29_settings_language_dialog"
+- takeScreenshot: "29_settings_language_dialog"
 - tapOn:
     id: "btn_cancel_language"
 - scrollUntilVisible:
@@ -154,4 +154,4 @@ appId: io.appfactory.debtthaw
     id: "nav_ledger"
 - assertVisible:
     id: "card_empty_ledger"
-- takeScreenshot: "maestro-artifacts/buttons/30_ledger_erased"
+- takeScreenshot: "30_ledger_erased"

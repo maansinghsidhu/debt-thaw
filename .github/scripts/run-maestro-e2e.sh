@@ -65,6 +65,7 @@ REC_PID=$!
 MAESTRO_EXIT=0
 if [ -d ".maestro" ] && [ -n "$(find .maestro -maxdepth 1 -name '*.yaml' -o -name '*.yml')" ]; then
   maestro test .maestro/ \
+    --test-output-dir maestro-artifacts/maestro-raw \
     --format junit \
     --output maestro-artifacts/maestro-report.xml \
     --debug-output maestro-artifacts/debug || MAESTRO_EXIT=$?
@@ -79,10 +80,11 @@ wait "$REC_PID" || true
 sleep 2
 adb pull /sdcard/maestro-run.mp4 maestro-artifacts/maestro-run.mp4 || true
 
-# Maestro resolves relative takeScreenshot paths against the flow directory (.maestro/) or CWD;
-# collect all captured button PNGs into maestro-artifacts/buttons/
-find .maestro ~/.maestro -type f -name "*.png" -path "*buttons*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
-find . .maestro -maxdepth 3 -type f -regextype posix-extended -regex ".*/[0-9]{2}_.*\.png" ! -path "./maestro-artifacts/buttons/*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+# Collect all Maestro takeScreenshot PNGs into maestro-artifacts/buttons/
+find maestro-artifacts/maestro-raw maestro-artifacts/debug .maestro ~/.maestro . \
+  -maxdepth 5 -type f -regextype posix-extended -regex ".*/[0-9]{2}_.*\.png" \
+  ! -path "./maestro-artifacts/buttons/*" \
+  -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
 ls -la maestro-artifacts/buttons/ || true
 
 echo "Seeding sample portfolio for 13-language screenshot sweep..."

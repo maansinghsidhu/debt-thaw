@@ -10,7 +10,7 @@ appId: io.appfactory.debtthaw
     id: "nav_simulator"
 - assertVisible:
     id: "banner_pro_preview"
-- takeScreenshot: "maestro-artifacts/buttons/17_sim_free_locked"
+- takeScreenshot: "17_sim_free_locked"
 - scrollUntilVisible:
     element:
       id: "btn_unlock_refinance"
@@ -49,14 +49,14 @@ appId: io.appfactory.debtthaw
     id: "chip_extra_500"
 - assertVisible:
     id: "txt_extra_monthly_value"
-- takeScreenshot: "maestro-artifacts/buttons/18_sim_extra_500"
+- takeScreenshot: "18_sim_extra_500"
 - scrollUntilVisible:
     element:
       id: "switch_biweekly"
     direction: DOWN
 - tapOn:
     id: "switch_biweekly"
-- takeScreenshot: "maestro-artifacts/buttons/19_sim_biweekly_on"
+- takeScreenshot: "19_sim_biweekly_on"
 - scrollUntilVisible:
     element:
       id: "btn_add_windfall"
@@ -85,7 +85,7 @@ appId: io.appfactory.debtthaw
 - tapOn:
     id: "btn_save_windfall"
 - assertVisible: "Year-End Bonus"
-- takeScreenshot: "maestro-artifacts/buttons/20_sim_windfall_added"
+- takeScreenshot: "20_sim_windfall_added"
 - tapOn:
     id: "btn_delete_windfall_1"
 - assertNotVisible: "Year-End Bonus"
@@ -101,7 +101,7 @@ appId: io.appfactory.debtthaw
     direction: DOWN
 - assertVisible:
     id: "txt_ai_headline"
-- takeScreenshot: "maestro-artifacts/buttons/21_sim_ai_plan"
+- takeScreenshot: "21_sim_ai_plan"
 - scrollUntilVisible:
     element:
       id: "input_refinance_apr"
@@ -111,4 +111,4 @@ appId: io.appfactory.debtthaw
 - eraseText: 8
 - inputText: "4.95"
 - hideKeyboard
-- takeScreenshot: "maestro-artifacts/buttons/22_sim_refinance_updated"
+- takeScreenshot: "22_sim_refinance_updated"
