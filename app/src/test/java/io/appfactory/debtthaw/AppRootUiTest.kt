@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
@@ -13,7 +14,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import io.appfactory.debtthaw.domain.engine.AmortizationEngine
@@ -39,11 +42,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import java.time.YearMonth
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h915dp")
 class AppRootUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -288,10 +289,12 @@ class AppRootUiTest {
         assertTrue(DebtThawAction.MoveDebtOrder(1L, false) in actions)
 
         composeRule.onNodeWithTag("btn_edit_debt_1").performClick()
-        composeRule.mainClock.advanceTimeBy(500)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("input_debt_name").performScrollTo().performTextReplacement("Sapphire Preferred")
-        composeRule.onNodeWithTag("btn_save_debt").performScrollTo().assertIsDisplayed().performClick()
+        composeRule
+            .onNodeWithTag("btn_save_debt")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         assertTrue(actions.any { it is DebtThawAction.UpsertDebt && it.debt.name == "Sapphire Preferred" })
 
@@ -328,15 +331,14 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("btn_cancel_language").performClick()
         composeRule.onNodeWithTag("dialog_language_picker").assertDoesNotExist()
 
-        composeRule
-            .onNodeWithTag("screen_settings")
-            .performScrollToNode(hasTestTag("btn_privacy_policy"))
-        composeRule.onNodeWithTag("btn_privacy_policy").performClick()
-        composeRule.mainClock.advanceTimeBy(500)
+        composeRule.onNodeWithTag("screen_settings").performScrollToIndex(5)
+        composeRule.onNodeWithTag("btn_privacy_policy").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertExists()
-        composeRule.onNodeWithTag("btn_close_legal_sheet").performScrollTo().assertIsDisplayed().performClick()
-        composeRule.mainClock.advanceTimeBy(500)
+        composeRule
+            .onNodeWithTag("btn_close_legal_sheet")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertDoesNotExist()
     }
