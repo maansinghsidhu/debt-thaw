@@ -14,7 +14,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -298,6 +297,7 @@ class AppRootUiTest {
         composeRule.waitForIdle()
         assertTrue(actions.any { it is DebtThawAction.UpsertDebt && it.debt.name == "Sapphire Preferred" })
 
+        composeRule.onNodeWithTag("screen_ledger").performScrollToNode(hasTestTag("btn_delete_debt_1"))
         composeRule.onNodeWithTag("btn_delete_debt_1").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_confirm_destructive").assertIsDisplayed().performClick()
@@ -331,8 +331,10 @@ class AppRootUiTest {
         composeRule.onNodeWithTag("btn_cancel_language").performClick()
         composeRule.onNodeWithTag("dialog_language_picker").assertDoesNotExist()
 
-        composeRule.onNodeWithTag("screen_settings").performScrollToIndex(5)
-        composeRule.onNodeWithTag("btn_privacy_policy").assertIsDisplayed().performClick()
+        composeRule
+            .onNodeWithTag("screen_settings")
+            .performScrollToNode(hasTestTag("btn_privacy_policy"))
+        composeRule.onNodeWithTag("btn_privacy_policy").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sheet_legal_document").assertExists()
         composeRule

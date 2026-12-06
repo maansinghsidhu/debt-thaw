@@ -490,6 +490,7 @@ private fun DebtAccountCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DebtAccountActionsRow(
     debt: DebtItem,
@@ -500,10 +501,10 @@ private fun DebtAccountActionsRow(
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
 ) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         FilledTonalButton(
             onClick = onLogPayment,
