@@ -1,1 +1,1 @@
-Offline debt snowball & avalanche calculator. Zero bank login, no ads.
+Offline debt snowball & avalanche payoff planner. Private & local-first.

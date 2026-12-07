@@ -1,0 +1,4 @@
+﻿DebtThaw 1.0.2:
+â€¢ Live Google Play Billing with localized regional pricing & 7-day low-cost Pro intro offer
+â€¢ Optional lifetime one-time Pro unlock alongside Monthly & Annual plans
+â€¢ Deep QA polish across all 13 languages, accessibility, and offline payoff math

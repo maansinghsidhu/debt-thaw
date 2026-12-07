@@ -1,0 +1,4 @@
+﻿DebtThaw 1.0.2:
+â€¢ Fatturazione Google Play con prezzi regionali e offerta iniziale Pro di 7 giorni
+â€¢ Sblocco a vita con pagamento unico oltre ai piani Mensile e Annuale
+â€¢ Perfezionamenti QA completi in tutte le 13 lingue e calcoli offline

@@ -1,0 +1,4 @@
+﻿DebtThaw 1.0.2:
+â€¢ Google Play Billing com preÃ§os regionais e oferta inicial acessÃ­vel de 7 dias para o Pro
+â€¢ Desbloqueio vitalÃ­cio de pagamento Ãºnico alÃ©m dos planos Mensal e Anual
+â€¢ Polimento profundo de QA nos 13 idiomas, acessibilidade e cÃ¡lculos offline

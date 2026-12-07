@@ -1,0 +1,4 @@
+﻿DebtThaw 1.0.2:
+â€¢ BÃ¶lgesel fiyatlandÄ±rma ve 7 gÃ¼nlÃ¼k uygun fiyatlÄ± Pro tanÄ±ÅŸma teklifiyle Google Play faturalandÄ±rma
+â€¢ AylÄ±k ve YÄ±llÄ±k planlarÄ±n yanÄ±nda tek seferlik Ã–mÃ¼r Boyu Pro seÃ§eneÄŸi
+â€¢ 13 dilin tamamÄ±nda kapsamlÄ± QA iyileÅŸtirmeleri ve Ã§evrimdÄ±ÅŸÄ± Ã¶deme hesaplamalarÄ±

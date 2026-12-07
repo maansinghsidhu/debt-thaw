@@ -13,14 +13,14 @@ plugins {
 
 android {
     namespace = "io.appfactory.debtthaw"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.appfactory.debtthaw"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 10001
-        versionName = "1.0.1"
+        targetSdk = 36
+        versionCode = 10002
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "BILLING_ENABLED", "false")
